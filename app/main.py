@@ -69,6 +69,7 @@ def serve_index() -> Any:
 
 
 @app.get("/health")
+@app.get("/api/health")
 def health_check() -> dict[str, Any]:
     """Return service readiness and loaded dataset counts."""
     return {

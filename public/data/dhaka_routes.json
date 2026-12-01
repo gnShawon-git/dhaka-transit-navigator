@@ -1,0 +1,7445 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "grounding": "All 111 BRTA Sept 2026 Metro Routes + OSM Coordinates",
+    "total_stops": 200,
+    "total_hubs": 5,
+    "total_bus_corridors": 111,
+    "snapped_stops": [
+      "banani",
+      "jashimuddin",
+      "rajlakshmi"
+    ]
+  },
+  "stops": {
+    "airport": {
+      "name_en": "Hazrat Shahjalal Airport",
+      "name_bn": "বিমানবন্দর",
+      "lat": 23.8513,
+      "lng": 90.408,
+      "source": "brta_official",
+      "is_hub": true,
+      "brta_aliases": [
+        "Airport",
+        "Hazrat Shahjalal Airport",
+        "New Airport",
+        "এয়ারপোর্ট",
+        "নিউ এয়ারপোর্ট",
+        "বিমানবন্দর"
+      ]
+    },
+    "kamalapur": {
+      "name_en": "Kamalapur Railway Station",
+      "name_bn": "কমলাপুর",
+      "lat": 23.7316,
+      "lng": 90.4264,
+      "source": "brta_official",
+      "is_hub": true,
+      "brta_aliases": [
+        "Kamalapur",
+        "Kamalapur (Pirjangi Mazar)",
+        "Kamalapur Railway Station",
+        "Kamalapur Station",
+        "Pirjangi Mazar",
+        "কমলাপুর",
+        "কমলাপুর (পীরজঙ্গী মাজার)",
+        "কমলাপুর ষ্টেশন",
+        "পীরজঙ্গী মাজার"
+      ]
+    },
+    "gabtoli": {
+      "name_en": "Gabtoli Bus Terminal",
+      "name_bn": "গাবতলী",
+      "lat": 23.7837,
+      "lng": 90.3442,
+      "source": "brta_official",
+      "is_hub": true,
+      "brta_aliases": [
+        "Gabtoli",
+        "Gabtoli Bridge Par",
+        "Gabtoli Bus Terminal",
+        "গাবতলি",
+        "গাবতলী",
+        "গাবতলী ব্রীজ পাড়"
+      ]
+    },
+    "mohakhali": {
+      "name_en": "Mohakhali Bus Terminal",
+      "name_bn": "মহাখালী",
+      "lat": 23.7782,
+      "lng": 90.4012,
+      "source": "brta_official",
+      "is_hub": true,
+      "brta_aliases": [
+        "Mohakhali",
+        "Mohakhali Amtoli",
+        "Mohakhali Bus Terminal",
+        "মহাখালী",
+        "মহাখালী আমতলী"
+      ]
+    },
+    "sayedabad": {
+      "name_en": "Sayedabad Bus Terminal",
+      "name_bn": "সায়েদাবাদ",
+      "lat": 23.7145,
+      "lng": 90.4268,
+      "source": "brta_official",
+      "is_hub": true,
+      "brta_aliases": [
+        "Sayedabad",
+        "Sayedabad Bus Terminal",
+        "সায়দাবাদ",
+        "সায়েদাবাদ"
+      ]
+    },
+    "abdullahpur": {
+      "name_en": "Abdullahpur",
+      "name_bn": "আব্দুল্লাহপুর",
+      "lat": 23.8794,
+      "lng": 90.4009,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Abdullahpur",
+        "আব্দুল্লাহপুর"
+      ]
+    },
+    "uttara_hb": {
+      "name_en": "Uttara House Building",
+      "name_bn": "উত্তরা হাউজ বিল্ডিং",
+      "lat": 23.8744,
+      "lng": 90.4002,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "House Building",
+        "Uttara",
+        "Uttara House Building",
+        "উত্তরা",
+        "উত্তরা হাউজ বিল্ডিং",
+        "হাউজ বিল্ডিং",
+        "হাউজবিল্ডিং"
+      ]
+    },
+    "rajlakshmi": {
+      "name_en": "Rajlakshmi (Uttara)",
+      "name_bn": "রাজলক্ষ্মী",
+      "lat": 23.8682,
+      "lng": 90.4001,
+      "source": "osm_snapped",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rajlakshmi",
+        "Rajlakshmi (Uttara)",
+        "রাজলক্ষ্মী"
+      ],
+      "brta_anchor_id": "uttara_hb",
+      "anchor_distance_km": 1.1
+    },
+    "jashimuddin": {
+      "name_en": "Jashimuddin (Uttara)",
+      "name_bn": "জসীমউদ্দিন",
+      "lat": 23.8615,
+      "lng": 90.4004,
+      "source": "osm_snapped",
+      "is_hub": false,
+      "brta_aliases": [
+        "Jashimuddin (Uttara)",
+        "Jasimuddin",
+        "জসমীউদ্দিন",
+        "জসীমউদ্দিন"
+      ],
+      "brta_anchor_id": "airport",
+      "anchor_distance_km": 1.2
+    },
+    "diabari": {
+      "name_en": "Uttara Diabari",
+      "name_bn": "দিয়াবাড়ী",
+      "lat": 23.8689,
+      "lng": 90.3635,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Diabari",
+        "Diabari (Beribadh)",
+        "Diabari Chourasta",
+        "Diabari Mor",
+        "Uttara Diabari",
+        "উত্তরা দিয়াবাড়ী",
+        "দিয়াবাড়ী",
+        "দিয়াবাড়ী (বেড়ীবাঁধ)",
+        "দিয়াবাড়ী চৌরাস্তা",
+        "দিয়াবাড়ী মোড়"
+      ]
+    },
+    "khilkhet": {
+      "name_en": "Khilkhet",
+      "name_bn": "খিলক্ষেত",
+      "lat": 23.8304,
+      "lng": 90.4201,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Khilkhet",
+        "খিলক্ষেত"
+      ]
+    },
+    "kuril": {
+      "name_en": "Kuril Bishwa Road",
+      "name_bn": "কুড়িল বিশ্বরোড",
+      "lat": 23.8211,
+      "lng": 90.4216,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bishwa Road",
+        "Kuril",
+        "Kuril Bishwa Road",
+        "Kuril Flyover",
+        "কুড়িল",
+        "কুড়িল ফ্লাইওভার",
+        "কুড়িল বিশ্বরোড",
+        "বিশ্বরোড"
+      ]
+    },
+    "sheora": {
+      "name_en": "Sheora",
+      "name_bn": "শেওড়া",
+      "lat": 23.8169,
+      "lng": 90.4152,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Sheora",
+        "Sheora Bazar",
+        "শাওড়া বাজার",
+        "শেওড়া",
+        "শেওড়া বাজার"
+      ]
+    },
+    "bashundhara": {
+      "name_en": "Bashundhara Gate",
+      "name_bn": "বসুন্ধরা",
+      "lat": 23.8135,
+      "lng": 90.4239,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bashundhara",
+        "Bashundhara Gate",
+        "Jamuna Future Park",
+        "বসুন্ধরা",
+        "যমুনা ফিউচার পার্ক"
+      ]
+    },
+    "notun_bazar": {
+      "name_en": "Notun Bazar",
+      "name_bn": "নতুন বাজার",
+      "lat": 23.7977,
+      "lng": 90.4252,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Notun Bazar",
+        "নতুন বাজার"
+      ]
+    },
+    "badda": {
+      "name_en": "Badda (Link Road)",
+      "name_bn": "বাড্ডা লিংক রোড",
+      "lat": 23.7805,
+      "lng": 90.426,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Badda",
+        "Badda (Link Road)",
+        "Badda Link Road",
+        "Badda Link Road / Middle Badda",
+        "Middle Badda",
+        "Uttar Badda",
+        "উত্তর বাড্ডা",
+        "বাড্ডা",
+        "বাড্ডা লিংক রোড",
+        "বাড্ডা লিংক রোড/মধ্য বাড্ডা",
+        "মধ্য বাড্ডা"
+      ]
+    },
+    "rampura": {
+      "name_en": "Rampura Bridge",
+      "name_bn": "রামপুরা ব্রীজ",
+      "lat": 23.7676,
+      "lng": 90.4213,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rampura",
+        "Rampura Bridge",
+        "Rampura TV Center",
+        "রামপুরা",
+        "রামপুরা টিভি সেন্টার",
+        "রামপুরা ব্রীজ"
+      ]
+    },
+    "banasree": {
+      "name_en": "Banasree",
+      "name_bn": "বনশ্রী",
+      "lat": 23.7619,
+      "lng": 90.4357,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Banasree",
+        "Banasree (Meradia)",
+        "Rampura (Banasree)",
+        "বনশ্রী",
+        "বনশ্রী (মেরাদিয়া)",
+        "রামপুরা (বনশ্রী)"
+      ]
+    },
+    "gulshan_1": {
+      "name_en": "Gulshan 1",
+      "name_bn": "গুলশান-১",
+      "lat": 23.7805,
+      "lng": 90.4167,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Gulshan 1",
+        "Gulshan-1",
+        "গুলশান-১"
+      ]
+    },
+    "gulshan_2": {
+      "name_en": "Gulshan 2",
+      "name_bn": "গুলশান-২",
+      "lat": 23.7945,
+      "lng": 90.4143,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Gulshan 2",
+        "Gulshan-2",
+        "গুলশান-২"
+      ]
+    },
+    "kakoli": {
+      "name_en": "Kakoli",
+      "name_bn": "কাকলী",
+      "lat": 23.7979,
+      "lng": 90.4013,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kakoli",
+        "কাকলি",
+        "কাকলী"
+      ]
+    },
+    "banani": {
+      "name_en": "Banani",
+      "name_bn": "বনানী",
+      "lat": 23.7937,
+      "lng": 90.4027,
+      "source": "osm_snapped",
+      "is_hub": false,
+      "brta_aliases": [
+        "Banani",
+        "বনানী"
+      ],
+      "brta_anchor_id": "kakoli",
+      "anchor_distance_km": 1.3
+    },
+    "bijoy_sarani": {
+      "name_en": "Bijoy Sarani",
+      "name_bn": "বিজয় স্মরণী",
+      "lat": 23.7655,
+      "lng": 90.3894,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bijoy Sarani",
+        "বিজয় স্মরণী"
+      ]
+    },
+    "farmgate": {
+      "name_en": "Farmgate",
+      "name_bn": "ফার্মগেট",
+      "lat": 23.7565,
+      "lng": 90.3897,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Farmgate",
+        "Khamarbari Mor",
+        "খামারবাড়ি মোড়",
+        "ফার্মগেট"
+      ]
+    },
+    "kawran_bazar": {
+      "name_en": "Kawran Bazar",
+      "name_bn": "কাওরান বাজার",
+      "lat": 23.751,
+      "lng": 90.3934,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kawran Bazar",
+        "Sonargaon",
+        "কাওরান বাজার",
+        "কাওরানবাজার",
+        "সোনারগাঁও"
+      ]
+    },
+    "banglamotor": {
+      "name_en": "Banglamotor",
+      "name_bn": "বাংলামোটর",
+      "lat": 23.7458,
+      "lng": 90.3949,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Banglamotor",
+        "বাংলা মটর",
+        "বাংলামটর",
+        "বাংলামোটর"
+      ]
+    },
+    "shahbagh": {
+      "name_en": "Shahbagh",
+      "name_bn": "শাহবাগ",
+      "lat": 23.7389,
+      "lng": 90.3958,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Shahbagh",
+        "শাহবাগ"
+      ]
+    },
+    "press_club": {
+      "name_en": "Press Club",
+      "name_bn": "প্রেসক্লাব",
+      "lat": 23.7296,
+      "lng": 90.4092,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "High Court",
+        "Matsya Bhaban",
+        "Press Club",
+        "প্রেসক্লাব",
+        "মৎসভবন",
+        "মৎস্যভবন",
+        "হাইকোর্ট"
+      ]
+    },
+    "paltan": {
+      "name_en": "Paltan",
+      "name_bn": "পল্টন",
+      "lat": 23.7316,
+      "lng": 90.4119,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bijoy Nagar",
+        "Paltan",
+        "পল্টন",
+        "বিজয় নগর"
+      ]
+    },
+    "gulistan": {
+      "name_en": "Gulistan (Fulbaria)",
+      "name_bn": "গুলিস্তান",
+      "lat": 23.7248,
+      "lng": 90.4126,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ahad Box",
+        "Bangabandhu Avenue",
+        "Fulbaria",
+        "GPO",
+        "Golap Shah Mazar",
+        "Golap Shah Mazar (Fulbaria)",
+        "Gulistan",
+        "Gulistan (Fulbaria)",
+        "Gulistan (Hanif Flyover)",
+        "Gulistan Mor",
+        "Stadium",
+        "আহাদবক্স",
+        "গুলিস্তান",
+        "গুলিস্তান মোড়",
+        "গুলিস্থান",
+        "গুলিস্থান (ফুলবাড়িয়া)",
+        "গুলিস্থান (হানিফ ফ্লাইওভার)",
+        "গোলাপশাহ মাজার",
+        "গোলাপশাহ মাজার (ফুলবাড়ীয়া)",
+        "জিপিও",
+        "ফুলবাড়িয়া",
+        "ফুলবাড়ীয়া",
+        "বঙ্গবন্ধু এভিনিউ",
+        "স্টেডিয়াম"
+      ]
+    },
+    "motijheel": {
+      "name_en": "Motijheel (Shapla Chattar)",
+      "name_bn": "মতিঝিল",
+      "lat": 23.7276,
+      "lng": 90.4216,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Arambagh",
+        "Bangladesh Bank",
+        "Dainik Bangla",
+        "Motijheel",
+        "Motijheel (Shapla Chattar)",
+        "Notre Dame College",
+        "Shapla Chattar",
+        "আরামবাগ",
+        "দৈনিক বাংলা",
+        "নটরডেম কলেজ",
+        "নটরড্যাম কলেজ",
+        "বাংলাদেশ ব্যাংক",
+        "মতিঝিল",
+        "শাপলা চত্ত্বর",
+        "শাপলা চত্বর"
+      ]
+    },
+    "kakrail": {
+      "name_en": "Kakrail",
+      "name_bn": "কাকরাইল",
+      "lat": 23.7381,
+      "lng": 90.4084,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kakrail",
+        "কাকরাইল"
+      ]
+    },
+    "malibagh": {
+      "name_en": "Malibagh",
+      "name_bn": "মালিবাগ",
+      "lat": 23.7484,
+      "lng": 90.4128,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Malibagh",
+        "Malibagh Chowdhurypara",
+        "মালিবাগ",
+        "মালিবাগ চৌধুরীপাড়া"
+      ]
+    },
+    "mouchak": {
+      "name_en": "Mouchak",
+      "name_bn": "মৌচাক",
+      "lat": 23.746,
+      "lng": 90.4113,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mouchak",
+        "Mouchak (Flyover)",
+        "মৌচাক",
+        "মৌচাক (ফ্লাইওভার)"
+      ]
+    },
+    "moghbazar": {
+      "name_en": "Moghbazar",
+      "name_bn": "মগবাজার",
+      "lat": 23.7495,
+      "lng": 90.4036,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Moghbazar",
+        "Rainbow",
+        "মগবাজার",
+        "রেইনবো"
+      ]
+    },
+    "satrasta": {
+      "name_en": "Satrasta (Tejgaon)",
+      "name_bn": "সাতরাস্তা",
+      "lat": 23.7582,
+      "lng": 90.4017,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Satrasta",
+        "Satrasta (Tejgaon)",
+        "সাতরাস্তা"
+      ]
+    },
+    "science_lab": {
+      "name_en": "Science Lab",
+      "name_bn": "সাইন্সল্যাব",
+      "lat": 23.7393,
+      "lng": 90.3834,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "City College",
+        "Dhaka City College",
+        "Katabon",
+        "Science Lab",
+        "কাটাবন",
+        "ঢাকা সিটি কলেজ",
+        "সাইন্সল্যাব",
+        "সায়েন্সল্যাব",
+        "সায়েস্ল্যাব",
+        "সিটি কলেজ"
+      ]
+    },
+    "kalabagan": {
+      "name_en": "Kalabagan",
+      "name_bn": "কলাবাগান",
+      "lat": 23.7465,
+      "lng": 90.381,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhanmondi",
+        "Kalabagan",
+        "Russell Square",
+        "কলাবাগান",
+        "ধানমন্ডি",
+        "রাসেল স্কয়ার"
+      ]
+    },
+    "dhanmondi_15": {
+      "name_en": "Dhanmondi 15 (Jigatola)",
+      "name_bn": "ধানমন্ডি-১৫",
+      "lat": 23.7429,
+      "lng": 90.3738,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhanmondi 15 (Jigatola)",
+        "Dhanmondi-15",
+        "Jigatola",
+        "Shankar",
+        "জিগাতলা",
+        "ঝিগাতলা",
+        "ধানমন্ডি-১৫",
+        "ধানমন্ডী-১৫",
+        "শংকর",
+        "শঙ্কর"
+      ]
+    },
+    "new_market": {
+      "name_en": "New Market",
+      "name_bn": "নিউমার্কেট",
+      "lat": 23.733,
+      "lng": 90.3838,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhaka College",
+        "New Market",
+        "Nilkhet",
+        "ঢাকা কলেজ",
+        "নিউ মার্কেট",
+        "নিউমার্কেট",
+        "নীলক্ষেত"
+      ]
+    },
+    "azimpur": {
+      "name_en": "Azimpur",
+      "name_bn": "আজিমপুর",
+      "lat": 23.7279,
+      "lng": 90.3852,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Azimpur",
+        "Azimpur (Dhakeshwari)",
+        "Dhakeshwari",
+        "Dhakeshwari Etimkhana",
+        "Dhakeshwari Temple",
+        "Eden College",
+        "আজিমপুর",
+        "আজিমপুর (ঢাকেশ্বরী)",
+        "ইডেন কলেজ",
+        "ঢাকেশ্বরী",
+        "ঢাকেশ্বরী এতিমখানা",
+        "ঢাকেশ্বরী মন্দির"
+      ]
+    },
+    "sadarghat": {
+      "name_en": "Sadarghat (Victoria Park)",
+      "name_bn": "সদরঘাট",
+      "lat": 23.7073,
+      "lng": 90.4114,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Jagannath University",
+        "Ray Shaheb Bazar",
+        "Sadarghat",
+        "Sadarghat (Victoria Park)",
+        "Sadarghat Victoria Park",
+        "T&T",
+        "Victoria Park",
+        "জগন্নাথ বিশ্ববিদ্যালয়",
+        "টিএন্ডটি",
+        "ভিক্টোরিয়া পার্ক",
+        "ভিক্টোরিয়াপার্ক",
+        "রায়সাহেব বাজার",
+        "সদরঘাট",
+        "সদরঘাট ভিক্টোরিয়া"
+      ]
+    },
+    "asad_gate": {
+      "name_en": "Asad Gate",
+      "name_bn": "আসাদ গেট",
+      "lat": 23.7603,
+      "lng": 90.3725,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Asad Avenue",
+        "Asad Gate",
+        "Khejur Bagan",
+        "Manik Mia Avenue",
+        "আসাদ এভিনিউ",
+        "আসাদ গেইট",
+        "আসাদ গেট",
+        "আসাদগেইট",
+        "আসাদগেট",
+        "খেজুর বাগান",
+        "মানিক মিয়া",
+        "মানিক মিয়া এভিনিউ",
+        "মানিকমিয়া এভিনিউ"
+      ]
+    },
+    "mohammadpur": {
+      "name_en": "Mohammadpur (Bus Stand)",
+      "name_bn": "মোহাম্মদপুর",
+      "lat": 23.7574,
+      "lng": 90.3627,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Japan Garden City",
+        "Mohammadpur",
+        "Mohammadpur (Asad Avenue)",
+        "Mohammadpur (Bus Stand)",
+        "Mohammadpur (Japan Garden City)",
+        "Mohammadpur Bus Stand",
+        "Mohammadpur Shia Mosque",
+        "Mohammadpur Town Hall",
+        "Shia Mosque",
+        "Town Hall",
+        "জাপান গার্ডেন সিটি",
+        "টাউন হল",
+        "মোঃপুর",
+        "মোঃপুর (জাপান গার্ডেন সিটি)",
+        "মোঃপুর টাউন হল",
+        "মোঃবাসষ্ট্যান্ড",
+        "মোহাম্মদপুর",
+        "মোহাম্মদপুর (আসাদ এভিনিউ)",
+        "মোহাম্মদপুর শিয়া মসজিদ",
+        "শিয়া মসজিদ"
+      ]
+    },
+    "shyamoli": {
+      "name_en": "Shyamoli",
+      "name_bn": "শ্যামলী",
+      "lat": 23.7717,
+      "lng": 90.3636,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Shishu Mela",
+        "Shyamoli",
+        "Shyamoli Ring Road",
+        "শিশুমেলা",
+        "শ্যামলী",
+        "শ্যামলী রিং রোড"
+      ]
+    },
+    "kallyanpur": {
+      "name_en": "Kallyanpur",
+      "name_bn": "কল্যাণপুর",
+      "lat": 23.7764,
+      "lng": 90.3607,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kallyanpur",
+        "কল্যাণপুর"
+      ]
+    },
+    "technical": {
+      "name_en": "Technical Mor",
+      "name_bn": "টেকনিক্যাল",
+      "lat": 23.7817,
+      "lng": 90.3522,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ansar Camp",
+        "Bangla College",
+        "Darus Salam",
+        "Technical",
+        "Technical Mor",
+        "আনসার ক্যাম্প",
+        "আনসারক্যাম্প",
+        "টেকনিক্যাল",
+        "দারুসসালাম",
+        "বাংলা কলেজ"
+      ]
+    },
+    "agargaon": {
+      "name_en": "Agargaon",
+      "name_bn": "আগারগাঁও",
+      "lat": 23.7782,
+      "lng": 90.3782,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Agargaon",
+        "আগারগাঁও"
+      ]
+    },
+    "shewrapara": {
+      "name_en": "Shewrapara",
+      "name_bn": "শেওড়াপাড়া",
+      "lat": 23.7905,
+      "lng": 90.3755,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Shewrapara",
+        "শেওড়া পাড়া",
+        "শেওড়াপাড়া"
+      ]
+    },
+    "kazipara": {
+      "name_en": "Kazipara",
+      "name_bn": "কাজীপাড়া",
+      "lat": 23.7976,
+      "lng": 90.3733,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kazipara",
+        "কাজিপাড়া",
+        "কাজীপাড়া"
+      ]
+    },
+    "mirpur_1": {
+      "name_en": "Mirpur 1",
+      "name_bn": "মিরপুর-১",
+      "lat": 23.7985,
+      "lng": 90.3536,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mazar Road",
+        "Mirpur 1",
+        "Mirpur Mazar Road",
+        "Mirpur Zoo",
+        "Mirpur-1",
+        "Shah Ali Mazar",
+        "Sony Cinema Hall",
+        "চিড়িয়াখানা",
+        "মাজার রোড",
+        "মিরপুর (চিড়িয়াখানা)",
+        "মিরপুর (১)",
+        "মিরপুর মাজার রোড",
+        "মিরপুর-১",
+        "শাহআলী মাজার",
+        "সনি সিনেমা হল"
+      ]
+    },
+    "mirpur_2": {
+      "name_en": "Mirpur 2",
+      "name_bn": "মিরপুর-২",
+      "lat": 23.8049,
+      "lng": 90.362,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mirpur 2",
+        "Mirpur Thana",
+        "Mirpur-2",
+        "Proshika",
+        "Proshika Mor",
+        "প্রশিকা",
+        "প্রশিকা মোড়",
+        "মিরপুর থানা",
+        "মিরপুর-২"
+      ]
+    },
+    "mirpur_10": {
+      "name_en": "Mirpur 10",
+      "name_bn": "মিরপুর-১০",
+      "lat": 23.807,
+      "lng": 90.3686,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mirpur 10",
+        "Mirpur-10",
+        "Original-10",
+        "অরিজিনাল দশ",
+        "অরিজিনাল-১০",
+        "মিরপুর (১০)",
+        "মিরপুর-১০"
+      ]
+    },
+    "mirpur_11": {
+      "name_en": "Mirpur 11",
+      "name_bn": "মিরপুর-১১",
+      "lat": 23.8172,
+      "lng": 90.3665,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Boikali Hotel",
+        "Mirpur 11",
+        "Mirpur Sare-11",
+        "Mirpur-11",
+        "Mirpur-11.5",
+        "Purabi",
+        "পুরবী",
+        "পূরবী",
+        "বৈকালী হোটেল",
+        "মিরপুর সাড়ে ১১",
+        "মিরপুর-১১",
+        "মিরপুর-১১ ১/২"
+      ]
+    },
+    "mirpur_12": {
+      "name_en": "Mirpur 12 (Pallabi)",
+      "name_bn": "মিরপুর-১২",
+      "lat": 23.8286,
+      "lng": 90.3642,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bangabandhu",
+        "Duaripara",
+        "Kalapani",
+        "Mirpur 12 (Pallabi)",
+        "Mirpur Rupnagar",
+        "Mirpur-12",
+        "Pallabi (Ceramic)",
+        "Pallabi (Mirpur-12)",
+        "কালাপানি",
+        "দুয়ারিপাড়া",
+        "দুয়ারীপাড়া",
+        "পল্লবী (মিরপুর-১২)",
+        "পল্লবী (সিরামিক)",
+        "বঙ্গবন্ধু",
+        "মিরপুর রূপনগর",
+        "মিরপুর-১২"
+      ]
+    },
+    "kalshi": {
+      "name_en": "Kalshi",
+      "name_bn": "কালশী",
+      "lat": 23.8195,
+      "lng": 90.3761,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kalshi",
+        "Kalshi Mor",
+        "কালশি",
+        "কালশি মোড়",
+        "কালশিমোড়",
+        "কালশী",
+        "কালশী মোড়",
+        "কালশীর মোড়",
+        "কালসী"
+      ]
+    },
+    "jatrabari": {
+      "name_en": "Jatrabari",
+      "name_bn": "যাত্রাবাড়ী",
+      "lat": 23.7104,
+      "lng": 90.4348,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Hanif Flyover",
+        "Janapath",
+        "Jatrabari",
+        "Mayor Mohammad Hanif Flyover",
+        "জনপথ",
+        "মেয়র মোহাম্মদ ফ্লাইওভার",
+        "যাত্রাবাড়ী",
+        "হানিফ ফ্লাইওভার"
+      ]
+    },
+    "signboard": {
+      "name_en": "Signboard",
+      "name_bn": "সাইনবোর্ড",
+      "lat": 23.6948,
+      "lng": 90.4833,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Signboard",
+        "সাইনবোর্ড"
+      ]
+    },
+    "postogola": {
+      "name_en": "Postogola",
+      "name_bn": "পোস্তগোলা",
+      "lat": 23.6939,
+      "lng": 90.4281,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Jurain",
+        "Postogola",
+        "Postogola Bridge",
+        "জুরাইন",
+        "পোস্তগোলা",
+        "পোস্তগোলা ব্রীজ"
+      ]
+    },
+    "mugda": {
+      "name_en": "Mugda / Basabo",
+      "name_bn": "মুগদা",
+      "lat": 23.7324,
+      "lng": 90.4337,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Basabo",
+        "Maniknagar",
+        "Mugda",
+        "Mugda / Basabo",
+        "TT Para",
+        "টিটিপাড়া",
+        "বাসাবো",
+        "মানিকনগর",
+        "মুগদা"
+      ]
+    },
+    "tikatuli": {
+      "name_en": "Tikatuli",
+      "name_bn": "টিকাটুলি",
+      "lat": 23.71898,
+      "lng": 90.42401,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Tikatuli",
+        "টিকাটুলি"
+      ]
+    },
+    "kanchpur": {
+      "name_en": "Kanchpur Bridge",
+      "name_bn": "কাঁচপুরব্রীজ",
+      "lat": 23.70325,
+      "lng": 90.51728,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kanchpur",
+        "Kanchpur Bridge",
+        "কাঁচপুর",
+        "কাঁচপুর ব্রীজ",
+        "কাঁচপুরব্রীজ"
+      ]
+    },
+    "shukrabad": {
+      "name_en": "Shukrabad",
+      "name_bn": "শুক্রাবাদ",
+      "lat": 23.74249,
+      "lng": 90.38059,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Shukrabad",
+        "শুক্রাবাদ"
+      ]
+    },
+    "buet": {
+      "name_en": "BUET",
+      "name_bn": "বুয়েট",
+      "lat": 23.7253,
+      "lng": 90.39117,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "BUET",
+        "বুয়েট"
+      ]
+    },
+    "college_gate": {
+      "name_en": "College Gate",
+      "name_bn": "কলেজগেট",
+      "lat": 23.76941,
+      "lng": 90.36833,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "College Gate",
+        "কলেজ গেইট",
+        "কলেজগেইট",
+        "কলেজগেট"
+      ]
+    },
+    "ecb_chattar": {
+      "name_en": "ECB Mor",
+      "name_bn": "ইসিবি মোড়",
+      "lat": 23.82258,
+      "lng": 90.39343,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "ECB Chattar",
+        "ECB Mor",
+        "Manikdi (ECB Mor)",
+        "ইসিবি চত্ত্বর",
+        "ইসিবি চত্বর",
+        "ইসিবি মোড়",
+        "মানিকদি (ইসিবি মোড়)"
+      ]
+    },
+    "mirpur_14": {
+      "name_en": "Mirpur-14",
+      "name_bn": "মিরপুর (১৪)",
+      "lat": 23.79884,
+      "lng": 90.38471,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mirpur-14",
+        "মিরপুর (১৪)",
+        "মিরপুর-১৪"
+      ]
+    },
+    "khilgaon_taltola": {
+      "name_en": "Khilgaon Taltola",
+      "name_bn": "খিলগাও তালতলা",
+      "lat": 23.75063,
+      "lng": 90.42476,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Khilgaon Taltola",
+        "খিলগাও তালতলা"
+      ]
+    },
+    "baipail": {
+      "name_en": "Baipail",
+      "name_bn": "বাইপাইল",
+      "lat": 23.90572,
+      "lng": 90.32315,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Baipail",
+        "বাইপাইল"
+      ]
+    },
+    "kamarpara": {
+      "name_en": "Kamarpara",
+      "name_bn": "কামারপাড়া",
+      "lat": 23.88919,
+      "lng": 90.38828,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kamarpara",
+        "কামার পাড়া",
+        "কামারপাড়া"
+      ]
+    },
+    "azampur": {
+      "name_en": "Azampur",
+      "name_bn": "আজমপুর",
+      "lat": 23.86801,
+      "lng": 90.40048,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Azampur",
+        "আজমপুর"
+      ]
+    },
+    "staff_road": {
+      "name_en": "Staff Road",
+      "name_bn": "স্টাফরোড",
+      "lat": 23.8117,
+      "lng": 90.40369,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Staff Road",
+        "স্টাফরোড"
+      ]
+    },
+    "babubazar": {
+      "name_en": "Babubazar Bridge",
+      "name_bn": "বাবু বাজার ব্রীজ",
+      "lat": 23.71205,
+      "lng": 90.40351,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Babubazar",
+        "Babubazar Bridge",
+        "বাবু বাজার",
+        "বাবু বাজার ব্রীজ",
+        "বাবুবাজার ব্রীজ"
+      ]
+    },
+    "keraniganj": {
+      "name_en": "Keraniganj (New Jail)",
+      "name_bn": "কেরানীগঞ্জ (নতুন জেলখানা)",
+      "lat": 23.7005,
+      "lng": 90.38264,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Keraniganj",
+        "Keraniganj (New Jail)",
+        "কেরানীগঞ্জ",
+        "কেরানীগঞ্জ (নতুন জেল খানা)",
+        "কেরানীগঞ্জ (নতুন জেলখানা)"
+      ]
+    },
+    "nabisco": {
+      "name_en": "Nabisco",
+      "name_bn": "নাবিস্কো",
+      "lat": 23.76926,
+      "lng": 90.40122,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Nabisco",
+        "নাবিস্কো"
+      ]
+    },
+    "fakirapul": {
+      "name_en": "Fakirapul",
+      "name_bn": "ফকিরাপুল",
+      "lat": 23.73255,
+      "lng": 90.41699,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Fakirapul",
+        "ফকিরাপুল"
+      ]
+    },
+    "ghatarchar": {
+      "name_en": "Ghatarchar",
+      "name_bn": "ঘাটারচর",
+      "lat": 23.73505,
+      "lng": 90.33544,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ghatarchar",
+        "ঘাটার চর",
+        "ঘাটারচর"
+      ]
+    },
+    "nadda": {
+      "name_en": "Nadda",
+      "name_bn": "নর্দ্দা",
+      "lat": 23.81037,
+      "lng": 90.41952,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Nadda",
+        "নর্দ্দা"
+      ]
+    },
+    "zirabo": {
+      "name_en": "Zirabo",
+      "name_bn": "জিরাব",
+      "lat": 23.91222,
+      "lng": 90.3194,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Zirabo",
+        "জিরাব",
+        "জিরাবো"
+      ]
+    },
+    "fantasy_kingdom": {
+      "name_en": "Fantasy Kingdom",
+      "name_bn": "ফ্যান্টাসী",
+      "lat": 23.93591,
+      "lng": 90.2923,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ashulia (Fantasy Kingdom)",
+        "Fantasy Kingdom",
+        "আশুলিয়া (ফ্যান্টাসি কিংডম)",
+        "ফ্যান্টাসি কিংডম",
+        "ফ্যান্টাসী",
+        "ফ্যান্টাসী কিংডম"
+      ]
+    },
+    "epz": {
+      "name_en": "EPZ",
+      "name_bn": "ইপিজেড",
+      "lat": 23.94864,
+      "lng": 90.27357,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "EPZ",
+        "ইপিজেট",
+        "ইপিজেড"
+      ]
+    },
+    "zirani": {
+      "name_en": "Zirani",
+      "name_bn": "জিরানী",
+      "lat": 23.99354,
+      "lng": 90.25564,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Zirani",
+        "Zirani Bazar",
+        "জিরানী",
+        "জিরানী বাজার"
+      ]
+    },
+    "nandan_park": {
+      "name_en": "Nandan Park",
+      "name_bn": "নন্দনপার্ক",
+      "lat": 24.03047,
+      "lng": 90.24027,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Nandan Park",
+        "নন্দন পার্ক",
+        "নন্দনপার্ক"
+      ]
+    },
+    "chandra": {
+      "name_en": "Chandra",
+      "name_bn": "চন্দ্রা",
+      "lat": 24.07484,
+      "lng": 90.20901,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Chandra",
+        "চন্দ্রা"
+      ]
+    },
+    "narayanganj": {
+      "name_en": "Link Road",
+      "name_bn": "লিংক রোড",
+      "lat": 23.62367,
+      "lng": 90.49881,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Link Road",
+        "Narayanganj",
+        "Narayanganj Chashara",
+        "Narayanganj Link Road",
+        "নাঃগঞ্জ লিংক রোড",
+        "নারায়ণগঞ্জ",
+        "নারায়নগঞ্জ",
+        "নারায়নগঞ্জ চাষারা",
+        "লিংক রোড"
+      ]
+    },
+    "savar": {
+      "name_en": "Savar",
+      "name_bn": "সাভার",
+      "lat": 23.8477,
+      "lng": 90.2587,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Savar",
+        "সাভার"
+      ]
+    },
+    "meradia_bazar": {
+      "name_en": "Meradia Bazar",
+      "name_bn": "মেরাদিয়া বাজার",
+      "lat": 23.76187,
+      "lng": 90.44426,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Meradia Bazar",
+        "মেরাদিয়া বাজার"
+      ]
+    },
+    "amulia_staff_quarter": {
+      "name_en": "Amulia Staff Quarter",
+      "name_bn": "আমুলিয়া স্টাফ কোয়ার্টার",
+      "lat": 23.73759,
+      "lng": 90.48226,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Amulia Staff Quarter",
+        "আমুলিয়া স্টাফ কোয়ার্টার"
+      ]
+    },
+    "tongi": {
+      "name_en": "Tongi",
+      "name_bn": "টঙ্গী",
+      "lat": 23.97883,
+      "lng": 90.38023,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Tongi",
+        "Tongi (Bastuhara)",
+        "Tongi Bastuhara",
+        "Tongi Bazar",
+        "টংগী",
+        "টংগী (বাস্তহারা)",
+        "টঙ্গী",
+        "টঙ্গী বাস্তহারা",
+        "টঙ্গীবাজার"
+      ]
+    },
+    "gazipur_chourasta": {
+      "name_en": "Gazipur Chourasta",
+      "name_bn": "গাজীপুর চৌঃ",
+      "lat": 23.98911,
+      "lng": 90.38157,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Chourasta",
+        "Gazipur Chourasta",
+        "Joydebpur Chourasta",
+        "গাজীপুর চৌঃ",
+        "গাজীপুর চৌরাস্তা",
+        "চৌরাস্তা",
+        "জয়দেবপুর চৌঃ"
+      ]
+    },
+    "rajendrapur": {
+      "name_en": "Rajendrapur",
+      "name_bn": "রাজেন্দ্রপুর",
+      "lat": 24.09537,
+      "lng": 90.40187,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rajendrapur",
+        "Rajendrapur Bazar",
+        "Rajendrapur Chourasta",
+        "রাজেন্দ্রপুর",
+        "রাজেন্দ্রপুর চৌঃ",
+        "রাজেন্দ্রপুর বাজার"
+      ]
+    },
+    "kapasia": {
+      "name_en": "Kapasia",
+      "name_bn": "কাপাসিয়া",
+      "lat": 24.103,
+      "lng": 90.5712,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kapasia",
+        "কাপাসিয়া"
+      ]
+    },
+    "sreepur": {
+      "name_en": "Sreepur",
+      "name_bn": "শ্রীপুর",
+      "lat": 24.19888,
+      "lng": 90.4782,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Sreepur",
+        "শ্রীপুর"
+      ]
+    },
+    "bormi": {
+      "name_en": "Bormi",
+      "name_bn": "বর্মী",
+      "lat": 24.22589,
+      "lng": 90.40953,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bormi",
+        "বর্মী"
+      ]
+    },
+    "konabari": {
+      "name_en": "Konabari",
+      "name_bn": "কোণাবাড়ী",
+      "lat": 24.00955,
+      "lng": 90.32063,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Konabari",
+        "কোণাবাড়ী",
+        "কোনাবাড়ী"
+      ]
+    },
+    "safipur": {
+      "name_en": "Safipur",
+      "name_bn": "সফিপুর",
+      "lat": 24.02936,
+      "lng": 90.26688,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Safipur",
+        "সফিপুর"
+      ]
+    },
+    "kaliakair": {
+      "name_en": "Kaliakair",
+      "name_bn": "কালিয়াকৈর",
+      "lat": 24.07758,
+      "lng": 90.20973,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kaliakair",
+        "কালিয়াকৈর"
+      ]
+    },
+    "gazipur": {
+      "name_en": "Gazipur",
+      "name_bn": "গাজীপুর",
+      "lat": 23.99972,
+      "lng": 90.4184,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Gazipur",
+        "গাজীপুর"
+      ]
+    },
+    "manikganj": {
+      "name_en": "Manikganj",
+      "name_bn": "মানিকগঞ্জ",
+      "lat": 23.83298,
+      "lng": 89.96669,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Manikganj",
+        "মানিকগঞ্জ"
+      ]
+    },
+    "cherag_ali": {
+      "name_en": "Cherag Ali",
+      "name_bn": "চেরাগআলী",
+      "lat": 23.90577,
+      "lng": 90.39911,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Cherag Ali",
+        "চেরাগআলী"
+      ]
+    },
+    "board_bazar": {
+      "name_en": "Board Bazar",
+      "name_bn": "বোর্ড বাজার",
+      "lat": 23.94521,
+      "lng": 90.38252,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Board Bazar",
+        "বোর্ড বাজার"
+      ]
+    },
+    "madanpur": {
+      "name_en": "Madanpur",
+      "name_bn": "মদনপুর",
+      "lat": 23.6097,
+      "lng": 90.51941,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Madanpur",
+        "মদনপুর"
+      ]
+    },
+    "nayabazar": {
+      "name_en": "Nayabazar",
+      "name_bn": "নয়াবাজার",
+      "lat": 23.7138,
+      "lng": 90.4059,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Nayabazar",
+        "Nayabazar (2nd Buriganga Bridge)",
+        "নয়াবাজার",
+        "নয়াবাজার (২নং বুড়িগঙ্গা সেতু)"
+      ]
+    },
+    "jinjira": {
+      "name_en": "Jinjira",
+      "name_bn": "জিঞ্জিরা",
+      "lat": 23.70485,
+      "lng": 90.39354,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Jinjira",
+        "জিঞ্জিরা"
+      ]
+    },
+    "nawabganj": {
+      "name_en": "Nawabganj",
+      "name_bn": "নবাবগঞ্জ",
+      "lat": 23.66052,
+      "lng": 90.16048,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Nawabganj",
+        "নবাবগঞ্জ"
+      ]
+    },
+    "bhulta": {
+      "name_en": "Bhulta",
+      "name_bn": "ভুলতা",
+      "lat": 23.78368,
+      "lng": 90.56734,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bhulta",
+        "Bhulta (Gausia)",
+        "ভুলতা",
+        "ভুলতা (গাউছিয়া)"
+      ]
+    },
+    "sonargaon": {
+      "name_en": "Mograpara",
+      "name_bn": "মোগড়া পাড়া",
+      "lat": 23.6476,
+      "lng": 90.6105,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mograpara",
+        "Sonargaon Mograpara",
+        "মোগড়া পাড়া",
+        "সোনারগাঁও মোগড়া পাড়া"
+      ]
+    },
+    "meghna_ghat": {
+      "name_en": "Meghna Ghat",
+      "name_bn": "মেঘনা ঘাট",
+      "lat": 23.61913,
+      "lng": 90.6158,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Meghna Ghat",
+        "মেঘনা ঘাট",
+        "মেঘনাঘাট"
+      ]
+    },
+    "chankharpul": {
+      "name_en": "Chankharpul",
+      "name_bn": "চাঁনখারপুল",
+      "lat": 23.72313,
+      "lng": 90.39989,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Chankharpul",
+        "চাঁনখারপুল",
+        "চানখারপুর",
+        "চানখারপুল"
+      ]
+    },
+    "palashi": {
+      "name_en": "Palashi",
+      "name_bn": "পলাশী",
+      "lat": 23.72623,
+      "lng": 90.38725,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Palashi",
+        "পলাশী"
+      ]
+    },
+    "dhamrai": {
+      "name_en": "Dhamrai",
+      "name_bn": "ধামরাই",
+      "lat": 23.91835,
+      "lng": 90.21421,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhamrai",
+        "ধামরাই"
+      ]
+    },
+    "kachukhet": {
+      "name_en": "Kachukhet",
+      "name_bn": "কচুক্ষেত",
+      "lat": 23.79346,
+      "lng": 90.38976,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kachukhet",
+        "কচুক্ষেত"
+      ]
+    },
+    "sainik_club": {
+      "name_en": "Sainik Club",
+      "name_bn": "সৈনিক ক্লাব",
+      "lat": 23.79123,
+      "lng": 90.39953,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Sainik Club",
+        "সৈনিক ক্লাব"
+      ]
+    },
+    "beraid": {
+      "name_en": "Beraid",
+      "name_bn": "বেরাইদ",
+      "lat": 23.7885,
+      "lng": 90.454,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Beraid",
+        "বেরাইদ"
+      ]
+    },
+    "mirpur_dohs": {
+      "name_en": "Mirpur DOHS",
+      "name_bn": "মিরপুর ডিওএইচ এস",
+      "lat": 23.83698,
+      "lng": 90.36936,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mirpur DOHS",
+        "মিরপুর ডিওএইচ এস"
+      ]
+    },
+    "ashulia": {
+      "name_en": "Ashulia",
+      "name_bn": "আশুলিয়া",
+      "lat": 23.89699,
+      "lng": 90.32896,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ashulia",
+        "আশুলিয়া"
+      ]
+    },
+    "nabinagar": {
+      "name_en": "Nabinagar (Savar)",
+      "name_bn": "নবীনগর (সাভার)",
+      "lat": 23.91237,
+      "lng": 90.26052,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Nabinagar",
+        "Nabinagar (Savar)",
+        "নবীনগর",
+        "নবীনগর (সাভার)"
+      ]
+    },
+    "mawa_ghat": {
+      "name_en": "Mawa Ferry Ghat",
+      "name_bn": "মাওয়া ফেরীঘাট",
+      "lat": 23.4712,
+      "lng": 90.2623,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mawa Ferry Ghat",
+        "Mawa Ghat",
+        "মাওয়া ফেরীঘাট",
+        "মাওয়াঘাট"
+      ]
+    },
+    "atibazar": {
+      "name_en": "Atibazar",
+      "name_bn": "আটিবাজার",
+      "lat": 23.73003,
+      "lng": 90.3335,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Atibazar",
+        "আটিবাজার"
+      ]
+    },
+    "aminbazar": {
+      "name_en": "Aminbazar",
+      "name_bn": "আমিন বাজার",
+      "lat": 23.78649,
+      "lng": 90.33018,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Aminbazar",
+        "আমিন বাজার"
+      ]
+    },
+    "hemayetpur": {
+      "name_en": "Hemayetpur",
+      "name_bn": "হেমায়েতপুর",
+      "lat": 23.79353,
+      "lng": 90.27087,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Hemayetpur",
+        "হেমায়েতপুর"
+      ]
+    },
+    "mirpur_6": {
+      "name_en": "Mirpur-6",
+      "name_bn": "মিরপুর-৬",
+      "lat": 23.81072,
+      "lng": 90.36419,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mirpur-6",
+        "মিরপুর-৬"
+      ]
+    },
+    "demra_staff_quarter": {
+      "name_en": "Staff Quarter",
+      "name_bn": "স্টাফ কোয়ার্টার",
+      "lat": 23.71983,
+      "lng": 90.49046,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Demra Staff Quarter",
+        "Staff Quarter",
+        "ডেমরা স্টাফ কোয়ার্টার",
+        "স্টাফ কোয়ার্টার"
+      ]
+    },
+    "bakshibazar": {
+      "name_en": "Bakshibazar",
+      "name_bn": "বকশিবাজার",
+      "lat": 23.7223,
+      "lng": 90.39552,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bakshibazar",
+        "বকশিবাজার"
+      ]
+    },
+    "bhashantek": {
+      "name_en": "Bhashantek",
+      "name_bn": "ভাষানটেক",
+      "lat": 23.81359,
+      "lng": 90.38982,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bhashantek",
+        "ভাষানটেক"
+      ]
+    },
+    "kalampur": {
+      "name_en": "Kalampur",
+      "name_bn": "কালামপুর",
+      "lat": 23.91792,
+      "lng": 90.15465,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kalampur",
+        "কালামপুর"
+      ]
+    },
+    "rajarbagh": {
+      "name_en": "Rajarbagh",
+      "name_bn": "রাজারবাগ",
+      "lat": 23.73826,
+      "lng": 90.41758,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rajarbagh",
+        "রাজারবাগ"
+      ]
+    },
+    "ittefaq": {
+      "name_en": "Ittefaq",
+      "name_bn": "ইত্তেফাক",
+      "lat": 23.7172,
+      "lng": 90.42308,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ittefaq",
+        "ইত্তেফাক"
+      ]
+    },
+    "khilgaon_railgate": {
+      "name_en": "Khilgaon Railgate",
+      "name_bn": "খিলগাও রেলগেট",
+      "lat": 23.74151,
+      "lng": 90.42923,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Khilgaon Railgate",
+        "খিলগাঁও রেলগেট",
+        "খিলগাও রেলগেট"
+      ]
+    },
+    "ubl": {
+      "name_en": "UBL",
+      "name_bn": "ইউবিএল",
+      "lat": 23.72889,
+      "lng": 90.41358,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "UBL",
+        "ইউবিএল"
+      ]
+    },
+    "balughat": {
+      "name_en": "Balughat",
+      "name_bn": "বালুঘাট",
+      "lat": 23.7565,
+      "lng": 90.3897,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Balughat",
+        "বালুঘাট"
+      ]
+    },
+    "uttara_raniganj": {
+      "name_en": "Uttara (Raniganj)",
+      "name_bn": "উত্তরা (রাণীগঞ্জ)",
+      "lat": 23.7977,
+      "lng": 90.4252,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Uttara (Raniganj)",
+        "উত্তরা (রাণীগঞ্জ)"
+      ]
+    },
+    "titumir_college": {
+      "name_en": "Titumir College",
+      "name_bn": "তিতুমীর কলেজ",
+      "lat": 23.77917,
+      "lng": 90.40773,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Titumir College",
+        "তিতুমীর কলেজ"
+      ]
+    },
+    "dayaganj_road": {
+      "name_en": "Dayaganj Road",
+      "name_bn": "দয়াগঞ্জ রোড",
+      "lat": 23.7143,
+      "lng": 90.42417,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dayaganj Road",
+        "দয়াগঞ্জ রোড"
+      ]
+    },
+    "dhopkhola": {
+      "name_en": "Dhopkhola",
+      "name_bn": "ধোপখোলা",
+      "lat": 23.733,
+      "lng": 90.3838,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhopkhola",
+        "ধোপখোলা"
+      ]
+    },
+    "priyangon_gate": {
+      "name_en": "Priyangon Gate",
+      "name_bn": "প্রিয়াঙ্গন গেট",
+      "lat": 23.80213,
+      "lng": 90.35251,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Priyangon Gate",
+        "প্রিয়াঙ্গন গেট"
+      ]
+    },
+    "eastern_housing": {
+      "name_en": "Eastern Housing",
+      "name_bn": "ইস্টার্ন হাউজিং",
+      "lat": 23.82754,
+      "lng": 90.34487,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Eastern Housing",
+        "ইস্টার্ন হাউজিং"
+      ]
+    },
+    "dhour": {
+      "name_en": "Dhour",
+      "name_bn": "ধওর",
+      "lat": 23.87895,
+      "lng": 90.32941,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhour",
+        "ধউর",
+        "ধওর"
+      ]
+    },
+    "rajabari": {
+      "name_en": "Rajabari",
+      "name_bn": "রাজাবাড়ী",
+      "lat": 24.09842,
+      "lng": 90.4696,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rajabari",
+        "রাজাবাড়ী"
+      ]
+    },
+    "hotapara": {
+      "name_en": "Hotapara",
+      "name_bn": "হোতাপাড়া",
+      "lat": 24.11278,
+      "lng": 90.41471,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Hotapara",
+        "হোতাপাড়া"
+      ]
+    },
+    "bagher_bazar": {
+      "name_en": "Bagher Bazar",
+      "name_bn": "বাঘের বাজার",
+      "lat": 24.1363,
+      "lng": 90.43206,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bagher Bazar",
+        "বাঘের বাজার"
+      ]
+    },
+    "mawna_chourasta": {
+      "name_en": "Mawna Chourasta",
+      "name_bn": "মাওনা চৌরাস্তা",
+      "lat": 24.149,
+      "lng": 90.44143,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mawna Chourasta",
+        "মাওনা চৌরাস্তা"
+      ]
+    },
+    "paturia": {
+      "name_en": "Paturia",
+      "name_bn": "পাটুরিয়া",
+      "lat": 23.83298,
+      "lng": 89.96669,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Paturia",
+        "পাটুরিয়া"
+      ]
+    },
+    "madanganj": {
+      "name_en": "Madanganj",
+      "name_bn": "মদনগঞ্জ",
+      "lat": 23.7145,
+      "lng": 90.4268,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Madanganj",
+        "মদনগঞ্জ"
+      ]
+    },
+    "shonir_akhra": {
+      "name_en": "Shonir Akhra",
+      "name_bn": "শনিরআখড়া",
+      "lat": 23.68038,
+      "lng": 90.45696,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Shonir Akhra",
+        "শনির আখড়া",
+        "শনিরআখড়া"
+      ]
+    },
+    "rayerbag": {
+      "name_en": "Rayerbag",
+      "name_bn": "রায়েরবাগ",
+      "lat": 23.66537,
+      "lng": 90.46804,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rayerbag",
+        "রায়েরবাগ"
+      ]
+    },
+    "dhaleshwar": {
+      "name_en": "Dhaleshwar",
+      "name_bn": "ধলেশ্বর",
+      "lat": 23.7104,
+      "lng": 90.4348,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhaleshwar",
+        "ধলেশ্বর"
+      ]
+    },
+    "progoti_sarani": {
+      "name_en": "Progoti Sarani",
+      "name_bn": "প্রগতি সরনী",
+      "lat": 23.79179,
+      "lng": 90.40886,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Progoti Sarani",
+        "প্রগতি সরণী",
+        "প্রগতি সরনী"
+      ]
+    },
+    "konakhola": {
+      "name_en": "Konakhola Bazar",
+      "name_bn": "কোণাখোলা বাজার",
+      "lat": 23.6985,
+      "lng": 90.36014,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Konakhola",
+        "Konakhola Bazar",
+        "কোণাখোলা বাজার",
+        "কোনাখোলা"
+      ]
+    },
+    "ramer_kanda": {
+      "name_en": "Ramer Kanda",
+      "name_bn": "রামের কান্দা",
+      "lat": 23.69311,
+      "lng": 90.33182,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ramer Kanda",
+        "রামের কান্দা"
+      ]
+    },
+    "syedpur": {
+      "name_en": "Syedpur",
+      "name_bn": "সৈয়দপুর",
+      "lat": 23.68828,
+      "lng": 90.30641,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Syedpur",
+        "সৈয়দপুর"
+      ]
+    },
+    "kharshur": {
+      "name_en": "Kharshur",
+      "name_bn": "খারশুর",
+      "lat": 23.67792,
+      "lng": 90.25196,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kharshur",
+        "খারশুর"
+      ]
+    },
+    "tikorpur": {
+      "name_en": "Tikorpur",
+      "name_bn": "টিকরপুর",
+      "lat": 23.67171,
+      "lng": 90.21929,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Tikorpur",
+        "টকরপুর",
+        "টিকরপুর"
+      ]
+    },
+    "agla_bazar": {
+      "name_en": "Agla Bazar",
+      "name_bn": "আগলা বাজার",
+      "lat": 23.67005,
+      "lng": 90.21058,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Agla Bazar",
+        "আগলা বাজার"
+      ]
+    },
+    "boxnagar": {
+      "name_en": "Boxnagar",
+      "name_bn": "বক্সনগর",
+      "lat": 23.6648,
+      "lng": 90.18299,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Boxnagar",
+        "বক্সনগর"
+      ]
+    },
+    "shurganj": {
+      "name_en": "Shurganj",
+      "name_bn": "শুরগঞ্জ",
+      "lat": 23.66231,
+      "lng": 90.16992,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Shurganj",
+        "শুরগঞ্জ"
+      ]
+    },
+    "bagmara": {
+      "name_en": "Bagmara",
+      "name_bn": "বাগমারা",
+      "lat": 23.66176,
+      "lng": 90.16702,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bagmara",
+        "বাগমারা"
+      ]
+    },
+    "majhir_kanda": {
+      "name_en": "Majhir Kanda",
+      "name_bn": "মাঝির কান্দা",
+      "lat": 23.66052,
+      "lng": 90.16048,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Majhir Kanda",
+        "মাঝির কান্দা"
+      ]
+    },
+    "bandura": {
+      "name_en": "Bandura",
+      "name_bn": "বান্দুরা",
+      "lat": 23.66052,
+      "lng": 90.16048,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bandura",
+        "বান্দুরা"
+      ]
+    },
+    "baruakhali": {
+      "name_en": "Baruakhali",
+      "name_bn": "বারুয়াখালী",
+      "lat": 23.66052,
+      "lng": 90.16048,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Baruakhali",
+        "বারুয়াখালী"
+      ]
+    },
+    "khashiakhali_beribadh": {
+      "name_en": "Khashiakhali Beribadh",
+      "name_bn": "খাসিয়াখালী বেড়িবাঁধ",
+      "lat": 23.66052,
+      "lng": 90.16048,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Beribadh",
+        "Khashiakhali Beribadh",
+        "খাইস্যাখালী বেড়ীবাঁধ",
+        "খাসিয়াখালী বেড়িবাঁধ",
+        "বেড়ীবাঁধ"
+      ]
+    },
+    "bosila": {
+      "name_en": "Bosila",
+      "name_bn": "বসিলা",
+      "lat": 23.7603,
+      "lng": 90.3725,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bosila",
+        "Bosila Bridge",
+        "বছিলা",
+        "বসিলা",
+        "বসিলা ব্রীজ"
+      ]
+    },
+    "cantonment_signal_gate": {
+      "name_en": "Cantonment Signal Gate",
+      "name_bn": "ক্যান্টনমেন্ট সিগন্যাল গেট",
+      "lat": 23.80606,
+      "lng": 90.3925,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Cantonment Signal Gate",
+        "ক্যান্টনমেন্ট সিগন্যাল গেট"
+      ]
+    },
+    "workshop": {
+      "name_en": "Workshop",
+      "name_bn": "ওয়ার্ক সপ",
+      "lat": 23.78128,
+      "lng": 90.3911,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Workshop",
+        "ওয়ার্ক সপ"
+      ]
+    },
+    "tantibazar": {
+      "name_en": "Tantibazar",
+      "name_bn": "তাতি বাজার",
+      "lat": 23.71772,
+      "lng": 90.40755,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Tantibazar",
+        "তাতি বাজার"
+      ]
+    },
+    "chunkutia": {
+      "name_en": "Chunkutia",
+      "name_bn": "চুন কুটিয়া",
+      "lat": 23.70895,
+      "lng": 90.39791,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Chunkutia",
+        "চুন কুটিয়া"
+      ]
+    },
+    "mascot_plaza": {
+      "name_en": "Mascot Plaza",
+      "name_bn": "মাস্কট প্লাজা",
+      "lat": 23.85912,
+      "lng": 90.38822,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Mascot Plaza",
+        "মাস্কট প্লাজা"
+      ]
+    },
+    "khilgaon_flyover": {
+      "name_en": "Khilgaon Flyover",
+      "name_bn": "খিলগাও ফ্লাইওভার",
+      "lat": 23.7429,
+      "lng": 90.43,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Khilgaon Flyover",
+        "খিলগাঁও ফ্লাইওভার",
+        "খিলগাও ফ্লাইওভার"
+      ]
+    },
+    "zillur_rahman_flyover": {
+      "name_en": "Zillur Rahman Flyover",
+      "name_bn": "মোঃ জিল্লুর রহমান ফ্লাইওভার",
+      "lat": 23.82008,
+      "lng": 90.39256,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Zillur Rahman Flyover",
+        "জিল্লুর রহমান ফ্লাইওভার",
+        "মোঃ জিল্লুর রহমান ফ্লাইওভার"
+      ]
+    },
+    "trimohoni": {
+      "name_en": "Trimohoni",
+      "name_bn": "ত্রিমোহনী",
+      "lat": 23.75466,
+      "lng": 90.44956,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Trimohoni",
+        "ত্রিমোহনী"
+      ]
+    },
+    "nardapara_bridge": {
+      "name_en": "Nardapara Bridge",
+      "name_bn": "নর্দাপাড়া ব্রীজ",
+      "lat": 23.74743,
+      "lng": 90.46342,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Nardapara Bridge",
+        "নর্দাপাড়া ব্রীজ"
+      ]
+    },
+    "monthahajir_mor": {
+      "name_en": "Monthahajir Mor",
+      "name_bn": "মন্থাহাজীর মোড়",
+      "lat": 23.74511,
+      "lng": 90.46785,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Monthahajir Mor",
+        "মন্থাহাজীর মোড়"
+      ]
+    },
+    "ikuria": {
+      "name_en": "Ikuria",
+      "name_bn": "ইকুরিয়া",
+      "lat": 23.6939,
+      "lng": 90.4281,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Ikuria",
+        "ইকুরিয়া"
+      ]
+    },
+    "urojahaj_crossing": {
+      "name_en": "Urojahaj Crossing",
+      "name_bn": "উড়োজাহাজ ক্রসিং",
+      "lat": 23.7648,
+      "lng": 90.37657,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Urojahaj Crossing",
+        "উড়োজাহাজ ক্রসিং"
+      ]
+    },
+    "kurmitola_general_hospital": {
+      "name_en": "Kurmitola General Hospital",
+      "name_bn": "কুর্মিটোলা জেনারেল হাসপাতাল",
+      "lat": 23.81557,
+      "lng": 90.40471,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kurmitola General Hospital",
+        "কুর্মিটোলা জেনারেল হাসপাতাল"
+      ]
+    },
+    "sultana_kamal_bridge": {
+      "name_en": "Sultana Kamal Bridge",
+      "name_bn": "সুলতানা কামাল ব্রীজ",
+      "lat": 23.71473,
+      "lng": 90.49871,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Sultana Kamal Bridge",
+        "সুলতানা কামাল ব্রীজ"
+      ]
+    },
+    "tarabo_bishwa_road": {
+      "name_en": "Tarabo Bishwa Road",
+      "name_bn": "তারাবো বিশ্বরোড",
+      "lat": 23.70963,
+      "lng": 90.50696,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Tarabo Bishwa Road",
+        "তারাবো বিশ্বরোড"
+      ]
+    },
+    "demra_bridge": {
+      "name_en": "Demra Bridge",
+      "name_bn": "ডেমরা ব্রীজ",
+      "lat": 23.71983,
+      "lng": 90.49046,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Demra Bridge",
+        "ডেমরা ব্রীজ"
+      ]
+    },
+    "meradia_notun_rasta": {
+      "name_en": "Meradia (Notun Rasta)",
+      "name_bn": "মেরাদিয়া (নতুন রাস্তা)",
+      "lat": 23.74861,
+      "lng": 90.45299,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Meradia (Notun Rasta)",
+        "মেরাদিয়া (নতুন রাস্তা)"
+      ]
+    },
+    "shialbari": {
+      "name_en": "Shialbari",
+      "name_bn": "শিয়ালবাড়ী",
+      "lat": 23.807,
+      "lng": 90.3686,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Shialbari",
+        "শিয়ালবাড়ী"
+      ]
+    },
+    "demra": {
+      "name_en": "Demra",
+      "name_bn": "ডেমরা",
+      "lat": 23.75195,
+      "lng": 90.48396,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Demra",
+        "ডেমরা"
+      ]
+    },
+    "rupshi": {
+      "name_en": "Rupshi",
+      "name_bn": "রূপসী",
+      "lat": 23.76396,
+      "lng": 90.51551,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rupshi",
+        "রূপসী"
+      ]
+    },
+    "barpa": {
+      "name_en": "Barpa",
+      "name_bn": "বরপা",
+      "lat": 23.76796,
+      "lng": 90.52603,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Barpa",
+        "বরপা"
+      ]
+    },
+    "chittagong_road": {
+      "name_en": "Chittagong Road",
+      "name_bn": "চিটাগাং রোড",
+      "lat": 23.69994,
+      "lng": 90.50398,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Chittagong Road",
+        "চিটাগাং রোড"
+      ]
+    },
+    "kamrangirchar_beribadh": {
+      "name_en": "Kamrangirchar (Beribadh)",
+      "name_bn": "কামরাঙ্গীরচর (বেড়ীবাঁধ)",
+      "lat": 23.7574,
+      "lng": 90.3627,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kamrangirchar (Beribadh)",
+        "কামরাঙ্গীরচর (বেড়ীবাঁধ)"
+      ]
+    },
+    "dhour_mor": {
+      "name_en": "Dhour Mor",
+      "name_bn": "ধউর মোড়",
+      "lat": 23.89922,
+      "lng": 90.33263,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Dhour Mor",
+        "ধউর মোড়"
+      ]
+    },
+    "narsinghapur": {
+      "name_en": "Narsinghapur",
+      "name_bn": "নরসিংহপুর",
+      "lat": 23.95622,
+      "lng": 90.31996,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Narsinghapur",
+        "নরসিংহপুর"
+      ]
+    },
+    "kashimpur": {
+      "name_en": "Kashimpur",
+      "name_bn": "কাশেমপুর",
+      "lat": 23.98288,
+      "lng": 90.32029,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kashimpur",
+        "কাশেমপুর"
+      ]
+    },
+    "islampur": {
+      "name_en": "Islampur",
+      "name_bn": "ইসলামপুর",
+      "lat": 23.91399,
+      "lng": 90.22956,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Islampur",
+        "ইসলামপুর"
+      ]
+    },
+    "baniajuri": {
+      "name_en": "Baniajuri",
+      "name_bn": "বানিয়াজুড়ি",
+      "lat": 23.83298,
+      "lng": 89.96669,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Baniajuri",
+        "বানিয়াজুড়ি"
+      ]
+    },
+    "barangail": {
+      "name_en": "Barangail",
+      "name_bn": "বরংগাইল",
+      "lat": 23.83298,
+      "lng": 89.96669,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Barangail",
+        "বরংগাইল"
+      ]
+    },
+    "uthuli": {
+      "name_en": "Uthuli",
+      "name_bn": "উথুলী",
+      "lat": 23.83298,
+      "lng": 89.96669,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Uthuli",
+        "উথুলী"
+      ]
+    },
+    "bhawar_viti_south_keraniganj": {
+      "name_en": "Bhawar Viti (South Keraniganj)",
+      "name_bn": "ভাওয়ার ভিটি (দক্ষিণ কেরানীগঞ্জ)",
+      "lat": 24.09537,
+      "lng": 90.40187,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bhawar Viti (South Keraniganj)",
+        "ভাওয়ার ভিটি (দক্ষিণ কেরানীগঞ্জ)"
+      ]
+    },
+    "abdullahpur_jailkhana": {
+      "name_en": "Abdullahpur (Jailkhana)",
+      "name_bn": "আব্দুল্লাহপুর (জেলখানা)",
+      "lat": 24.09537,
+      "lng": 90.40187,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Abdullahpur (Jailkhana)",
+        "আব্দুল্লাহপুর (জেলখানা)"
+      ]
+    },
+    "chunkutia_bazar": {
+      "name_en": "Chunkutia Bazar",
+      "name_bn": "চুনকুটিয়া বাজার",
+      "lat": 23.85144,
+      "lng": 90.40291,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Chunkutia Bazar",
+        "চুনকুটিয়া বাজার"
+      ]
+    },
+    "kadamtali": {
+      "name_en": "Kadamtali",
+      "name_bn": "কদমতলী",
+      "lat": 23.81078,
+      "lng": 90.40309,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Kadamtali",
+        "কদমতলী"
+      ]
+    },
+    "rohitpur": {
+      "name_en": "Rohitpur",
+      "name_bn": "রুহিতপুর",
+      "lat": 23.68935,
+      "lng": 90.31204,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Rohitpur",
+        "রুহিতপুর"
+      ]
+    },
+    "komorganj": {
+      "name_en": "Komorganj",
+      "name_bn": "কোমরগঞ্জ",
+      "lat": 23.66134,
+      "lng": 90.1648,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Komorganj",
+        "কোমরগঞ্জ"
+      ]
+    },
+    "khilgaon_khidma_hospital": {
+      "name_en": "Khilgaon Khidma Hospital",
+      "name_bn": "খিলগাঁও খিদমা হাসপাতাল",
+      "lat": 23.74151,
+      "lng": 90.42923,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Khilgaon Khidma Hospital",
+        "খিলগাঁও খিদমা হাসপাতাল"
+      ]
+    },
+    "bejgaon_chourasta": {
+      "name_en": "Bejgaon Chourasta",
+      "name_bn": "বেজগাঁও চৌরাস্তা",
+      "lat": 23.54254,
+      "lng": 90.30413,
+      "source": "brta_official",
+      "is_hub": false,
+      "brta_aliases": [
+        "Bejgaon Chourasta",
+        "বেজগাঁও চৌরাস্তা"
+      ]
+    }
+  },
+  "buses": [
+    {
+      "id": "brta_a_101",
+      "name_en": "Shikhor Paribahan / Bikash Paribahan",
+      "name_bn": "শিখর পরিবহন / বিকাশ পরিবহন",
+      "operators": [
+        {
+          "name_en": "Shikhor Paribahan",
+          "name_bn": "শিখর পরিবহন"
+        },
+        {
+          "name_en": "Bikash Paribahan",
+          "name_bn": "বিকাশ পরিবহন"
+        }
+      ],
+      "brta_route_code": "A-101",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kalshi",
+        "mirpur_12",
+        "mirpur_10",
+        "kazipara",
+        "shewrapara",
+        "farmgate",
+        "shahbagh",
+        "paltan",
+        "gulistan",
+        "tikatuli",
+        "sayedabad",
+        "jatrabari",
+        "signboard",
+        "kanchpur"
+      ],
+      "stop_km": {
+        "kalshi": 0.0,
+        "mirpur_12": 2.2,
+        "mirpur_10": 4.7,
+        "kazipara": 6.1,
+        "shewrapara": 6.8,
+        "farmgate": 11.4,
+        "shahbagh": 13.7,
+        "paltan": 15.6,
+        "gulistan": 16.6,
+        "tikatuli": 17.8,
+        "sayedabad": 18.9,
+        "jatrabari": 19.9,
+        "signboard": 24.8,
+        "kanchpur": 28.8
+      }
+    },
+    {
+      "id": "brta_a_102",
+      "name_en": "Bikash Paribahan / Thikana Express",
+      "name_bn": "বিকাশ পরিবহন / ঠিকানা এক্সপ্রেস",
+      "operators": [
+        {
+          "name_en": "Bikash Paribahan",
+          "name_bn": "বিকাশ পরিবহন"
+        },
+        {
+          "name_en": "Thikana Express",
+          "name_bn": "ঠিকানা এক্সপ্রেস"
+        }
+      ],
+      "brta_route_code": "A-102",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "farmgate",
+        "press_club",
+        "sadarghat"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_11": 0.4,
+        "mirpur_10": 2.3,
+        "kazipara": 3.7,
+        "farmgate": 9.0,
+        "press_club": 13.2,
+        "sadarghat": 14.7
+      }
+    },
+    {
+      "id": "brta_a_105",
+      "name_en": "BRTA Route A-105 (Pallabi (Duaripara)–Dhakeshwari)",
+      "name_bn": "পল্লবী (দুয়ারীপাড়া)–ঢাকেশ্বরী (A-105)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-105",
+          "name_bn": "বিআরটিএ রুট A-105"
+        }
+      ],
+      "brta_route_code": "A-105",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "shewrapara",
+        "agargaon",
+        "kalabagan",
+        "shukrabad",
+        "azimpur"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_11": 1.3,
+        "mirpur_10": 3.2,
+        "kazipara": 4.6,
+        "shewrapara": 5.3,
+        "agargaon": 7.0,
+        "kalabagan": 10.6,
+        "shukrabad": 11.1,
+        "azimpur": 15.1
+      }
+    },
+    {
+      "id": "brta_a_110",
+      "name_en": "BRTA Route A-110 (Duaripara–Dhakeshwari)",
+      "name_bn": "দুয়ারীপাড়া–ঢাকেশ্বরী (A-110)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-110",
+          "name_bn": "বিআরটিএ রুট A-110"
+        }
+      ],
+      "brta_route_code": "A-110",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_2",
+        "mirpur_1",
+        "technical",
+        "asad_gate",
+        "science_lab",
+        "buet",
+        "gulistan"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_2": 2.0,
+        "mirpur_1": 3.7,
+        "technical": 4.6,
+        "asad_gate": 9.1,
+        "science_lab": 11.8,
+        "buet": 14.9,
+        "gulistan": 16.7
+      }
+    },
+    {
+      "id": "brta_a_111",
+      "name_en": "Bihanga Paribahan / Shikhor Paribahan",
+      "name_bn": "বিহঙ্গ পরিবহন / শিখর পরিবহন",
+      "operators": [
+        {
+          "name_en": "Bihanga Paribahan",
+          "name_bn": "বিহঙ্গ পরিবহন"
+        },
+        {
+          "name_en": "Shikhor Paribahan",
+          "name_bn": "শিখর পরিবহন"
+        }
+      ],
+      "brta_route_code": "A-111",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "farmgate",
+        "paltan",
+        "gulistan",
+        "motijheel"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_11": 0.7,
+        "mirpur_10": 2.6,
+        "kazipara": 3.7,
+        "farmgate": 9.0,
+        "paltan": 13.5,
+        "gulistan": 13.8,
+        "motijheel": 17.0
+      }
+    },
+    {
+      "id": "brta_a_114",
+      "name_en": "Shadhin Express / Thikana Express",
+      "name_bn": "স্বাধীন এক্সপ্রেস / ঠিকানা এক্সপ্রেস",
+      "operators": [
+        {
+          "name_en": "Shadhin Express",
+          "name_bn": "স্বাধীন এক্সপ্রেস"
+        },
+        {
+          "name_en": "Thikana Express",
+          "name_bn": "ঠিকানা এক্সপ্রেস"
+        }
+      ],
+      "brta_route_code": "A-114",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "technical",
+        "kallyanpur",
+        "shyamoli",
+        "college_gate",
+        "asad_gate",
+        "farmgate",
+        "kawran_bazar",
+        "shahbagh",
+        "press_club",
+        "gulistan",
+        "ittefaq",
+        "sayedabad"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "technical": 2.7,
+        "kallyanpur": 5.0,
+        "shyamoli": 5.4,
+        "college_gate": 6.3,
+        "asad_gate": 7.2,
+        "farmgate": 9.0,
+        "kawran_bazar": 10.0,
+        "shahbagh": 11.4,
+        "press_club": 13.1,
+        "gulistan": 14.1,
+        "ittefaq": 17.2,
+        "sayedabad": 18.3
+      }
+    },
+    {
+      "id": "brta_a_115",
+      "name_en": "Thikana Express / Trans Silva",
+      "name_bn": "ঠিকানা এক্সপ্রেস / ট্রান্স সিলভা",
+      "operators": [
+        {
+          "name_en": "Thikana Express",
+          "name_bn": "ঠিকানা এক্সপ্রেস"
+        },
+        {
+          "name_en": "Trans Silva",
+          "name_bn": "ট্রান্স সিলভা"
+        }
+      ],
+      "brta_route_code": "A-115",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "technical",
+        "kallyanpur",
+        "shyamoli",
+        "college_gate",
+        "shukrabad",
+        "kalabagan",
+        "science_lab",
+        "shahbagh",
+        "press_club",
+        "gulistan",
+        "motijheel",
+        "jatrabari"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "technical": 1.0,
+        "kallyanpur": 3.2,
+        "shyamoli": 3.9,
+        "college_gate": 4.6,
+        "shukrabad": 6.8,
+        "kalabagan": 7.4,
+        "science_lab": 8.4,
+        "shahbagh": 9.7,
+        "press_club": 11.5,
+        "gulistan": 12.5,
+        "motijheel": 13.8,
+        "jatrabari": 17.6
+      }
+    },
+    {
+      "id": "brta_a_119",
+      "name_en": "BRTA Route A-119 (Duaripara–Victoria Park)",
+      "name_bn": "দুয়ারিপাড়া–ভিক্টোরিয়া পার্ক (A-119)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-119",
+          "name_bn": "বিআরটিএ রুট A-119"
+        }
+      ],
+      "brta_route_code": "A-119",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "farmgate",
+        "press_club",
+        "sadarghat"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_11": 1.8,
+        "mirpur_10": 3.7,
+        "kazipara": 5.1,
+        "farmgate": 10.4,
+        "press_club": 14.6,
+        "sadarghat": 16.1
+      }
+    },
+    {
+      "id": "brta_a_122",
+      "name_en": "BRTA Route A-122 (Mirpur-12 (ECB Chattar)–Azimpur)",
+      "name_bn": "মিরপুর-১২ (ইসিবি চত্ত্বর)–আজিমপুর (A-122)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-122",
+          "name_bn": "বিআরটিএ রুট A-122"
+        }
+      ],
+      "brta_route_code": "A-122",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "ecb_chattar",
+        "mirpur_10",
+        "kazipara",
+        "shewrapara",
+        "agargaon",
+        "shyamoli",
+        "college_gate",
+        "asad_gate",
+        "azimpur"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "ecb_chattar": 4.4,
+        "mirpur_10": 8.9,
+        "kazipara": 10.3,
+        "shewrapara": 11.0,
+        "agargaon": 12.7,
+        "shyamoli": 14.0,
+        "college_gate": 14.5,
+        "asad_gate": 15.9,
+        "azimpur": 22.0
+      }
+    },
+    {
+      "id": "brta_a_127",
+      "name_en": "BRTA Route A-127 (Mirpur Mazar Road–Azimpur)",
+      "name_bn": "মিরপুর মাজার রোড–আজিমপুর (A-127)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-127",
+          "name_bn": "বিআরটিএ রুট A-127"
+        }
+      ],
+      "brta_route_code": "A-127",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "shyamoli",
+        "asad_gate",
+        "kalabagan",
+        "science_lab",
+        "new_market",
+        "azimpur"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "shyamoli": 4.6,
+        "asad_gate": 6.6,
+        "kalabagan": 8.6,
+        "science_lab": 10.0,
+        "new_market": 10.6,
+        "azimpur": 12.0
+      }
+    },
+    {
+      "id": "brta_a_129",
+      "name_en": "BRTA Route A-129 (Mirpur-14–Khilgaon Taltola)",
+      "name_bn": "মিরপুর-১৪–খিলগাও তালতলা (A-129)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-129",
+          "name_bn": "বিআরটিএ রুট A-129"
+        }
+      ],
+      "brta_route_code": "A-129",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_14",
+        "mirpur_10",
+        "mirpur_1",
+        "technical",
+        "shyamoli",
+        "asad_gate",
+        "shukrabad",
+        "kalabagan",
+        "science_lab",
+        "shahbagh",
+        "press_club",
+        "motijheel",
+        "kamalapur",
+        "mugda",
+        "khilgaon_railgate",
+        "khilgaon_taltola"
+      ],
+      "stop_km": {
+        "mirpur_14": 0.0,
+        "mirpur_10": 2.1,
+        "mirpur_1": 3.6,
+        "technical": 5.3,
+        "shyamoli": 7.4,
+        "asad_gate": 8.9,
+        "shukrabad": 9.4,
+        "kalabagan": 10.1,
+        "science_lab": 11.8,
+        "shahbagh": 13.1,
+        "press_club": 14.7,
+        "motijheel": 17.1,
+        "kamalapur": 18.1,
+        "mugda": 20.9,
+        "khilgaon_railgate": 23.3,
+        "khilgaon_taltola": 25.7
+      }
+    },
+    {
+      "id": "brta_a_131",
+      "name_en": "BRTA Route A-131 (Mirpur Zoo–Sadarghat)",
+      "name_bn": "মিরপুর চিড়িয়াখানা–সদরঘাট (A-131)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-131",
+          "name_bn": "বিআরটিএ রুট A-131"
+        }
+      ],
+      "brta_route_code": "A-131",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "technical",
+        "shyamoli",
+        "asad_gate",
+        "farmgate",
+        "press_club",
+        "gulistan",
+        "sadarghat"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "technical": 3.8,
+        "shyamoli": 5.4,
+        "asad_gate": 7.2,
+        "farmgate": 9.0,
+        "press_club": 12.6,
+        "gulistan": 13.7,
+        "sadarghat": 16.0
+      }
+    },
+    {
+      "id": "brta_a_132",
+      "name_en": "BRTA Route A-132 (Baipail–Keraniganj (New Jail))",
+      "name_bn": "বাইপাইল–কেরানীগঞ্জ (নতুন জেলখানা) (A-132)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-132",
+          "name_bn": "বিআরটিএ রুট A-132"
+        }
+      ],
+      "brta_route_code": "A-132",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "baipail",
+        "kamarpara",
+        "abdullahpur",
+        "azampur",
+        "airport",
+        "khilkhet",
+        "kuril",
+        "staff_road",
+        "kakoli",
+        "mohakhali",
+        "farmgate",
+        "shahbagh",
+        "press_club",
+        "gulistan",
+        "babubazar",
+        "keraniganj"
+      ],
+      "stop_km": {
+        "baipail": 0.0,
+        "kamarpara": 15.5,
+        "abdullahpur": 17.7,
+        "azampur": 18.4,
+        "airport": 20.7,
+        "khilkhet": 23.5,
+        "kuril": 24.4,
+        "staff_road": 26.4,
+        "kakoli": 28.4,
+        "mohakhali": 30.2,
+        "farmgate": 33.1,
+        "shahbagh": 35.5,
+        "press_club": 37.3,
+        "gulistan": 38.8,
+        "babubazar": 40.2,
+        "keraniganj": 47.5
+      }
+    },
+    {
+      "id": "brta_a_137",
+      "name_en": "BRTA Route A-137 (Balughat–Sayedabad)",
+      "name_bn": "বালুঘাট–সায়েদাবাদ (A-137)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-137",
+          "name_bn": "বিআরটিএ রুট A-137"
+        }
+      ],
+      "brta_route_code": "A-137",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sayedabad",
+        "motijheel",
+        "ubl",
+        "press_club",
+        "shahbagh",
+        "farmgate",
+        "balughat"
+      ],
+      "stop_km": {
+        "sayedabad": 0.0,
+        "motijheel": 2.3,
+        "ubl": 3.4,
+        "press_club": 4.0,
+        "shahbagh": 5.2,
+        "farmgate": 7.5,
+        "balughat": 14.6
+      }
+    },
+    {
+      "id": "brta_a_138",
+      "name_en": "Victor Classic / Supravat",
+      "name_bn": "ভিক্টর ক্লাসিক / সুপ্রভাত",
+      "operators": [
+        {
+          "name_en": "Victor Classic",
+          "name_bn": "ভিক্টর ক্লাসিক"
+        },
+        {
+          "name_en": "Supravat",
+          "name_bn": "সুপ্রভাত"
+        }
+      ],
+      "brta_route_code": "A-138",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "uttara_raniganj",
+        "notun_bazar",
+        "rampura",
+        "malibagh",
+        "kakrail",
+        "gulistan",
+        "sadarghat"
+      ],
+      "stop_km": {
+        "uttara_raniganj": 0.0,
+        "notun_bazar": 11.8,
+        "rampura": 15.2,
+        "malibagh": 18.5,
+        "kakrail": 19.3,
+        "gulistan": 21.0,
+        "sadarghat": 23.3
+      }
+    },
+    {
+      "id": "brta_a_141",
+      "name_en": "Rajanigandha / Robrob",
+      "name_bn": "রজনীগন্ধা / রবরব",
+      "operators": [
+        {
+          "name_en": "Rajanigandha",
+          "name_bn": "রজনীগন্ধা"
+        },
+        {
+          "name_en": "Robrob",
+          "name_bn": "রবরব"
+        }
+      ],
+      "brta_route_code": "A-141",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "banasree",
+        "rampura",
+        "gulshan_1",
+        "mohakhali",
+        "agargaon",
+        "shyamoli",
+        "mohammadpur"
+      ],
+      "stop_km": {
+        "banasree": 0.0,
+        "rampura": 2.5,
+        "gulshan_1": 7.8,
+        "mohakhali": 10.2,
+        "agargaon": 14.1,
+        "shyamoli": 16.7,
+        "mohammadpur": 18.2
+      }
+    },
+    {
+      "id": "brta_a_142",
+      "name_en": "Balaka / Ajmeri Glory / Sky Line",
+      "name_bn": "বলাকা / আজমেরী গ্লোরী / স্কাই লাইন",
+      "operators": [
+        {
+          "name_en": "Balaka",
+          "name_bn": "বলাকা"
+        },
+        {
+          "name_en": "Ajmeri Glory",
+          "name_bn": "আজমেরী গ্লোরী"
+        },
+        {
+          "name_en": "Sky Line",
+          "name_bn": "স্কাই লাইন"
+        }
+      ],
+      "brta_route_code": "A-142",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kamalapur",
+        "motijheel",
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "malibagh",
+        "moghbazar",
+        "banglamotor",
+        "farmgate",
+        "mohakhali",
+        "gulshan_1",
+        "gulshan_2",
+        "notun_bazar"
+      ],
+      "stop_km": {
+        "kamalapur": 0.0,
+        "motijheel": 1.5,
+        "gulistan": 2.8,
+        "paltan": 3.5,
+        "kakrail": 5.0,
+        "malibagh": 5.9,
+        "moghbazar": 7.2,
+        "banglamotor": 8.2,
+        "farmgate": 9.7,
+        "mohakhali": 12.6,
+        "gulshan_1": 14.5,
+        "gulshan_2": 16.1,
+        "notun_bazar": 16.7
+      }
+    },
+    {
+      "id": "brta_a_143",
+      "name_en": "Dhaka Metro Link",
+      "name_bn": "ঢাকা মেট্রো লিংক",
+      "operators": [
+        {
+          "name_en": "Dhaka Metro Link",
+          "name_bn": "ঢাকা মেট্রো লিংক"
+        }
+      ],
+      "brta_route_code": "A-143",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kamalapur",
+        "motijheel",
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "malibagh",
+        "moghbazar",
+        "satrasta",
+        "nabisco",
+        "mohakhali",
+        "titumir_college",
+        "gulshan_1",
+        "notun_bazar"
+      ],
+      "stop_km": {
+        "kamalapur": 0.0,
+        "motijheel": 1.5,
+        "gulistan": 2.8,
+        "paltan": 3.5,
+        "kakrail": 5.0,
+        "malibagh": 5.9,
+        "moghbazar": 7.2,
+        "satrasta": 8.2,
+        "nabisco": 9.5,
+        "mohakhali": 10.3,
+        "titumir_college": 11.1,
+        "gulshan_1": 12.2,
+        "notun_bazar": 15.0
+      }
+    },
+    {
+      "id": "brta_a_157",
+      "name_en": "BRTA Route A-157 (Banasree–Mohammadpur)",
+      "name_bn": "বনশ্রী–মোহাম্মদপুর (A-157)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-157",
+          "name_bn": "বিআরটিএ রুট A-157"
+        }
+      ],
+      "brta_route_code": "A-157",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "banasree",
+        "mouchak",
+        "kakrail",
+        "shahbagh",
+        "science_lab",
+        "dhanmondi_15",
+        "mohammadpur"
+      ],
+      "stop_km": {
+        "banasree": 0.0,
+        "mouchak": 5.8,
+        "kakrail": 6.7,
+        "shahbagh": 8.8,
+        "science_lab": 10.0,
+        "dhanmondi_15": 11.1,
+        "mohammadpur": 14.0
+      }
+    },
+    {
+      "id": "brta_a_160",
+      "name_en": "BRTA Route A-160 (Mohammadpur (Japan Garden City)–Postogola)",
+      "name_bn": "মোহাম্মদপুর (জাপান গার্ডেন সিটি)–পোস্তগোলা (A-160)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-160",
+          "name_bn": "বিআরটিএ রুট A-160"
+        }
+      ],
+      "brta_route_code": "A-160",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mohammadpur",
+        "shyamoli",
+        "asad_gate",
+        "science_lab",
+        "shahbagh",
+        "kakrail",
+        "fakirapul",
+        "motijheel",
+        "dayaganj_road",
+        "postogola"
+      ],
+      "stop_km": {
+        "mohammadpur": 0.0,
+        "shyamoli": 2.8,
+        "asad_gate": 4.4,
+        "science_lab": 7.1,
+        "shahbagh": 8.6,
+        "kakrail": 10.1,
+        "fakirapul": 11.3,
+        "motijheel": 12.4,
+        "dayaganj_road": 13.9,
+        "postogola": 16.2
+      }
+    },
+    {
+      "id": "brta_a_161",
+      "name_en": "BRTA Route A-161 (Ghatarchar–Dhopkhola)",
+      "name_bn": "ঘাটারচর–ধুপখোলা (A-161)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-161",
+          "name_bn": "বিআরটিএ রুট A-161"
+        }
+      ],
+      "brta_route_code": "A-161",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "ghatarchar",
+        "mohammadpur",
+        "dhanmondi_15",
+        "science_lab",
+        "new_market",
+        "azimpur",
+        "dhopkhola"
+      ],
+      "stop_km": {
+        "ghatarchar": 0.0,
+        "mohammadpur": 6.0,
+        "dhanmondi_15": 6.9,
+        "science_lab": 9.2,
+        "new_market": 9.8,
+        "azimpur": 10.9,
+        "dhopkhola": 20.5
+      }
+    },
+    {
+      "id": "brta_a_166",
+      "name_en": "Akash / Green Anabil / Raida / Supravat / Airport Bangabandhu Avenue Paribahan / Bikash Paribahan",
+      "name_bn": "আকাশ / গ্রীন অনাবিল / রাইদা / সুপ্রভাত / এয়ারপোর্ট বঙ্গবন্ধু এভিনিউ পরিবহন / বিকাশ পরিবহন",
+      "operators": [
+        {
+          "name_en": "Akash",
+          "name_bn": "আকাশ"
+        },
+        {
+          "name_en": "Green Anabil",
+          "name_bn": "গ্রীন অনাবিল"
+        },
+        {
+          "name_en": "Raida",
+          "name_bn": "রাইদা"
+        },
+        {
+          "name_en": "Supravat",
+          "name_bn": "সুপ্রভাত"
+        },
+        {
+          "name_en": "Airport Bangabandhu Avenue Paribahan",
+          "name_bn": "এয়ারপোর্ট বঙ্গবন্ধু এভিনিউ পরিবহন"
+        },
+        {
+          "name_en": "Bikash Paribahan",
+          "name_bn": "বিকাশ পরিবহন"
+        }
+      ],
+      "brta_route_code": "A-166",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mohammadpur",
+        "asad_gate",
+        "farmgate",
+        "mohakhali",
+        "titumir_college",
+        "gulshan_1",
+        "badda",
+        "notun_bazar",
+        "bashundhara",
+        "nadda",
+        "kuril",
+        "khilkhet",
+        "airport",
+        "jashimuddin",
+        "rajlakshmi",
+        "uttara_hb"
+      ],
+      "stop_km": {
+        "mohammadpur": 0.0,
+        "asad_gate": 2.4,
+        "farmgate": 3.9,
+        "mohakhali": 7.0,
+        "titumir_college": 7.8,
+        "gulshan_1": 8.8,
+        "badda": 9.7,
+        "notun_bazar": 11.1,
+        "bashundhara": 13.0,
+        "nadda": 13.6,
+        "kuril": 14.1,
+        "khilkhet": 14.6,
+        "airport": 17.2,
+        "jashimuddin": 18.0,
+        "rajlakshmi": 18.7,
+        "uttara_hb": 20.5
+      }
+    },
+    {
+      "id": "brta_a_182",
+      "name_en": "BRTA Route A-182 (Mirpur-14–Chandra)",
+      "name_bn": "মিরপুর-১৪–চন্দ্রা (A-182)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-182",
+          "name_bn": "বিআরটিএ রুট A-182"
+        }
+      ],
+      "brta_route_code": "A-182",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_14",
+        "mirpur_10",
+        "mirpur_1",
+        "priyangon_gate",
+        "eastern_housing",
+        "dhour",
+        "zirabo",
+        "fantasy_kingdom",
+        "baipail",
+        "epz",
+        "zirani",
+        "nandan_park",
+        "chandra"
+      ],
+      "stop_km": {
+        "mirpur_14": 0.0,
+        "mirpur_10": 2.3,
+        "mirpur_1": 4.2,
+        "priyangon_gate": 4.8,
+        "eastern_housing": 9.0,
+        "dhour": 17.5,
+        "zirabo": 23.0,
+        "fantasy_kingdom": 27.2,
+        "baipail": 29.5,
+        "epz": 31.0,
+        "zirani": 36.0,
+        "nandan_park": 40.0,
+        "chandra": 42.5
+      }
+    },
+    {
+      "id": "brta_a_190",
+      "name_en": "Labbayek / Wellcome",
+      "name_bn": "লাব্বাইক / ওয়েলকাম",
+      "operators": [
+        {
+          "name_en": "Labbayek",
+          "name_bn": "লাব্বাইক"
+        },
+        {
+          "name_en": "Wellcome",
+          "name_bn": "ওয়েলকাম"
+        }
+      ],
+      "brta_route_code": "A-190",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "epz",
+        "gabtoli",
+        "kallyanpur",
+        "college_gate",
+        "farmgate",
+        "motijheel",
+        "sayedabad",
+        "narayanganj"
+      ],
+      "stop_km": {
+        "epz": 0.0,
+        "gabtoli": 25.9,
+        "kallyanpur": 28.3,
+        "college_gate": 29.6,
+        "farmgate": 32.4,
+        "motijheel": 38.0,
+        "sayedabad": 40.0,
+        "narayanganj": 46.2
+      }
+    },
+    {
+      "id": "brta_a_192",
+      "name_en": "Labbayek / Swajan / Wellcome",
+      "name_bn": "লাব্বাইক / স্বজন / ওয়েলকাম",
+      "operators": [
+        {
+          "name_en": "Labbayek",
+          "name_bn": "লাব্বাইক"
+        },
+        {
+          "name_en": "Swajan",
+          "name_bn": "স্বজন"
+        },
+        {
+          "name_en": "Wellcome",
+          "name_bn": "ওয়েলকাম"
+        }
+      ],
+      "brta_route_code": "A-192",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "epz",
+        "savar",
+        "gabtoli",
+        "kallyanpur",
+        "college_gate",
+        "asad_gate",
+        "farmgate",
+        "banglamotor",
+        "moghbazar",
+        "malibagh",
+        "mugda",
+        "sayedabad",
+        "jatrabari",
+        "narayanganj"
+      ],
+      "stop_km": {
+        "epz": 0.0,
+        "savar": 12.8,
+        "gabtoli": 25.9,
+        "kallyanpur": 28.3,
+        "college_gate": 29.6,
+        "asad_gate": 30.5,
+        "farmgate": 32.4,
+        "banglamotor": 34.0,
+        "moghbazar": 35.0,
+        "malibagh": 36.3,
+        "mugda": 38.7,
+        "sayedabad": 40.5,
+        "jatrabari": 41.7,
+        "narayanganj": 47.5
+      }
+    },
+    {
+      "id": "brta_a_202",
+      "name_en": "Alif Enterprise",
+      "name_bn": "আলিফ এন্টারপ্রাইজ",
+      "operators": [
+        {
+          "name_en": "Alif Enterprise",
+          "name_bn": "আলিফ এন্টারপ্রাইজ"
+        }
+      ],
+      "brta_route_code": "A-202",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "savar",
+        "gabtoli",
+        "mirpur_1",
+        "mirpur_10",
+        "mohakhali",
+        "gulshan_1",
+        "rampura",
+        "meradia_bazar",
+        "amulia_staff_quarter"
+      ],
+      "stop_km": {
+        "savar": 0.0,
+        "gabtoli": 13.8,
+        "mirpur_1": 16.9,
+        "mirpur_10": 18.8,
+        "mohakhali": 26.3,
+        "gulshan_1": 28.7,
+        "rampura": 34.0,
+        "meradia_bazar": 39.4,
+        "amulia_staff_quarter": 43.0
+      }
+    },
+    {
+      "id": "brta_a_207",
+      "name_en": "BRTA Route A-207 (Tongi (Cherag Ali)–Dhakeshwari)",
+      "name_bn": "টংগী (চেরাগআলী)–ঢাকেশ্বরী (A-207)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-207",
+          "name_bn": "বিআরটিএ রুট A-207"
+        }
+      ],
+      "brta_route_code": "A-207",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "tongi",
+        "azampur",
+        "mohakhali",
+        "farmgate",
+        "asad_gate",
+        "science_lab",
+        "new_market",
+        "azimpur"
+      ],
+      "stop_km": {
+        "tongi": 0.0,
+        "azampur": 7.4,
+        "mohakhali": 19.0,
+        "farmgate": 21.5,
+        "asad_gate": 23.3,
+        "science_lab": 25.4,
+        "new_market": 26.5,
+        "azimpur": 28.0
+      }
+    },
+    {
+      "id": "brta_a_219",
+      "name_en": "Provati Banasree / Gazipur Paribahan",
+      "name_bn": "প্রভাতী বনশ্রী / গাজীপুর পরিবহন",
+      "operators": [
+        {
+          "name_en": "Provati Banasree",
+          "name_bn": "প্রভাতী বনশ্রী"
+        },
+        {
+          "name_en": "Gazipur Paribahan",
+          "name_bn": "গাজীপুর পরিবহন"
+        }
+      ],
+      "brta_route_code": "A-219",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "malibagh",
+        "moghbazar",
+        "satrasta",
+        "nabisco",
+        "mohakhali",
+        "banani",
+        "kakoli",
+        "airport",
+        "jashimuddin",
+        "rajlakshmi",
+        "uttara_hb",
+        "tongi",
+        "gazipur_chourasta",
+        "rajendrapur",
+        "rajabari",
+        "kapasia"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "paltan": 1.2,
+        "kakrail": 2.0,
+        "malibagh": 3.2,
+        "moghbazar": 4.2,
+        "satrasta": 7.4,
+        "nabisco": 8.4,
+        "mohakhali": 9.4,
+        "banani": 11.1,
+        "kakoli": 11.8,
+        "airport": 19.8,
+        "jashimuddin": 21.0,
+        "rajlakshmi": 21.8,
+        "uttara_hb": 22.8,
+        "tongi": 25.0,
+        "gazipur_chourasta": 36.5,
+        "rajendrapur": 48.6,
+        "rajabari": 58.8,
+        "kapasia": 66.0
+      }
+    },
+    {
+      "id": "brta_a_220",
+      "name_en": "Provati Banasree",
+      "name_bn": "প্রভাতী বনশ্রী",
+      "operators": [
+        {
+          "name_en": "Provati Banasree",
+          "name_bn": "প্রভাতী বনশ্রী"
+        }
+      ],
+      "brta_route_code": "A-220",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "malibagh",
+        "moghbazar",
+        "satrasta",
+        "nabisco",
+        "mohakhali",
+        "banani",
+        "kakoli",
+        "airport",
+        "jashimuddin",
+        "rajlakshmi",
+        "uttara_hb",
+        "tongi",
+        "gazipur_chourasta",
+        "rajendrapur",
+        "hotapara",
+        "bagher_bazar",
+        "mawna_chourasta",
+        "sreepur",
+        "bormi"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "paltan": 1.2,
+        "kakrail": 2.0,
+        "malibagh": 3.2,
+        "moghbazar": 4.2,
+        "satrasta": 7.4,
+        "nabisco": 8.4,
+        "mohakhali": 9.4,
+        "banani": 11.1,
+        "kakoli": 11.8,
+        "airport": 19.8,
+        "jashimuddin": 21.0,
+        "rajlakshmi": 21.8,
+        "uttara_hb": 22.8,
+        "tongi": 25.0,
+        "gazipur_chourasta": 36.5,
+        "rajendrapur": 48.6,
+        "hotapara": 52.3,
+        "bagher_bazar": 57.3,
+        "mawna_chourasta": 60.0,
+        "sreepur": 70.6,
+        "bormi": 77.5
+      }
+    },
+    {
+      "id": "brta_a_221",
+      "name_en": "BRTA Route A-221 (Fulbaria–Kaliakair)",
+      "name_bn": "ফুলবাড়িয়া–কালিয়াকৈর (A-221)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-221",
+          "name_bn": "বিআরটিএ রুট A-221"
+        }
+      ],
+      "brta_route_code": "A-221",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "moghbazar",
+        "mohakhali",
+        "banani",
+        "airport",
+        "tongi",
+        "gazipur_chourasta",
+        "konabari",
+        "safipur",
+        "chandra",
+        "kaliakair"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "moghbazar": 4.2,
+        "mohakhali": 9.4,
+        "banani": 11.1,
+        "airport": 19.8,
+        "tongi": 25.0,
+        "gazipur_chourasta": 36.5,
+        "konabari": 43.8,
+        "safipur": 48.6,
+        "chandra": 53.1,
+        "kaliakair": 57.8
+      }
+    },
+    {
+      "id": "brta_a_222",
+      "name_en": "Provati Banasree / Balaka / Sky Line",
+      "name_bn": "প্রভাতী বনশ্রী / বলাকা / স্কাই লাইন",
+      "operators": [
+        {
+          "name_en": "Provati Banasree",
+          "name_bn": "প্রভাতী বনশ্রী"
+        },
+        {
+          "name_en": "Balaka",
+          "name_bn": "বলাকা"
+        },
+        {
+          "name_en": "Sky Line",
+          "name_bn": "স্কাই লাইন"
+        }
+      ],
+      "brta_route_code": "A-222",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "malibagh",
+        "moghbazar",
+        "satrasta",
+        "mohakhali",
+        "banani",
+        "kakoli",
+        "airport",
+        "jashimuddin",
+        "rajlakshmi",
+        "uttara_hb",
+        "tongi",
+        "gazipur_chourasta",
+        "gazipur"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "paltan": 1.2,
+        "kakrail": 2.0,
+        "malibagh": 3.2,
+        "moghbazar": 4.2,
+        "satrasta": 7.4,
+        "mohakhali": 9.4,
+        "banani": 10.5,
+        "kakoli": 11.1,
+        "airport": 19.8,
+        "jashimuddin": 21.0,
+        "rajlakshmi": 21.8,
+        "uttara_hb": 22.8,
+        "tongi": 25.0,
+        "gazipur_chourasta": 36.5,
+        "gazipur": 41.5
+      }
+    },
+    {
+      "id": "brta_a_224",
+      "name_en": "BRTA Route A-224 (Fulbaria–Paturia)",
+      "name_bn": "ফুলবাড়িয়া–পাটুরিয়া (A-224)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-224",
+          "name_bn": "বিআরটিএ রুট A-224"
+        }
+      ],
+      "brta_route_code": "A-224",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "press_club",
+        "shahbagh",
+        "science_lab",
+        "kalabagan",
+        "asad_gate",
+        "technical",
+        "gabtoli",
+        "manikganj",
+        "paturia"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "press_club": 0.7,
+        "shahbagh": 3.4,
+        "science_lab": 4.9,
+        "kalabagan": 6.7,
+        "asad_gate": 8.3,
+        "technical": 11.3,
+        "gabtoli": 12.3,
+        "manikganj": 65.0,
+        "paturia": 92.3
+      }
+    },
+    {
+      "id": "brta_a_225",
+      "name_en": "Balaka / Ajmeri Glory / Sky Line",
+      "name_bn": "বলাকা / আজমেরী গ্লোরী / স্কাই লাইন",
+      "operators": [
+        {
+          "name_en": "Balaka",
+          "name_bn": "বলাকা"
+        },
+        {
+          "name_en": "Ajmeri Glory",
+          "name_bn": "আজমেরী গ্লোরী"
+        },
+        {
+          "name_en": "Sky Line",
+          "name_bn": "স্কাই লাইন"
+        }
+      ],
+      "brta_route_code": "A-225",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sayedabad",
+        "malibagh",
+        "satrasta",
+        "mohakhali",
+        "banani",
+        "kakoli",
+        "airport",
+        "jashimuddin",
+        "uttara_hb",
+        "tongi",
+        "cherag_ali",
+        "board_bazar",
+        "gazipur_chourasta",
+        "gazipur"
+      ],
+      "stop_km": {
+        "sayedabad": 0.0,
+        "malibagh": 4.0,
+        "satrasta": 8.0,
+        "mohakhali": 12.0,
+        "banani": 13.5,
+        "kakoli": 14.2,
+        "airport": 20.0,
+        "jashimuddin": 21.2,
+        "uttara_hb": 22.5,
+        "tongi": 24.0,
+        "cherag_ali": 27.0,
+        "board_bazar": 31.0,
+        "gazipur_chourasta": 37.0,
+        "gazipur": 42.0
+      }
+    },
+    {
+      "id": "brta_a_228",
+      "name_en": "BRTA Route A-228 (Sayedabad–Narayanganj)",
+      "name_bn": "সায়েদাবাদ–নারায়ণগঞ্জ (A-228)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-228",
+          "name_bn": "বিআরটিএ রুট A-228"
+        }
+      ],
+      "brta_route_code": "A-228",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sayedabad",
+        "jatrabari",
+        "postogola",
+        "narayanganj"
+      ],
+      "stop_km": {
+        "sayedabad": 0.0,
+        "jatrabari": 1.0,
+        "postogola": 3.0,
+        "narayanganj": 15.8
+      }
+    },
+    {
+      "id": "brta_a_234",
+      "name_en": "BRTA Route A-234 (Madanganj–Azimpur)",
+      "name_bn": "মদনগঞ্জ–আজিমপুর (A-234)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-234",
+          "name_bn": "বিআরটিএ রুট A-234"
+        }
+      ],
+      "brta_route_code": "A-234",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "madanganj",
+        "sayedabad",
+        "gulistan",
+        "press_club",
+        "shahbagh",
+        "new_market",
+        "azimpur"
+      ],
+      "stop_km": {
+        "madanganj": 0.0,
+        "sayedabad": 25.9,
+        "gulistan": 27.9,
+        "press_club": 28.9,
+        "shahbagh": 30.6,
+        "new_market": 32.5,
+        "azimpur": 33.1
+      }
+    },
+    {
+      "id": "brta_a_236",
+      "name_en": "BRTA Route A-236 (Sayedabad–Narayanganj)",
+      "name_bn": "সায়েদাবাদ–নারায়নগঞ্জ (A-236)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-236",
+          "name_bn": "বিআরটিএ রুট A-236"
+        }
+      ],
+      "brta_route_code": "A-236",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sayedabad",
+        "jatrabari",
+        "shonir_akhra",
+        "rayerbag",
+        "narayanganj"
+      ],
+      "stop_km": {
+        "sayedabad": 0.0,
+        "jatrabari": 0.8,
+        "shonir_akhra": 2.6,
+        "rayerbag": 3.5,
+        "narayanganj": 6.0
+      }
+    },
+    {
+      "id": "brta_a_240",
+      "name_en": "Anabil Super / Salsabil",
+      "name_bn": "অনাবিল সুপার / সালসাবিল",
+      "operators": [
+        {
+          "name_en": "Anabil Super",
+          "name_bn": "অনাবিল সুপার"
+        },
+        {
+          "name_en": "Salsabil",
+          "name_bn": "সালসাবিল"
+        }
+      ],
+      "brta_route_code": "A-240",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kanchpur",
+        "sayedabad",
+        "malibagh",
+        "notun_bazar",
+        "airport",
+        "tongi"
+      ],
+      "stop_km": {
+        "kanchpur": 0.0,
+        "sayedabad": 9.0,
+        "malibagh": 14.9,
+        "notun_bazar": 20.8,
+        "airport": 27.3,
+        "tongi": 31.4
+      }
+    },
+    {
+      "id": "brta_a_243",
+      "name_en": "BRTA Route A-243 (Dhaleshwar–Tongi (Bastuhara))",
+      "name_bn": "ধলেশ্বর–টংগী (বাস্তহারা) (A-243)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-243",
+          "name_bn": "বিআরটিএ রুট A-243"
+        }
+      ],
+      "brta_route_code": "A-243",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "dhaleshwar",
+        "jatrabari",
+        "malibagh",
+        "progoti_sarani",
+        "abdullahpur",
+        "tongi"
+      ],
+      "stop_km": {
+        "dhaleshwar": 0.0,
+        "jatrabari": 4.5,
+        "malibagh": 10.6,
+        "progoti_sarani": 15.9,
+        "abdullahpur": 26.6,
+        "tongi": 31.7
+      }
+    },
+    {
+      "id": "brta_a_245",
+      "name_en": "BRTA Route A-245 (Madanpur–Abdullahpur)",
+      "name_bn": "মদনপুর–আব্দুল্লাহপুর (A-245)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-245",
+          "name_bn": "বিআরটিএ রুট A-245"
+        }
+      ],
+      "brta_route_code": "A-245",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "madanpur",
+        "motijheel",
+        "malibagh",
+        "moghbazar",
+        "mohakhali",
+        "kakoli",
+        "abdullahpur"
+      ],
+      "stop_km": {
+        "madanpur": 0.0,
+        "motijheel": 16.1,
+        "malibagh": 18.7,
+        "moghbazar": 19.9,
+        "mohakhali": 23.4,
+        "kakoli": 25.2,
+        "abdullahpur": 36.5
+      }
+    },
+    {
+      "id": "brta_a_249",
+      "name_en": "BRTA Route A-249 (Fulbaria–Khashiakhali Beribadh)",
+      "name_bn": "ফুলবাড়ীয়া–খাসিয়াখালী বেড়িবাঁধ (A-249)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-249",
+          "name_bn": "বিআরটিএ রুট A-249"
+        }
+      ],
+      "brta_route_code": "A-249",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "nayabazar",
+        "jinjira",
+        "konakhola",
+        "ramer_kanda",
+        "syedpur",
+        "kharshur",
+        "tikorpur",
+        "agla_bazar",
+        "boxnagar",
+        "shurganj",
+        "bagmara",
+        "nawabganj",
+        "majhir_kanda",
+        "bandura",
+        "baruakhali",
+        "khashiakhali_beribadh"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "nayabazar": 1.4,
+        "jinjira": 4.0,
+        "konakhola": 8.6,
+        "ramer_kanda": 12.5,
+        "syedpur": 16.0,
+        "kharshur": 23.5,
+        "tikorpur": 28.0,
+        "agla_bazar": 29.2,
+        "boxnagar": 33.0,
+        "shurganj": 34.8,
+        "bagmara": 35.2,
+        "nawabganj": 36.1,
+        "majhir_kanda": 39.4,
+        "bandura": 42.0,
+        "baruakhali": 47.8,
+        "khashiakhali_beribadh": 52.5
+      }
+    },
+    {
+      "id": "brta_a_252",
+      "name_en": "BRTA Route A-252 (Bhulta–Science Lab)",
+      "name_bn": "ভুলতা–সায়েন্সল্যাব (A-252)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-252",
+          "name_bn": "বিআরটিএ রুট A-252"
+        }
+      ],
+      "brta_route_code": "A-252",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bhulta",
+        "jatrabari",
+        "gulistan",
+        "shahbagh",
+        "kalabagan",
+        "science_lab"
+      ],
+      "stop_km": {
+        "bhulta": 0.0,
+        "jatrabari": 21.1,
+        "gulistan": 24.2,
+        "shahbagh": 26.9,
+        "kalabagan": 30.4,
+        "science_lab": 31.3
+      }
+    },
+    {
+      "id": "brta_a_255",
+      "name_en": "BRTA Route A-255 (Sayedabad–Sonargaon (Meghna Ghat))",
+      "name_bn": "সায়েদাবাদ–সোনারগাঁও (মেঘনাঘাট) (A-255)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-255",
+          "name_bn": "বিআরটিএ রুট A-255"
+        }
+      ],
+      "brta_route_code": "A-255",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sayedabad",
+        "jatrabari",
+        "kanchpur",
+        "madanpur",
+        "sonargaon",
+        "meghna_ghat"
+      ],
+      "stop_km": {
+        "sayedabad": 0.0,
+        "jatrabari": 1.1,
+        "kanchpur": 10.3,
+        "madanpur": 13.9,
+        "sonargaon": 21.7,
+        "meghna_ghat": 25.9
+      }
+    },
+    {
+      "id": "brta_a_256",
+      "name_en": "BRTA Route A-256 (Chankharpul–Meghna Ghat)",
+      "name_bn": "চাঁনখারপুল–মেঘনা ঘাট (A-256)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-256",
+          "name_bn": "বিআরটিএ রুট A-256"
+        }
+      ],
+      "brta_route_code": "A-256",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "chankharpul",
+        "gulistan",
+        "jatrabari",
+        "kanchpur",
+        "madanpur",
+        "sonargaon",
+        "meghna_ghat"
+      ],
+      "stop_km": {
+        "chankharpul": 0.0,
+        "gulistan": 2.0,
+        "jatrabari": 5.4,
+        "kanchpur": 14.8,
+        "madanpur": 18.0,
+        "sonargaon": 25.8,
+        "meghna_ghat": 29.3
+      }
+    },
+    {
+      "id": "brta_a_257",
+      "name_en": "BRTA Route A-257 (Kanchpur Bridge–Board Bazar)",
+      "name_bn": "কাঁচপুর ব্রীজ–বোর্ড বাজার (A-257)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-257",
+          "name_bn": "বিআরটিএ রুট A-257"
+        }
+      ],
+      "brta_route_code": "A-257",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kanchpur",
+        "motijheel",
+        "malibagh",
+        "progoti_sarani",
+        "airport",
+        "abdullahpur",
+        "board_bazar"
+      ],
+      "stop_km": {
+        "kanchpur": 0.0,
+        "motijheel": 13.4,
+        "malibagh": 16.4,
+        "progoti_sarani": 22.4,
+        "airport": 29.5,
+        "abdullahpur": 33.1,
+        "board_bazar": 40.9
+      }
+    },
+    {
+      "id": "brta_a_259",
+      "name_en": "BRTA Route A-259 (Palashi–Meghna Ghat)",
+      "name_bn": "পলাশী–মেঘনাঘাট (A-259)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-259",
+          "name_bn": "বিআরটিএ রুট A-259"
+        }
+      ],
+      "brta_route_code": "A-259",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "palashi",
+        "azimpur",
+        "shahbagh",
+        "gulistan",
+        "jatrabari",
+        "shonir_akhra",
+        "meghna_ghat"
+      ],
+      "stop_km": {
+        "palashi": 0.0,
+        "azimpur": 0.9,
+        "shahbagh": 3.4,
+        "gulistan": 6.1,
+        "jatrabari": 9.4,
+        "shonir_akhra": 11.0,
+        "meghna_ghat": 33.4
+      }
+    },
+    {
+      "id": "brta_a_260",
+      "name_en": "BRTA Route A-260 (Fulbaria Veterinary Hospital–Dhamrai)",
+      "name_bn": "ফুলবাড়ীয়া পশু হাসপাতাল–ধামরাই (A-260)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-260",
+          "name_bn": "বিআরটিএ রুট A-260"
+        }
+      ],
+      "brta_route_code": "A-260",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "chankharpul",
+        "azimpur",
+        "asad_gate",
+        "technical",
+        "gabtoli",
+        "dhamrai"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "chankharpul": 1.5,
+        "azimpur": 5.1,
+        "asad_gate": 8.0,
+        "technical": 11.0,
+        "gabtoli": 12.0,
+        "dhamrai": 42.0
+      }
+    },
+    {
+      "id": "brta_a_264",
+      "name_en": "BRTA Route A-264 (Mirpur Zoo–Keraniganj)",
+      "name_bn": "মিরপুর (চিড়িয়াখানা)–কেরানীগঞ্জ (A-264)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-264",
+          "name_bn": "বিআরটিএ রুট A-264"
+        }
+      ],
+      "brta_route_code": "A-264",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "technical",
+        "farmgate",
+        "gulistan",
+        "nayabazar",
+        "keraniganj"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "technical": 2.7,
+        "farmgate": 9.0,
+        "gulistan": 14.2,
+        "nayabazar": 15.7,
+        "keraniganj": 17.2
+      }
+    },
+    {
+      "id": "brta_a_265",
+      "name_en": "Ajmeri Glory / Balaka",
+      "name_bn": "আজমেরী গ্লোরী / বলাকা",
+      "operators": [
+        {
+          "name_en": "Ajmeri Glory",
+          "name_bn": "আজমেরী গ্লোরী"
+        },
+        {
+          "name_en": "Balaka",
+          "name_bn": "বলাকা"
+        }
+      ],
+      "brta_route_code": "A-265",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sadarghat",
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "moghbazar",
+        "mohakhali",
+        "airport",
+        "tongi",
+        "gazipur",
+        "konabari",
+        "safipur",
+        "chandra"
+      ],
+      "stop_km": {
+        "sadarghat": 0.0,
+        "gulistan": 2.0,
+        "paltan": 3.2,
+        "kakrail": 4.5,
+        "moghbazar": 7.0,
+        "mohakhali": 11.0,
+        "airport": 20.0,
+        "tongi": 27.0,
+        "gazipur": 38.0,
+        "konabari": 45.0,
+        "safipur": 51.0,
+        "chandra": 55.3
+      }
+    },
+    {
+      "id": "brta_a_266",
+      "name_en": "BRTA Route A-266 (Jagannath University–Chandra)",
+      "name_bn": "জগন্নাথ বিশ্ববিদ্যালয়–চন্দ্রা (A-266)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-266",
+          "name_bn": "বিআরটিএ রুট A-266"
+        }
+      ],
+      "brta_route_code": "A-266",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sadarghat",
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "moghbazar",
+        "mohakhali",
+        "airport",
+        "tongi",
+        "gazipur",
+        "konabari",
+        "safipur",
+        "chandra"
+      ],
+      "stop_km": {
+        "sadarghat": 0.0,
+        "gulistan": 2.0,
+        "paltan": 3.2,
+        "kakrail": 4.5,
+        "moghbazar": 7.0,
+        "mohakhali": 11.0,
+        "airport": 20.0,
+        "tongi": 27.0,
+        "gazipur": 38.0,
+        "konabari": 45.0,
+        "safipur": 51.0,
+        "chandra": 55.3
+      }
+    },
+    {
+      "id": "brta_a_270",
+      "name_en": "Alif Enterprise / Projapoti",
+      "name_bn": "আলিফ এন্টারপ্রাইজ / প্রজাপতি",
+      "operators": [
+        {
+          "name_en": "Alif Enterprise",
+          "name_bn": "আলিফ এন্টারপ্রাইজ"
+        },
+        {
+          "name_en": "Projapoti",
+          "name_bn": "প্রজাপতি"
+        }
+      ],
+      "brta_route_code": "A-270",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bosila",
+        "asad_gate",
+        "shyamoli",
+        "kallyanpur",
+        "technical",
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "mirpur_11",
+        "kalshi",
+        "sheora",
+        "airport",
+        "jashimuddin",
+        "rajlakshmi",
+        "uttara_hb",
+        "abdullahpur",
+        "kamarpara"
+      ],
+      "stop_km": {
+        "bosila": 0.0,
+        "asad_gate": 3.0,
+        "shyamoli": 4.8,
+        "kallyanpur": 5.13,
+        "technical": 6.05,
+        "mirpur_1": 8.5,
+        "mirpur_2": 9.8,
+        "mirpur_10": 10.3,
+        "mirpur_11": 11.3,
+        "kalshi": 15.0,
+        "sheora": 19.4,
+        "airport": 23.4,
+        "jashimuddin": 24.6,
+        "rajlakshmi": 25.4,
+        "uttara_hb": 26.2,
+        "abdullahpur": 27.1,
+        "kamarpara": 29.2
+      }
+    },
+    {
+      "id": "brta_a_271",
+      "name_en": "Projapoti / Tetulia",
+      "name_bn": "প্রজাপতি / তেঁতুলিয়া",
+      "operators": [
+        {
+          "name_en": "Projapoti",
+          "name_bn": "প্রজাপতি"
+        },
+        {
+          "name_en": "Tetulia",
+          "name_bn": "তেঁতুলিয়া"
+        }
+      ],
+      "brta_route_code": "A-271",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gabtoli",
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "kalshi",
+        "khilkhet",
+        "airport",
+        "abdullahpur",
+        "gazipur"
+      ],
+      "stop_km": {
+        "gabtoli": 0.0,
+        "mirpur_1": 2.0,
+        "mirpur_2": 3.8,
+        "mirpur_10": 4.8,
+        "kalshi": 9.5,
+        "khilkhet": 15.0,
+        "airport": 18.0,
+        "abdullahpur": 21.7,
+        "gazipur": 36.7
+      }
+    },
+    {
+      "id": "brta_a_273",
+      "name_en": "Alif Enterprise",
+      "name_bn": "আলিফ এন্টারপ্রাইজ",
+      "operators": [
+        {
+          "name_en": "Alif Enterprise",
+          "name_bn": "আলিফ এন্টারপ্রাইজ"
+        }
+      ],
+      "brta_route_code": "A-273",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gabtoli",
+        "technical",
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "mirpur_11",
+        "kalshi",
+        "ecb_chattar",
+        "kakoli",
+        "mohakhali",
+        "gulshan_1",
+        "badda",
+        "meradia_bazar"
+      ],
+      "stop_km": {
+        "gabtoli": 0.0,
+        "technical": 1.8,
+        "mirpur_1": 3.6,
+        "mirpur_2": 4.9,
+        "mirpur_10": 5.4,
+        "mirpur_11": 6.4,
+        "kalshi": 9.9,
+        "ecb_chattar": 11.7,
+        "kakoli": 15.6,
+        "mohakhali": 17.1,
+        "gulshan_1": 18.9,
+        "badda": 21.4,
+        "meradia_bazar": 26.5
+      }
+    },
+    {
+      "id": "brta_a_278",
+      "name_en": "BRTA Route A-278 (Mirpur-1 (Sony Cinema Hall)–Beraid)",
+      "name_bn": "মিরপুর-১ (সনি সিনেমা হল)–বেরাইদ (A-278)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-278",
+          "name_bn": "বিআরটিএ রুট A-278"
+        }
+      ],
+      "brta_route_code": "A-278",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "mirpur_2",
+        "kachukhet",
+        "sainik_club",
+        "banani",
+        "mohakhali",
+        "gulshan_1",
+        "badda",
+        "notun_bazar",
+        "beraid"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "mirpur_2": 1.3,
+        "kachukhet": 6.0,
+        "sainik_club": 7.2,
+        "banani": 8.0,
+        "mohakhali": 10.5,
+        "gulshan_1": 12.2,
+        "badda": 13.7,
+        "notun_bazar": 15.0,
+        "beraid": 21.0
+      }
+    },
+    {
+      "id": "brta_a_280",
+      "name_en": "BRTA Route A-280 (Mirpur DOHS–Motijheel)",
+      "name_bn": "মিরপুর ডিওএইচ এস–মতিঝিল (A-280)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-280",
+          "name_bn": "বিআরটিএ রুট A-280"
+        }
+      ],
+      "brta_route_code": "A-280",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_dohs",
+        "kalshi",
+        "ecb_chattar",
+        "cantonment_signal_gate",
+        "workshop",
+        "farmgate",
+        "shahbagh",
+        "gulistan",
+        "motijheel"
+      ],
+      "stop_km": {
+        "mirpur_dohs": 0.0,
+        "kalshi": 3.0,
+        "ecb_chattar": 4.0,
+        "cantonment_signal_gate": 6.0,
+        "workshop": 9.0,
+        "farmgate": 12.0,
+        "shahbagh": 14.3,
+        "gulistan": 17.1,
+        "motijheel": 18.9
+      }
+    },
+    {
+      "id": "brta_a_285",
+      "name_en": "BRTA Route A-285 (Mirpur Zoo–Keraniganj (New Jail))",
+      "name_bn": "চিড়িয়াখানা–কেরানীগঞ্জ (নতুন জেলখানা) (A-285)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-285",
+          "name_bn": "বিআরটিএ রুট A-285"
+        }
+      ],
+      "brta_route_code": "A-285",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "technical",
+        "shyamoli",
+        "asad_gate",
+        "farmgate",
+        "press_club",
+        "gulistan",
+        "tantibazar",
+        "babubazar",
+        "chunkutia",
+        "keraniganj"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "technical": 2.7,
+        "shyamoli": 5.4,
+        "asad_gate": 7.2,
+        "farmgate": 9.0,
+        "press_club": 12.6,
+        "gulistan": 14.2,
+        "tantibazar": 15.7,
+        "babubazar": 16.9,
+        "chunkutia": 18.0,
+        "keraniganj": 21.0
+      }
+    },
+    {
+      "id": "brta_a_292",
+      "name_en": "BRTA Route A-292 (Mohammadpur Shia Mosque–Nabinagar (Savar))",
+      "name_bn": "মোহাম্মদপুর শিয়া মসজিদ–নবীনগর (সাভার) (A-292)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-292",
+          "name_bn": "বিআরটিএ রুট A-292"
+        }
+      ],
+      "brta_route_code": "A-292",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mohammadpur",
+        "shyamoli",
+        "agargaon",
+        "mohakhali",
+        "banani",
+        "airport",
+        "uttara_hb",
+        "abdullahpur",
+        "dhour",
+        "ashulia",
+        "nabinagar"
+      ],
+      "stop_km": {
+        "mohammadpur": 0.0,
+        "shyamoli": 1.5,
+        "agargaon": 4.1,
+        "mohakhali": 8.0,
+        "banani": 9.8,
+        "airport": 17.3,
+        "uttara_hb": 19.5,
+        "abdullahpur": 20.8,
+        "dhour": 25.2,
+        "ashulia": 28.4,
+        "nabinagar": 40.0
+      }
+    },
+    {
+      "id": "brta_a_294",
+      "name_en": "BRTA Route A-294 (Japan Garden City–Dhour)",
+      "name_bn": "জাপান গার্ডেন সিটি–ধউর (A-294)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-294",
+          "name_bn": "বিআরটিএ রুট A-294"
+        }
+      ],
+      "brta_route_code": "A-294",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mohammadpur",
+        "shyamoli",
+        "agargaon",
+        "mohakhali",
+        "kakoli",
+        "airport",
+        "uttara_hb",
+        "dhour"
+      ],
+      "stop_km": {
+        "mohammadpur": 0.0,
+        "shyamoli": 1.5,
+        "agargaon": 4.1,
+        "mohakhali": 8.0,
+        "kakoli": 9.8,
+        "airport": 17.3,
+        "uttara_hb": 19.5,
+        "dhour": 25.2
+      }
+    },
+    {
+      "id": "brta_a_295",
+      "name_en": "BRTA Route A-295 (Mirpur-12–Mawa)",
+      "name_bn": "মিরপুর-১২–মাওয়া (A-295)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-295",
+          "name_bn": "বিআরটিএ রুট A-295"
+        }
+      ],
+      "brta_route_code": "A-295",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_10",
+        "bijoy_sarani",
+        "farmgate",
+        "gulistan",
+        "babubazar",
+        "mawa_ghat"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_10": 3.0,
+        "bijoy_sarani": 9.4,
+        "farmgate": 9.9,
+        "gulistan": 15.0,
+        "babubazar": 18.0,
+        "mawa_ghat": 53.0
+      }
+    },
+    {
+      "id": "brta_a_299",
+      "name_en": "BRTA Route A-299 (Atibazar–Dhour)",
+      "name_bn": "আটি বাজর–ধউর (A-299)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-299",
+          "name_bn": "বিআরটিএ রুট A-299"
+        }
+      ],
+      "brta_route_code": "A-299",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "atibazar",
+        "mohammadpur",
+        "farmgate",
+        "kakoli",
+        "airport",
+        "uttara_hb",
+        "dhour"
+      ],
+      "stop_km": {
+        "atibazar": 0.0,
+        "mohammadpur": 5.0,
+        "farmgate": 8.0,
+        "kakoli": 13.0,
+        "airport": 20.0,
+        "uttara_hb": 23.0,
+        "dhour": 29.0
+      }
+    },
+    {
+      "id": "brta_a_301",
+      "name_en": "BRTA Route A-301 (Japan Garden City–Dhour)",
+      "name_bn": "জাপান গার্ডেন সিটি–ধউর (A-301)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-301",
+          "name_bn": "বিআরটিএ রুট A-301"
+        }
+      ],
+      "brta_route_code": "A-301",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mohammadpur",
+        "shyamoli",
+        "agargaon",
+        "shewrapara",
+        "mirpur_10",
+        "kalshi",
+        "ecb_chattar",
+        "airport",
+        "abdullahpur",
+        "dhour"
+      ],
+      "stop_km": {
+        "mohammadpur": 0.0,
+        "shyamoli": 1.5,
+        "agargaon": 3.5,
+        "shewrapara": 5.2,
+        "mirpur_10": 7.1,
+        "kalshi": 11.8,
+        "ecb_chattar": 13.6,
+        "airport": 20.3,
+        "abdullahpur": 24.0,
+        "dhour": 29.5
+      }
+    },
+    {
+      "id": "brta_a_302",
+      "name_en": "BRTA Route A-302 (Banasree (Meradia)–Savar)",
+      "name_bn": "বনশ্রী (মেরাদিয়া)–সাভার (A-302)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-302",
+          "name_bn": "বিআরটিএ রুট A-302"
+        }
+      ],
+      "brta_route_code": "A-302",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "banasree",
+        "rampura",
+        "gulshan_1",
+        "mohakhali",
+        "agargaon",
+        "shyamoli",
+        "kallyanpur",
+        "gabtoli",
+        "aminbazar",
+        "savar"
+      ],
+      "stop_km": {
+        "banasree": 0.0,
+        "rampura": 1.0,
+        "gulshan_1": 3.5,
+        "mohakhali": 5.3,
+        "agargaon": 9.2,
+        "shyamoli": 11.2,
+        "kallyanpur": 11.7,
+        "gabtoli": 13.2,
+        "aminbazar": 14.7,
+        "savar": 26.7
+      }
+    },
+    {
+      "id": "brta_a_304",
+      "name_en": "Projapoti",
+      "name_bn": "প্রজাপতি",
+      "operators": [
+        {
+          "name_en": "Projapoti",
+          "name_bn": "প্রজাপতি"
+        }
+      ],
+      "brta_route_code": "A-304",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bosila",
+        "asad_gate",
+        "shyamoli",
+        "kallyanpur",
+        "technical",
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "mirpur_11",
+        "kalshi",
+        "sheora",
+        "airport",
+        "jashimuddin",
+        "abdullahpur",
+        "kamarpara",
+        "dhour"
+      ],
+      "stop_km": {
+        "bosila": 0.0,
+        "asad_gate": 3.0,
+        "shyamoli": 4.8,
+        "kallyanpur": 5.13,
+        "technical": 6.05,
+        "mirpur_1": 8.5,
+        "mirpur_2": 9.8,
+        "mirpur_10": 10.3,
+        "mirpur_11": 11.3,
+        "kalshi": 15.0,
+        "sheora": 19.4,
+        "airport": 23.4,
+        "jashimuddin": 24.6,
+        "abdullahpur": 27.1,
+        "kamarpara": 29.2,
+        "dhour": 32.2
+      }
+    },
+    {
+      "id": "brta_a_307",
+      "name_en": "BRTA Route A-307 (Mirpur-14–EPZ)",
+      "name_bn": "মিরপুর-১৪–ইপিজেড (A-307)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-307",
+          "name_bn": "বিআরটিএ রুট A-307"
+        }
+      ],
+      "brta_route_code": "A-307",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_14",
+        "mirpur_10",
+        "mirpur_2",
+        "mirpur_1",
+        "gabtoli",
+        "savar",
+        "nabinagar",
+        "epz"
+      ],
+      "stop_km": {
+        "mirpur_14": 0.0,
+        "mirpur_10": 2.1,
+        "mirpur_2": 3.6,
+        "mirpur_1": 4.6,
+        "gabtoli": 6.6,
+        "savar": 20.1,
+        "nabinagar": 28.1,
+        "epz": 32.7
+      }
+    },
+    {
+      "id": "brta_a_309",
+      "name_en": "BRTA Route A-309 (Sadarghat–EPZ)",
+      "name_bn": "সদরঘাট–ইপিজেড (A-309)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-309",
+          "name_bn": "বিআরটিএ রুট A-309"
+        }
+      ],
+      "brta_route_code": "A-309",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sadarghat",
+        "gulistan",
+        "paltan",
+        "shahbagh",
+        "science_lab",
+        "asad_gate",
+        "gabtoli",
+        "savar",
+        "nabinagar",
+        "epz"
+      ],
+      "stop_km": {
+        "sadarghat": 0.0,
+        "gulistan": 2.5,
+        "paltan": 3.5,
+        "shahbagh": 5.8,
+        "science_lab": 7.1,
+        "asad_gate": 9.6,
+        "gabtoli": 15.0,
+        "savar": 28.5,
+        "nabinagar": 37.0,
+        "epz": 41.7
+      }
+    },
+    {
+      "id": "brta_a_310",
+      "name_en": "Bihanga / Shikhor",
+      "name_bn": "বিহঙ্গ / শিখর",
+      "operators": [
+        {
+          "name_en": "Bihanga",
+          "name_bn": "বিহঙ্গ"
+        },
+        {
+          "name_en": "Shikhor",
+          "name_bn": "শিখর"
+        }
+      ],
+      "brta_route_code": "A-310",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "shewrapara",
+        "farmgate",
+        "paltan",
+        "motijheel",
+        "kamalapur",
+        "sayedabad"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_11": 2.6,
+        "mirpur_10": 3.5,
+        "kazipara": 4.9,
+        "shewrapara": 5.5,
+        "farmgate": 10.2,
+        "paltan": 14.7,
+        "motijheel": 15.5,
+        "kamalapur": 17.6,
+        "sayedabad": 19.9
+      }
+    },
+    {
+      "id": "brta_a_314",
+      "name_en": "Alif Enterprise / Projapoti",
+      "name_bn": "আলিফ এন্টারপ্রাইজ / প্রজাপতি",
+      "operators": [
+        {
+          "name_en": "Alif Enterprise",
+          "name_bn": "আলিফ এন্টারপ্রাইজ"
+        },
+        {
+          "name_en": "Projapoti",
+          "name_bn": "প্রজাপতি"
+        }
+      ],
+      "brta_route_code": "A-314",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "hemayetpur",
+        "gabtoli",
+        "technical",
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_6",
+        "mirpur_11",
+        "kalshi",
+        "ecb_chattar",
+        "kuril",
+        "rampura",
+        "banasree",
+        "meradia_bazar",
+        "demra_staff_quarter"
+      ],
+      "stop_km": {
+        "hemayetpur": 0.0,
+        "gabtoli": 7.2,
+        "technical": 8.7,
+        "mirpur_1": 10.5,
+        "mirpur_2": 11.8,
+        "mirpur_6": 13.1,
+        "mirpur_11": 14.6,
+        "kalshi": 18.3,
+        "ecb_chattar": 20.1,
+        "kuril": 22.8,
+        "rampura": 29.8,
+        "banasree": 30.8,
+        "meradia_bazar": 32.8,
+        "demra_staff_quarter": 38.8
+      }
+    },
+    {
+      "id": "brta_a_317",
+      "name_en": "Raida / Turag / Anabil",
+      "name_bn": "রাইদা / তুরাগ / অনাবিল",
+      "operators": [
+        {
+          "name_en": "Raida",
+          "name_bn": "রাইদা"
+        },
+        {
+          "name_en": "Turag",
+          "name_bn": "তুরাগ"
+        },
+        {
+          "name_en": "Anabil",
+          "name_bn": "অনাবিল"
+        }
+      ],
+      "brta_route_code": "A-317",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "diabari",
+        "mascot_plaza",
+        "uttara_hb",
+        "rajlakshmi",
+        "jashimuddin",
+        "airport",
+        "kuril",
+        "bashundhara",
+        "notun_bazar",
+        "badda",
+        "rampura",
+        "malibagh",
+        "khilgaon_flyover",
+        "mugda",
+        "sayedabad",
+        "jatrabari",
+        "postogola"
+      ],
+      "stop_km": {
+        "diabari": 0.0,
+        "mascot_plaza": 2.5,
+        "uttara_hb": 2.5,
+        "rajlakshmi": 3.2,
+        "jashimuddin": 3.8,
+        "airport": 4.5,
+        "kuril": 8.5,
+        "bashundhara": 10.2,
+        "notun_bazar": 12.1,
+        "badda": 14.6,
+        "rampura": 16.7,
+        "malibagh": 20.0,
+        "khilgaon_flyover": 20.7,
+        "mugda": 22.4,
+        "sayedabad": 23.4,
+        "jatrabari": 24.8,
+        "postogola": 27.3
+      }
+    },
+    {
+      "id": "brta_a_319",
+      "name_en": "BRTA Route A-319 (Mirpur-12–Kanchpur Bridge)",
+      "name_bn": "মিরপুর-১২–কাঁচপুর ব্রীজ (A-319)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-319",
+          "name_bn": "বিআরটিএ রুট A-319"
+        }
+      ],
+      "brta_route_code": "A-319",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "farmgate",
+        "gulistan",
+        "sayedabad",
+        "jatrabari",
+        "kanchpur"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_11": 4.6,
+        "mirpur_10": 5.6,
+        "kazipara": 7.1,
+        "farmgate": 12.4,
+        "gulistan": 17.4,
+        "sayedabad": 20.4,
+        "jatrabari": 21.3,
+        "kanchpur": 30.7
+      }
+    },
+    {
+      "id": "brta_a_320",
+      "name_en": "BRTA Route A-320 (Mirpur Zoo–Jatrabari)",
+      "name_bn": "চিড়িয়াখানা–যাত্রাবাড়ী (A-320)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-320",
+          "name_bn": "বিআরটিএ রুট A-320"
+        }
+      ],
+      "brta_route_code": "A-320",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "mirpur_11",
+        "kalshi",
+        "zillur_rahman_flyover",
+        "kuril",
+        "notun_bazar",
+        "badda",
+        "rampura",
+        "malibagh",
+        "mugda",
+        "sayedabad",
+        "jatrabari"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "mirpur_2": 2.6,
+        "mirpur_10": 3.2,
+        "mirpur_11": 4.2,
+        "kalshi": 8.8,
+        "zillur_rahman_flyover": 10.5,
+        "kuril": 13.5,
+        "notun_bazar": 16.2,
+        "badda": 17.3,
+        "rampura": 19.3,
+        "malibagh": 21.0,
+        "mugda": 24.0,
+        "sayedabad": 26.0,
+        "jatrabari": 27.0
+      }
+    },
+    {
+      "id": "brta_a_324",
+      "name_en": "BRTA Route A-324 (Bosila–Amulia Staff Quarter)",
+      "name_bn": "বসিলা–আমুলিয়া স্টাফ কোয়ার্টার (A-324)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-324",
+          "name_bn": "বিআরটিএ রুট A-324"
+        }
+      ],
+      "brta_route_code": "A-324",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bosila",
+        "mohammadpur",
+        "asad_gate",
+        "bijoy_sarani",
+        "mohakhali",
+        "gulshan_1",
+        "badda",
+        "rampura",
+        "banasree",
+        "trimohoni",
+        "nardapara_bridge",
+        "monthahajir_mor",
+        "amulia_staff_quarter"
+      ],
+      "stop_km": {
+        "bosila": 0.0,
+        "mohammadpur": 1.3,
+        "asad_gate": 3.0,
+        "bijoy_sarani": 5.7,
+        "mohakhali": 8.2,
+        "gulshan_1": 10.0,
+        "badda": 12.0,
+        "rampura": 14.0,
+        "banasree": 15.0,
+        "trimohoni": 17.5,
+        "nardapara_bridge": 20.0,
+        "monthahajir_mor": 20.8,
+        "amulia_staff_quarter": 23.4
+      }
+    },
+    {
+      "id": "brta_a_327",
+      "name_en": "BRTA Route A-327 (Mirpur-14–Motijheel)",
+      "name_bn": "মিরপুর-১৪–মতিঝিল (A-327)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-327",
+          "name_bn": "বিআরটিএ রুট A-327"
+        }
+      ],
+      "brta_route_code": "A-327",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_14",
+        "kachukhet",
+        "farmgate",
+        "kawran_bazar",
+        "shahbagh",
+        "gulistan",
+        "motijheel"
+      ],
+      "stop_km": {
+        "mirpur_14": 0.0,
+        "kachukhet": 1.0,
+        "farmgate": 6.5,
+        "kawran_bazar": 7.5,
+        "shahbagh": 8.5,
+        "gulistan": 11.3,
+        "motijheel": 13.5
+      }
+    },
+    {
+      "id": "brta_a_329",
+      "name_en": "BRTA Route A-329 (Bosila–Signboard)",
+      "name_bn": "বসিলা–সাইনবোর্ড (A-329)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-329",
+          "name_bn": "বিআরটিএ রুট A-329"
+        }
+      ],
+      "brta_route_code": "A-329",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bosila",
+        "mohammadpur",
+        "asad_gate",
+        "shukrabad",
+        "new_market",
+        "azimpur",
+        "chankharpul",
+        "shonir_akhra",
+        "signboard"
+      ],
+      "stop_km": {
+        "bosila": 0.0,
+        "mohammadpur": 1.8,
+        "asad_gate": 3.8,
+        "shukrabad": 6.5,
+        "new_market": 8.6,
+        "azimpur": 9.4,
+        "chankharpul": 11.1,
+        "shonir_akhra": 17.1,
+        "signboard": 20.8
+      }
+    },
+    {
+      "id": "brta_a_330",
+      "name_en": "BRTA Route A-330 (Narayanganj–Diabari)",
+      "name_bn": "নারায়নগঞ্জ–দিয়াবাড়ী (A-330)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-330",
+          "name_bn": "বিআরটিএ রুট A-330"
+        }
+      ],
+      "brta_route_code": "A-330",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "narayanganj",
+        "shonir_akhra",
+        "jatrabari",
+        "sayedabad",
+        "motijheel",
+        "paltan",
+        "malibagh",
+        "moghbazar",
+        "mohakhali",
+        "kakoli",
+        "ecb_chattar",
+        "mirpur_11",
+        "mirpur_12",
+        "mirpur_2",
+        "mirpur_1",
+        "diabari"
+      ],
+      "stop_km": {
+        "narayanganj": 0.0,
+        "shonir_akhra": 3.4,
+        "jatrabari": 4.0,
+        "sayedabad": 5.0,
+        "motijheel": 7.0,
+        "paltan": 8.7,
+        "malibagh": 10.2,
+        "moghbazar": 11.2,
+        "mohakhali": 15.7,
+        "kakoli": 17.4,
+        "ecb_chattar": 21.5,
+        "mirpur_11": 24.5,
+        "mirpur_12": 25.5,
+        "mirpur_2": 29.0,
+        "mirpur_1": 30.3,
+        "diabari": 31.8
+      }
+    },
+    {
+      "id": "brta_a_331",
+      "name_en": "BRTA Route A-331 (Nandan Park–Signboard)",
+      "name_bn": "নন্দন পার্ক–সাইনবোর্ড (A-331)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-331",
+          "name_bn": "বিআরটিএ রুট A-331"
+        }
+      ],
+      "brta_route_code": "A-331",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "nandan_park",
+        "epz",
+        "nabinagar",
+        "savar",
+        "hemayetpur",
+        "gabtoli",
+        "shyamoli",
+        "asad_gate",
+        "farmgate",
+        "banglamotor",
+        "shahbagh",
+        "press_club",
+        "paltan",
+        "gulistan",
+        "motijheel",
+        "tikatuli",
+        "sayedabad",
+        "jatrabari",
+        "shonir_akhra",
+        "signboard"
+      ],
+      "stop_km": {
+        "nandan_park": 0.0,
+        "epz": 9.6,
+        "nabinagar": 14.1,
+        "savar": 22.2,
+        "hemayetpur": 28.3,
+        "gabtoli": 35.9,
+        "shyamoli": 39.1,
+        "asad_gate": 40.7,
+        "farmgate": 42.7,
+        "banglamotor": 44.7,
+        "shahbagh": 45.7,
+        "press_club": 47.5,
+        "paltan": 48.0,
+        "gulistan": 48.5,
+        "motijheel": 50.3,
+        "tikatuli": 51.4,
+        "sayedabad": 52.6,
+        "jatrabari": 53.6,
+        "shonir_akhra": 55.2,
+        "signboard": 58.6
+      }
+    },
+    {
+      "id": "brta_a_333",
+      "name_en": "BRTA Route A-333 (Mirpur-14–Nandan Park)",
+      "name_bn": "মিরপুর-১৪–নন্দন পার্ক (A-333)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-333",
+          "name_bn": "বিআরটিএ রুট A-333"
+        }
+      ],
+      "brta_route_code": "A-333",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_14",
+        "mirpur_10",
+        "mirpur_1",
+        "dhour",
+        "ashulia",
+        "fantasy_kingdom",
+        "epz",
+        "nandan_park"
+      ],
+      "stop_km": {
+        "mirpur_14": 0.0,
+        "mirpur_10": 2.1,
+        "mirpur_1": 4.0,
+        "dhour": 17.3,
+        "ashulia": 20.5,
+        "fantasy_kingdom": 27.0,
+        "epz": 30.8,
+        "nandan_park": 39.8
+      }
+    },
+    {
+      "id": "brta_a_341",
+      "name_en": "BRTA Route A-341 (Signboard–Baipail)",
+      "name_bn": "সাইনবোর্ড–বাইপাইল (A-341)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-341",
+          "name_bn": "বিআরটিএ রুট A-341"
+        }
+      ],
+      "brta_route_code": "A-341",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "signboard",
+        "shonir_akhra",
+        "jatrabari",
+        "chankharpul",
+        "bakshibazar",
+        "azimpur",
+        "new_market",
+        "kalabagan",
+        "asad_gate",
+        "farmgate",
+        "bijoy_sarani",
+        "mohakhali",
+        "banani",
+        "airport",
+        "uttara_hb",
+        "abdullahpur",
+        "dhour",
+        "fantasy_kingdom",
+        "baipail"
+      ],
+      "stop_km": {
+        "signboard": 0.0,
+        "shonir_akhra": 3.4,
+        "jatrabari": 3.9,
+        "chankharpul": 9.0,
+        "bakshibazar": 9.8,
+        "azimpur": 10.3,
+        "new_market": 11.8,
+        "kalabagan": 13.4,
+        "asad_gate": 14.7,
+        "farmgate": 15.6,
+        "bijoy_sarani": 16.8,
+        "mohakhali": 18.8,
+        "banani": 20.6,
+        "airport": 28.1,
+        "uttara_hb": 30.3,
+        "abdullahpur": 31.6,
+        "dhour": 37.1,
+        "fantasy_kingdom": 46.4,
+        "baipail": 48.7
+      }
+    },
+    {
+      "id": "brta_a_344",
+      "name_en": "Dishari / Shikhor",
+      "name_bn": "দিশারী / শিখর",
+      "operators": [
+        {
+          "name_en": "Dishari",
+          "name_bn": "দিশারী"
+        },
+        {
+          "name_en": "Shikhor",
+          "name_bn": "শিখর"
+        }
+      ],
+      "brta_route_code": "A-344",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "kazipara",
+        "shewrapara",
+        "agargaon",
+        "farmgate",
+        "banglamotor",
+        "moghbazar",
+        "mouchak",
+        "kamalapur",
+        "motijheel",
+        "sayedabad",
+        "jatrabari",
+        "postogola",
+        "ikuria"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "mirpur_2": 2.8,
+        "mirpur_10": 3.4,
+        "kazipara": 4.8,
+        "shewrapara": 5.5,
+        "agargaon": 7.2,
+        "farmgate": 10.1,
+        "banglamotor": 11.7,
+        "moghbazar": 12.7,
+        "mouchak": 13.8,
+        "kamalapur": 16.5,
+        "motijheel": 17.5,
+        "sayedabad": 19.2,
+        "jatrabari": 20.2,
+        "postogola": 22.2,
+        "ikuria": 23.7
+      }
+    },
+    {
+      "id": "brta_a_346",
+      "name_en": "BRTA Route A-346 (Kamarpara–Notre Dame College)",
+      "name_bn": "কামারপাড়া–নটরডেম কলেজ (A-346)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-346",
+          "name_bn": "বিআরটিএ রুট A-346"
+        }
+      ],
+      "brta_route_code": "A-346",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kamarpara",
+        "abdullahpur",
+        "airport",
+        "kakoli",
+        "mohakhali",
+        "moghbazar",
+        "kakrail",
+        "paltan",
+        "motijheel"
+      ],
+      "stop_km": {
+        "kamarpara": 0.0,
+        "abdullahpur": 2.2,
+        "airport": 5.7,
+        "kakoli": 12.2,
+        "mohakhali": 13.7,
+        "moghbazar": 18.9,
+        "kakrail": 21.1,
+        "paltan": 22.7,
+        "motijheel": 25.0
+      }
+    },
+    {
+      "id": "brta_a_354",
+      "name_en": "Bikash Paribahan / VIP 27",
+      "name_bn": "বিকাশ পরিবহন / ভিআইপি ২৭",
+      "operators": [
+        {
+          "name_en": "Bikash Paribahan",
+          "name_bn": "বিকাশ পরিবহন"
+        },
+        {
+          "name_en": "VIP 27",
+          "name_bn": "ভিআইপি ২৭"
+        }
+      ],
+      "brta_route_code": "A-354",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "azimpur",
+        "new_market",
+        "science_lab",
+        "kalabagan",
+        "asad_gate",
+        "urojahaj_crossing",
+        "mohakhali",
+        "banani",
+        "kakoli",
+        "kurmitola_general_hospital",
+        "airport",
+        "jashimuddin",
+        "uttara_hb",
+        "abdullahpur",
+        "ashulia",
+        "nandan_park"
+      ],
+      "stop_km": {
+        "azimpur": 0.0,
+        "new_market": 0.9,
+        "science_lab": 1.8,
+        "kalabagan": 2.8,
+        "asad_gate": 5.1,
+        "urojahaj_crossing": 5.8,
+        "mohakhali": 8.5,
+        "banani": 10.3,
+        "kakoli": 11.0,
+        "kurmitola_general_hospital": 13.3,
+        "airport": 18.2,
+        "jashimuddin": 19.4,
+        "uttara_hb": 20.8,
+        "abdullahpur": 21.6,
+        "ashulia": 30.6,
+        "nandan_park": 50.5
+      }
+    },
+    {
+      "id": "brta_a_355",
+      "name_en": "BRTA Route A-355 (Kuril Bishwa Road–Azimpur)",
+      "name_bn": "কুড়িল বিশ্বরোড–আজিমপুর (A-355)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-355",
+          "name_bn": "বিআরটিএ রুট A-355"
+        }
+      ],
+      "brta_route_code": "A-355",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kuril",
+        "notun_bazar",
+        "badda",
+        "gulshan_1",
+        "mohakhali",
+        "farmgate",
+        "shahbagh",
+        "science_lab",
+        "new_market",
+        "azimpur"
+      ],
+      "stop_km": {
+        "kuril": 0.0,
+        "notun_bazar": 3.4,
+        "badda": 5.5,
+        "gulshan_1": 6.5,
+        "mohakhali": 8.5,
+        "farmgate": 11.4,
+        "shahbagh": 13.8,
+        "science_lab": 15.3,
+        "new_market": 15.9,
+        "azimpur": 17.5
+      }
+    },
+    {
+      "id": "brta_a_356",
+      "name_en": "BRTA Route A-356 (Azimpur–Dhour)",
+      "name_bn": "আজিমপুর–ধউর (A-356)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-356",
+          "name_bn": "বিআরটিএ রুট A-356"
+        }
+      ],
+      "brta_route_code": "A-356",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "azimpur",
+        "new_market",
+        "kalabagan",
+        "asad_gate",
+        "shyamoli",
+        "technical",
+        "mirpur_1",
+        "mirpur_10",
+        "mirpur_12",
+        "kalshi",
+        "kurmitola_general_hospital",
+        "airport",
+        "abdullahpur",
+        "kamarpara",
+        "dhour"
+      ],
+      "stop_km": {
+        "azimpur": 0.0,
+        "new_market": 0.8,
+        "kalabagan": 2.9,
+        "asad_gate": 4.1,
+        "shyamoli": 5.6,
+        "technical": 7.4,
+        "mirpur_1": 9.4,
+        "mirpur_10": 11.9,
+        "mirpur_12": 13.9,
+        "kalshi": 15.9,
+        "kurmitola_general_hospital": 17.9,
+        "airport": 22.8,
+        "abdullahpur": 24.8,
+        "kamarpara": 26.9,
+        "dhour": 29.9
+      }
+    },
+    {
+      "id": "brta_a_362",
+      "name_en": "BRTA Route A-362 (Dhour–Madanpur)",
+      "name_bn": "ধউর–মদনপুর (A-362)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-362",
+          "name_bn": "বিআরটিএ রুট A-362"
+        }
+      ],
+      "brta_route_code": "A-362",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "dhour",
+        "abdullahpur",
+        "airport",
+        "kuril",
+        "badda",
+        "rampura",
+        "meradia_bazar",
+        "demra_staff_quarter",
+        "sultana_kamal_bridge",
+        "tarabo_bishwa_road",
+        "kanchpur",
+        "madanpur"
+      ],
+      "stop_km": {
+        "dhour": 0.0,
+        "abdullahpur": 5.1,
+        "airport": 8.6,
+        "kuril": 12.4,
+        "badda": 17.0,
+        "rampura": 19.0,
+        "meradia_bazar": 22.0,
+        "demra_staff_quarter": 28.5,
+        "sultana_kamal_bridge": 30.5,
+        "tarabo_bishwa_road": 32.5,
+        "kanchpur": 35.0,
+        "madanpur": 38.5
+      }
+    },
+    {
+      "id": "brta_a_365",
+      "name_en": "BRTA Route A-365 (Nabinagar–Dhour)",
+      "name_bn": "নবীনগর–ধউর (A-365)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-365",
+          "name_bn": "বিআরটিএ রুট A-365"
+        }
+      ],
+      "brta_route_code": "A-365",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "nabinagar",
+        "savar",
+        "gabtoli",
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "kalshi",
+        "zillur_rahman_flyover",
+        "sheora",
+        "airport",
+        "abdullahpur",
+        "kamarpara",
+        "dhour"
+      ],
+      "stop_km": {
+        "nabinagar": 0.0,
+        "savar": 8.0,
+        "gabtoli": 21.5,
+        "mirpur_1": 23.5,
+        "mirpur_2": 24.8,
+        "mirpur_10": 25.8,
+        "kalshi": 29.7,
+        "zillur_rahman_flyover": 30.1,
+        "sheora": 32.7,
+        "airport": 36.6,
+        "abdullahpur": 40.1,
+        "kamarpara": 42.2,
+        "dhour": 45.2
+      }
+    },
+    {
+      "id": "brta_a_366",
+      "name_en": "BRTA Route A-366 (Bosila–Dhour)",
+      "name_bn": "বসিলা–ধউর (A-366)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-366",
+          "name_bn": "বিআরটিএ রুট A-366"
+        }
+      ],
+      "brta_route_code": "A-366",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bosila",
+        "asad_gate",
+        "shyamoli",
+        "kallyanpur",
+        "technical",
+        "mirpur_1",
+        "mirpur_2",
+        "mirpur_10",
+        "mirpur_11",
+        "kalshi",
+        "sheora",
+        "airport",
+        "uttara_hb",
+        "abdullahpur",
+        "dhour"
+      ],
+      "stop_km": {
+        "bosila": 0.0,
+        "asad_gate": 3.0,
+        "shyamoli": 4.8,
+        "kallyanpur": 5.13,
+        "technical": 6.05,
+        "mirpur_1": 8.5,
+        "mirpur_2": 9.8,
+        "mirpur_10": 10.3,
+        "mirpur_11": 11.3,
+        "kalshi": 15.0,
+        "sheora": 19.4,
+        "airport": 23.4,
+        "uttara_hb": 24.7,
+        "abdullahpur": 27.3,
+        "dhour": 32.4
+      }
+    },
+    {
+      "id": "brta_a_367",
+      "name_en": "BRTA Route A-367 (Bhashantek–Nandan Park)",
+      "name_bn": "ভাষানটেক–নন্দনপার্ক (A-367)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-367",
+          "name_bn": "বিআরটিএ রুট A-367"
+        }
+      ],
+      "brta_route_code": "A-367",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bhashantek",
+        "mirpur_14",
+        "mirpur_10",
+        "mirpur_1",
+        "technical",
+        "gabtoli",
+        "hemayetpur",
+        "savar",
+        "nabinagar",
+        "epz",
+        "nandan_park"
+      ],
+      "stop_km": {
+        "bhashantek": 0.0,
+        "mirpur_14": 1.8,
+        "mirpur_10": 4.0,
+        "mirpur_1": 5.8,
+        "technical": 7.7,
+        "gabtoli": 8.9,
+        "hemayetpur": 16.1,
+        "savar": 22.7,
+        "nabinagar": 30.7,
+        "epz": 35.4,
+        "nandan_park": 44.8
+      }
+    },
+    {
+      "id": "brta_a_368",
+      "name_en": "BRTA Route A-368 (Signboard–Fantasy Kingdom)",
+      "name_bn": "সাইনবোর্ড–ফ্যান্টাসী কিংডম (A-368)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-368",
+          "name_bn": "বিআরটিএ রুট A-368"
+        }
+      ],
+      "brta_route_code": "A-368",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "signboard",
+        "jatrabari",
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "mouchak",
+        "moghbazar",
+        "satrasta",
+        "mohakhali",
+        "banani",
+        "sheora",
+        "khilkhet",
+        "airport",
+        "uttara_hb",
+        "abdullahpur",
+        "kamarpara",
+        "fantasy_kingdom"
+      ],
+      "stop_km": {
+        "signboard": 0.0,
+        "jatrabari": 5.0,
+        "gulistan": 7.7,
+        "paltan": 8.9,
+        "kakrail": 10.3,
+        "mouchak": 11.4,
+        "moghbazar": 12.7,
+        "satrasta": 13.7,
+        "mohakhali": 16.8,
+        "banani": 18.8,
+        "sheora": 22.1,
+        "khilkhet": 23.7,
+        "airport": 29.4,
+        "uttara_hb": 30.5,
+        "abdullahpur": 31.6,
+        "kamarpara": 33.8,
+        "fantasy_kingdom": 46.3
+      }
+    },
+    {
+      "id": "brta_a_377",
+      "name_en": "BRTA Route A-377 (Demra (Bridge)–Nabinagar)",
+      "name_bn": "ডেমরা (ব্রীজ)–নবীনগর (A-377)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-377",
+          "name_bn": "বিআরটিএ রুট A-377"
+        }
+      ],
+      "brta_route_code": "A-377",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "demra_bridge",
+        "demra_staff_quarter",
+        "meradia_notun_rasta",
+        "banasree",
+        "mouchak",
+        "kakrail",
+        "shahbagh",
+        "science_lab",
+        "asad_gate",
+        "kallyanpur",
+        "gabtoli",
+        "savar",
+        "nabinagar"
+      ],
+      "stop_km": {
+        "demra_bridge": 0.0,
+        "demra_staff_quarter": 2.0,
+        "meradia_notun_rasta": 8.5,
+        "banasree": 11.5,
+        "mouchak": 14.0,
+        "kakrail": 14.9,
+        "shahbagh": 17.0,
+        "science_lab": 18.2,
+        "asad_gate": 22.2,
+        "kallyanpur": 24.5,
+        "gabtoli": 25.4,
+        "savar": 38.9,
+        "nabinagar": 46.9
+      }
+    },
+    {
+      "id": "brta_a_378",
+      "name_en": "BRTA Route A-378 (Demra Staff Quarter–Bosila)",
+      "name_bn": "ডেমরা স্টাফ কোয়ার্টার–বসিলা (A-378)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-378",
+          "name_bn": "বিআরটিএ রুট A-378"
+        }
+      ],
+      "brta_route_code": "A-378",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "demra_staff_quarter",
+        "meradia_bazar",
+        "rampura",
+        "mouchak",
+        "moghbazar",
+        "banglamotor",
+        "farmgate",
+        "asad_gate",
+        "mohammadpur",
+        "bosila"
+      ],
+      "stop_km": {
+        "demra_staff_quarter": 0.0,
+        "meradia_bazar": 8.0,
+        "rampura": 10.8,
+        "mouchak": 13.3,
+        "moghbazar": 14.3,
+        "banglamotor": 15.5,
+        "farmgate": 17.5,
+        "asad_gate": 19.2,
+        "mohammadpur": 20.5,
+        "bosila": 23.5
+      }
+    },
+    {
+      "id": "brta_a_380",
+      "name_en": "Bahon",
+      "name_bn": "বাহন",
+      "operators": [
+        {
+          "name_en": "Bahon",
+          "name_bn": "বাহন"
+        }
+      ],
+      "brta_route_code": "A-380",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "shialbari",
+        "mirpur_10",
+        "mirpur_11",
+        "kalshi",
+        "zillur_rahman_flyover",
+        "kakoli",
+        "mohakhali",
+        "satrasta",
+        "moghbazar",
+        "malibagh",
+        "kakrail",
+        "fakirapul",
+        "kamalapur"
+      ],
+      "stop_km": {
+        "shialbari": 0.0,
+        "mirpur_10": 2.0,
+        "mirpur_11": 3.0,
+        "kalshi": 6.3,
+        "zillur_rahman_flyover": 9.8,
+        "kakoli": 11.8,
+        "mohakhali": 13.6,
+        "satrasta": 15.8,
+        "moghbazar": 17.3,
+        "malibagh": 18.3,
+        "kakrail": 19.3,
+        "fakirapul": 20.3,
+        "kamalapur": 21.3
+      }
+    },
+    {
+      "id": "brta_a_381",
+      "name_en": "BRTA Route A-381 (Gulistan–Bhulta (Gausia))",
+      "name_bn": "গুলিস্থান–ভুলতা (গাউছিয়া) (A-381)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-381",
+          "name_bn": "বিআরটিএ রুট A-381"
+        }
+      ],
+      "brta_route_code": "A-381",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "gulistan",
+        "demra",
+        "rupshi",
+        "barpa",
+        "bhulta"
+      ],
+      "stop_km": {
+        "gulistan": 0.0,
+        "demra": 9.5,
+        "rupshi": 13.7,
+        "barpa": 15.1,
+        "bhulta": 20.6
+      }
+    },
+    {
+      "id": "brta_a_384",
+      "name_en": "BRTA Route A-384 (Signboard–Nandan Park)",
+      "name_bn": "সাইনবোর্ড–নন্দনপার্ক (A-384)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-384",
+          "name_bn": "বিআরটিএ রুট A-384"
+        }
+      ],
+      "brta_route_code": "A-384",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "signboard",
+        "jatrabari",
+        "chankharpul",
+        "azimpur",
+        "new_market",
+        "gabtoli",
+        "savar",
+        "nabinagar",
+        "epz",
+        "zirani",
+        "nandan_park"
+      ],
+      "stop_km": {
+        "signboard": 0.0,
+        "jatrabari": 4.0,
+        "chankharpul": 9.3,
+        "azimpur": 11.3,
+        "new_market": 12.1,
+        "gabtoli": 19.7,
+        "savar": 34.1,
+        "nabinagar": 42.5,
+        "epz": 47.0,
+        "zirani": 52.0,
+        "nandan_park": 56.5
+      }
+    },
+    {
+      "id": "brta_a_386",
+      "name_en": "BRTA Route A-386 (Madanpur–Nandan Park)",
+      "name_bn": "মদনপুর–নন্দনপার্ক (A-386)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-386",
+          "name_bn": "বিআরটিএ রুট A-386"
+        }
+      ],
+      "brta_route_code": "A-386",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "madanpur",
+        "kanchpur",
+        "demra",
+        "meradia_bazar",
+        "banasree",
+        "rampura",
+        "bashundhara",
+        "kuril",
+        "ecb_chattar",
+        "kalshi",
+        "mirpur_10",
+        "mirpur_1",
+        "gabtoli",
+        "hemayetpur",
+        "savar",
+        "epz",
+        "nandan_park"
+      ],
+      "stop_km": {
+        "madanpur": 0.0,
+        "kanchpur": 4.0,
+        "demra": 9.0,
+        "meradia_bazar": 15.6,
+        "banasree": 17.6,
+        "rampura": 18.6,
+        "bashundhara": 23.8,
+        "kuril": 24.8,
+        "ecb_chattar": 28.4,
+        "kalshi": 30.3,
+        "mirpur_10": 35.2,
+        "mirpur_1": 37.0,
+        "gabtoli": 40.1,
+        "hemayetpur": 48.1,
+        "savar": 54.8,
+        "epz": 68.0,
+        "nandan_park": 78.6
+      }
+    },
+    {
+      "id": "brta_a_387",
+      "name_en": "BRTA Route A-387 (Kalampur–Victoria Park)",
+      "name_bn": "কালামপুর–ভিক্টোরিয়াপার্ক (A-387)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-387",
+          "name_bn": "বিআরটিএ রুট A-387"
+        }
+      ],
+      "brta_route_code": "A-387",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kalampur",
+        "dhamrai",
+        "nabinagar",
+        "savar",
+        "hemayetpur",
+        "gabtoli",
+        "asad_gate",
+        "farmgate",
+        "shahbagh",
+        "press_club",
+        "gulistan",
+        "sadarghat"
+      ],
+      "stop_km": {
+        "kalampur": 0.0,
+        "dhamrai": 3.3,
+        "nabinagar": 11.5,
+        "savar": 19.5,
+        "hemayetpur": 27.5,
+        "gabtoli": 33.0,
+        "asad_gate": 38.0,
+        "farmgate": 40.0,
+        "shahbagh": 43.0,
+        "press_club": 47.0,
+        "gulistan": 47.5,
+        "sadarghat": 49.5
+      }
+    },
+    {
+      "id": "brta_a_393",
+      "name_en": "BRTA Route A-393 (Savar–Beraid)",
+      "name_bn": "সাভার–বেরাইদ (A-393)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-393",
+          "name_bn": "বিআরটিএ রুট A-393"
+        }
+      ],
+      "brta_route_code": "A-393",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "savar",
+        "hemayetpur",
+        "gabtoli",
+        "technical",
+        "mirpur_2",
+        "mirpur_11",
+        "kalshi",
+        "zillur_rahman_flyover",
+        "sheora",
+        "kuril",
+        "nadda",
+        "beraid"
+      ],
+      "stop_km": {
+        "savar": 0.0,
+        "hemayetpur": 6.6,
+        "gabtoli": 14.2,
+        "technical": 15.0,
+        "mirpur_2": 18.2,
+        "mirpur_11": 19.8,
+        "kalshi": 23.6,
+        "zillur_rahman_flyover": 25.8,
+        "sheora": 27.8,
+        "kuril": 28.8,
+        "nadda": 30.1,
+        "beraid": 37.4
+      }
+    },
+    {
+      "id": "brta_a_406",
+      "name_en": "BRTA Route A-406 (Ghatarchar–Sonargaon)",
+      "name_bn": "ঘাটার চর–সোনারগাঁও (A-406)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-406",
+          "name_bn": "বিআরটিএ রুট A-406"
+        }
+      ],
+      "brta_route_code": "A-406",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "ghatarchar",
+        "bosila",
+        "mohammadpur",
+        "dhanmondi_15",
+        "shyamoli",
+        "kalabagan",
+        "science_lab",
+        "shahbagh",
+        "press_club",
+        "gulistan",
+        "jatrabari",
+        "shonir_akhra",
+        "rayerbag",
+        "kanchpur",
+        "madanpur",
+        "kawran_bazar"
+      ],
+      "stop_km": {
+        "ghatarchar": 0.0,
+        "bosila": 2.8,
+        "mohammadpur": 4.3,
+        "dhanmondi_15": 6.3,
+        "shyamoli": 6.8,
+        "kalabagan": 7.3,
+        "science_lab": 10.3,
+        "shahbagh": 11.3,
+        "press_club": 12.3,
+        "gulistan": 14.3,
+        "jatrabari": 14.8,
+        "shonir_akhra": 19.3,
+        "rayerbag": 20.3,
+        "kanchpur": 27.3,
+        "madanpur": 30.3,
+        "kawran_bazar": 39.4
+      }
+    },
+    {
+      "id": "brta_a_408",
+      "name_en": "BRTA Route A-408 (Nandan Park–Kanchpur Bridge)",
+      "name_bn": "নন্দন পার্ক–কাঁচপুর ব্রীজ (A-408)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-408",
+          "name_bn": "বিআরটিএ রুট A-408"
+        }
+      ],
+      "brta_route_code": "A-408",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "nandan_park",
+        "epz",
+        "nabinagar",
+        "savar",
+        "farmgate",
+        "shahbagh",
+        "paltan",
+        "gulistan",
+        "shonir_akhra",
+        "signboard",
+        "chittagong_road",
+        "kanchpur"
+      ],
+      "stop_km": {
+        "nandan_park": 0.0,
+        "epz": 9.5,
+        "nabinagar": 13.9,
+        "savar": 22.4,
+        "farmgate": 42.6,
+        "shahbagh": 44.9,
+        "paltan": 46.7,
+        "gulistan": 46.9,
+        "shonir_akhra": 53.2,
+        "signboard": 56.6,
+        "chittagong_road": 59.4,
+        "kanchpur": 61.2
+      }
+    },
+    {
+      "id": "brta_a_414",
+      "name_en": "BRTA Route A-414 (Uttara Diabari–Ghatarchar)",
+      "name_bn": "উত্তরা দিয়াবাড়ী–ঘাটার চর (A-414)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-414",
+          "name_bn": "বিআরটিএ রুট A-414"
+        }
+      ],
+      "brta_route_code": "A-414",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "diabari",
+        "uttara_hb",
+        "abdullahpur",
+        "kamarpara",
+        "dhour",
+        "mirpur_1",
+        "technical",
+        "shyamoli",
+        "asad_gate",
+        "mohammadpur",
+        "bosila",
+        "ghatarchar"
+      ],
+      "stop_km": {
+        "diabari": 0.0,
+        "uttara_hb": 3.0,
+        "abdullahpur": 4.0,
+        "kamarpara": 6.0,
+        "dhour": 9.0,
+        "mirpur_1": 21.3,
+        "technical": 24.5,
+        "shyamoli": 26.1,
+        "asad_gate": 26.3,
+        "mohammadpur": 27.8,
+        "bosila": 29.3,
+        "ghatarchar": 32.1
+      }
+    },
+    {
+      "id": "brta_a_421",
+      "name_en": "Labbayek / Swajan",
+      "name_bn": "লাব্বাইক / স্বজন",
+      "operators": [
+        {
+          "name_en": "Labbayek",
+          "name_bn": "লাব্বাইক"
+        },
+        {
+          "name_en": "Swajan",
+          "name_bn": "স্বজন"
+        }
+      ],
+      "brta_route_code": "A-421",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "signboard",
+        "jatrabari",
+        "sayedabad",
+        "mugda",
+        "khilgaon_flyover",
+        "rajarbagh",
+        "moghbazar",
+        "banglamotor",
+        "farmgate",
+        "asad_gate",
+        "kallyanpur",
+        "gabtoli",
+        "savar",
+        "nabinagar"
+      ],
+      "stop_km": {
+        "signboard": 0.0,
+        "jatrabari": 5.5,
+        "sayedabad": 6.6,
+        "mugda": 8.3,
+        "khilgaon_flyover": 9.3,
+        "rajarbagh": 11.3,
+        "moghbazar": 13.3,
+        "banglamotor": 14.4,
+        "farmgate": 15.8,
+        "asad_gate": 18.1,
+        "kallyanpur": 20.8,
+        "gabtoli": 22.2,
+        "savar": 36.8,
+        "nabinagar": 45.5
+      }
+    },
+    {
+      "id": "brta_a_422",
+      "name_en": "BRTA Route A-422 (Kamrangirchar (Beribadh)–Konabari)",
+      "name_bn": "কামরাঙ্গীরচর (বেড়ীবাঁধ)–কোনাবাড়ী (A-422)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-422",
+          "name_bn": "বিআরটিএ রুট A-422"
+        }
+      ],
+      "brta_route_code": "A-422",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kamrangirchar_beribadh",
+        "mohammadpur",
+        "asad_gate",
+        "technical",
+        "mirpur_1",
+        "diabari",
+        "dhour_mor",
+        "zirabo",
+        "narsinghapur",
+        "kashimpur",
+        "konabari"
+      ],
+      "stop_km": {
+        "kamrangirchar_beribadh": 0.0,
+        "mohammadpur": 9.2,
+        "asad_gate": 10.6,
+        "technical": 14.3,
+        "mirpur_1": 16.0,
+        "diabari": 18.4,
+        "dhour_mor": 31.7,
+        "zirabo": 37.4,
+        "narsinghapur": 44.0,
+        "kashimpur": 48.0,
+        "konabari": 52.0
+      }
+    },
+    {
+      "id": "brta_a_424",
+      "name_en": "Turag / Anabil",
+      "name_bn": "তুরাগ / অনাবিল",
+      "operators": [
+        {
+          "name_en": "Turag",
+          "name_bn": "তুরাগ"
+        },
+        {
+          "name_en": "Anabil",
+          "name_bn": "অনাবিল"
+        }
+      ],
+      "brta_route_code": "A-424",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "signboard",
+        "jatrabari",
+        "sayedabad",
+        "mugda",
+        "malibagh",
+        "rampura",
+        "badda",
+        "notun_bazar",
+        "bashundhara",
+        "kuril",
+        "khilkhet",
+        "airport",
+        "jashimuddin",
+        "rajlakshmi",
+        "uttara_hb",
+        "abdullahpur",
+        "kamarpara",
+        "dhour"
+      ],
+      "stop_km": {
+        "signboard": 0.0,
+        "jatrabari": 5.0,
+        "sayedabad": 6.0,
+        "mugda": 7.4,
+        "malibagh": 11.1,
+        "rampura": 13.5,
+        "badda": 15.3,
+        "notun_bazar": 17.4,
+        "bashundhara": 18.8,
+        "kuril": 20.0,
+        "khilkhet": 21.0,
+        "airport": 23.8,
+        "jashimuddin": 25.0,
+        "rajlakshmi": 25.8,
+        "uttara_hb": 26.6,
+        "abdullahpur": 27.5,
+        "kamarpara": 29.7,
+        "dhour": 33.0
+      }
+    },
+    {
+      "id": "brta_a_426",
+      "name_en": "BRTA Route A-426 (Kanchpur–Paturia)",
+      "name_bn": "কাঁচপুর–পাটুরিয়া (A-426)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-426",
+          "name_bn": "বিআরটিএ রুট A-426"
+        }
+      ],
+      "brta_route_code": "A-426",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kanchpur",
+        "jatrabari",
+        "palashi",
+        "azimpur",
+        "kalabagan",
+        "shyamoli",
+        "gabtoli",
+        "savar",
+        "nabinagar",
+        "islampur",
+        "kalampur",
+        "manikganj",
+        "baniajuri",
+        "barangail",
+        "uthuli",
+        "paturia"
+      ],
+      "stop_km": {
+        "kanchpur": 0.0,
+        "jatrabari": 14.0,
+        "palashi": 17.0,
+        "azimpur": 17.5,
+        "kalabagan": 20.5,
+        "shyamoli": 23.5,
+        "gabtoli": 26.2,
+        "savar": 40.2,
+        "nabinagar": 48.7,
+        "islampur": 51.8,
+        "kalampur": 59.3,
+        "manikganj": 77.2,
+        "baniajuri": 84.3,
+        "barangail": 90.3,
+        "uthuli": 96.9,
+        "paturia": 104.5
+      }
+    },
+    {
+      "id": "brta_a_429",
+      "name_en": "BRTA Route A-429 (Savar–Signboard)",
+      "name_bn": "সাভার–সাইনবোর্ড (A-429)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-429",
+          "name_bn": "বিআরটিএ রুট A-429"
+        }
+      ],
+      "brta_route_code": "A-429",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "savar",
+        "hemayetpur",
+        "gabtoli",
+        "shyamoli",
+        "asad_gate",
+        "farmgate",
+        "banglamotor",
+        "shahbagh",
+        "press_club",
+        "paltan",
+        "gulistan",
+        "shonir_akhra",
+        "signboard"
+      ],
+      "stop_km": {
+        "savar": 0.0,
+        "hemayetpur": 7.0,
+        "gabtoli": 14.2,
+        "shyamoli": 16.7,
+        "asad_gate": 18.6,
+        "farmgate": 20.6,
+        "banglamotor": 21.9,
+        "shahbagh": 22.7,
+        "press_club": 23.7,
+        "paltan": 24.7,
+        "gulistan": 25.4,
+        "shonir_akhra": 30.4,
+        "signboard": 34.0
+      }
+    },
+    {
+      "id": "brta_a_430",
+      "name_en": "BRTA Route A-430 (Bhawar Viti (South Keraniganj)–Diabari)",
+      "name_bn": "ভাওয়ার ভিটি (দক্ষিণ কেরানীগঞ্জ)–দিয়াবাড়ী (A-430)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-430",
+          "name_bn": "বিআরটিএ রুট A-430"
+        }
+      ],
+      "brta_route_code": "A-430",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "bhawar_viti_south_keraniganj",
+        "abdullahpur_jailkhana",
+        "rajendrapur",
+        "chunkutia_bazar",
+        "kadamtali",
+        "babubazar",
+        "gulistan",
+        "paltan",
+        "kakrail",
+        "malibagh",
+        "mouchak",
+        "rampura",
+        "badda",
+        "notun_bazar",
+        "kuril",
+        "khilkhet",
+        "airport",
+        "uttara_hb",
+        "diabari"
+      ],
+      "stop_km": {
+        "bhawar_viti_south_keraniganj": 0.0,
+        "abdullahpur_jailkhana": 3.9,
+        "rajendrapur": 4.6,
+        "chunkutia_bazar": 8.8,
+        "kadamtali": 9.5,
+        "babubazar": 11.2,
+        "gulistan": 12.6,
+        "paltan": 13.3,
+        "kakrail": 14.1,
+        "malibagh": 15.0,
+        "mouchak": 15.3,
+        "rampura": 16.9,
+        "badda": 20.0,
+        "notun_bazar": 21.4,
+        "kuril": 24.1,
+        "khilkhet": 25.9,
+        "airport": 28.6,
+        "uttara_hb": 31.4,
+        "diabari": 35.1
+      }
+    },
+    {
+      "id": "brta_a_431",
+      "name_en": "BRTA Route A-431 (Mirpur Zoo–Khashiakhali Beribadh)",
+      "name_bn": "চিড়িয়াখানা–খাইস্যাখালী বেড়ীবাঁধ (A-431)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-431",
+          "name_bn": "বিআরটিএ রুট A-431"
+        }
+      ],
+      "brta_route_code": "A-431",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_1",
+        "technical",
+        "asad_gate",
+        "science_lab",
+        "azimpur",
+        "chankharpul",
+        "gulistan",
+        "nayabazar",
+        "babubazar",
+        "kadamtali",
+        "konakhola",
+        "rohitpur",
+        "tikorpur",
+        "komorganj",
+        "bandura",
+        "khashiakhali_beribadh"
+      ],
+      "stop_km": {
+        "mirpur_1": 0.0,
+        "technical": 3.8,
+        "asad_gate": 7.4,
+        "science_lab": 9.9,
+        "azimpur": 12.5,
+        "chankharpul": 16.1,
+        "gulistan": 17.7,
+        "nayabazar": 18.9,
+        "babubazar": 20.2,
+        "kadamtali": 21.5,
+        "konakhola": 26.3,
+        "rohitpur": 30.5,
+        "tikorpur": 38.6,
+        "komorganj": 51.2,
+        "bandura": 52.2,
+        "khashiakhali_beribadh": 53.2
+      }
+    },
+    {
+      "id": "brta_a_432",
+      "name_en": "Winner",
+      "name_bn": "উইনার",
+      "operators": [
+        {
+          "name_en": "Winner",
+          "name_bn": "উইনার"
+        }
+      ],
+      "brta_route_code": "A-432",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "kuril",
+        "notun_bazar",
+        "badda",
+        "gulshan_1",
+        "mohakhali",
+        "moghbazar",
+        "kawran_bazar",
+        "kalabagan",
+        "new_market",
+        "palashi"
+      ],
+      "stop_km": {
+        "kuril": 0.0,
+        "notun_bazar": 3.4,
+        "badda": 5.5,
+        "gulshan_1": 6.5,
+        "mohakhali": 8.5,
+        "moghbazar": 11.3,
+        "kawran_bazar": 12.3,
+        "kalabagan": 14.0,
+        "new_market": 16.5,
+        "palashi": 20.0
+      }
+    },
+    {
+      "id": "brta_a_436",
+      "name_en": "Victor Classic / Supravat",
+      "name_bn": "ভিক্টর ক্লাসিক / সুপ্রভাত",
+      "operators": [
+        {
+          "name_en": "Victor Classic",
+          "name_bn": "ভিক্টর ক্লাসিক"
+        },
+        {
+          "name_en": "Supravat",
+          "name_bn": "সুপ্রভাত"
+        }
+      ],
+      "brta_route_code": "A-436",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "sadarghat",
+        "gulistan",
+        "kakrail",
+        "malibagh",
+        "mouchak",
+        "rampura",
+        "kuril",
+        "airport",
+        "abdullahpur",
+        "dhour",
+        "zirabo",
+        "fantasy_kingdom",
+        "baipail"
+      ],
+      "stop_km": {
+        "sadarghat": 0.0,
+        "gulistan": 2.6,
+        "kakrail": 4.0,
+        "malibagh": 4.7,
+        "mouchak": 5.1,
+        "rampura": 7.9,
+        "kuril": 14.0,
+        "airport": 18.6,
+        "abdullahpur": 22.1,
+        "dhour": 27.7,
+        "zirabo": 33.0,
+        "fantasy_kingdom": 37.3,
+        "baipail": 39.8
+      }
+    },
+    {
+      "id": "brta_a_439",
+      "name_en": "Midline / Thikana",
+      "name_bn": "মিডলাইন / ঠিকানা",
+      "operators": [
+        {
+          "name_en": "Midline",
+          "name_bn": "মিডলাইন"
+        },
+        {
+          "name_en": "Thikana",
+          "name_bn": "ঠিকানা"
+        }
+      ],
+      "brta_route_code": "A-439",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "khilgaon_khidma_hospital",
+        "khilgaon_railgate",
+        "mugda",
+        "kamalapur",
+        "motijheel",
+        "gulistan",
+        "shahbagh",
+        "science_lab",
+        "dhanmondi_15",
+        "mohammadpur",
+        "bosila",
+        "ghatarchar"
+      ],
+      "stop_km": {
+        "khilgaon_khidma_hospital": 0.0,
+        "khilgaon_railgate": 2.5,
+        "mugda": 4.0,
+        "kamalapur": 5.5,
+        "motijheel": 6.5,
+        "gulistan": 7.8,
+        "shahbagh": 10.4,
+        "science_lab": 11.9,
+        "dhanmondi_15": 13.1,
+        "mohammadpur": 15.7,
+        "bosila": 17.2,
+        "ghatarchar": 20.0
+      }
+    },
+    {
+      "id": "brta_a_441",
+      "name_en": "BRTA Route A-441 (Nandan Park–Narayanganj Chashara Hat)",
+      "name_bn": "নন্দনপার্ক–নারায়নগঞ্জ চাষারাহাট (A-441)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-441",
+          "name_bn": "বিআরটিএ রুট A-441"
+        }
+      ],
+      "brta_route_code": "A-441",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "nandan_park",
+        "zirani",
+        "nabinagar",
+        "savar",
+        "gabtoli",
+        "new_market",
+        "azimpur",
+        "bakshibazar",
+        "chankharpul",
+        "signboard",
+        "narayanganj"
+      ],
+      "stop_km": {
+        "nandan_park": 0.0,
+        "zirani": 4.5,
+        "nabinagar": 14.1,
+        "savar": 22.5,
+        "gabtoli": 36.9,
+        "new_market": 44.5,
+        "azimpur": 45.3,
+        "bakshibazar": 46.7,
+        "chankharpul": 47.4,
+        "signboard": 56.7,
+        "narayanganj": 65.4
+      }
+    },
+    {
+      "id": "brta_a_453",
+      "name_en": "BRTA Route A-453 (Nabinagar–Mawa Ghat)",
+      "name_bn": "নবীনগর–মাওয়াঘাট (A-453)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-453",
+          "name_bn": "বিআরটিএ রুট A-453"
+        }
+      ],
+      "brta_route_code": "A-453",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "nabinagar",
+        "savar",
+        "hemayetpur",
+        "gabtoli",
+        "asad_gate",
+        "farmgate",
+        "shahbagh",
+        "gulistan",
+        "babubazar",
+        "bejgaon_chourasta",
+        "mawa_ghat"
+      ],
+      "stop_km": {
+        "nabinagar": 0.0,
+        "savar": 8.2,
+        "hemayetpur": 14.8,
+        "gabtoli": 22.3,
+        "asad_gate": 27.3,
+        "farmgate": 28.8,
+        "shahbagh": 31.3,
+        "gulistan": 33.7,
+        "babubazar": 35.7,
+        "bejgaon_chourasta": 61.6,
+        "mawa_ghat": 72.5
+      }
+    },
+    {
+      "id": "brta_a_458",
+      "name_en": "BRTA Route A-458 (Mirpur-12–Motijheel)",
+      "name_bn": "মিরপুর-১২–মতিঝিল (A-458)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-458",
+          "name_bn": "বিআরটিএ রুট A-458"
+        }
+      ],
+      "brta_route_code": "A-458",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "mirpur_12",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "shewrapara",
+        "bijoy_sarani",
+        "farmgate",
+        "shahbagh",
+        "press_club",
+        "gulistan",
+        "motijheel"
+      ],
+      "stop_km": {
+        "mirpur_12": 0.0,
+        "mirpur_11": 1.1,
+        "mirpur_10": 2.5,
+        "kazipara": 3.7,
+        "shewrapara": 4.5,
+        "bijoy_sarani": 8.0,
+        "farmgate": 8.7,
+        "shahbagh": 10.8,
+        "press_club": 12.8,
+        "gulistan": 13.6,
+        "motijheel": 15.3
+      }
+    },
+    {
+      "id": "brta_a_459",
+      "name_en": "BRTA Route A-459 (Manikdi (ECB Mor)–Azimpur)",
+      "name_bn": "মানিকদি (ইসিবি মোড়)–আজিমপুর (A-459)",
+      "operators": [
+        {
+          "name_en": "BRTA Route A-459",
+          "name_bn": "বিআরটিএ রুট A-459"
+        }
+      ],
+      "brta_route_code": "A-459",
+      "service_type": "Non-AC Diesel",
+      "bidirectional": true,
+      "stops": [
+        "ecb_chattar",
+        "kalshi",
+        "mirpur_11",
+        "mirpur_10",
+        "kazipara",
+        "shewrapara",
+        "agargaon",
+        "shyamoli",
+        "college_gate",
+        "shukrabad",
+        "new_market",
+        "azimpur"
+      ],
+      "stop_km": {
+        "ecb_chattar": 0.0,
+        "kalshi": 1.1,
+        "mirpur_11": 3.1,
+        "mirpur_10": 4.2,
+        "kazipara": 5.3,
+        "shewrapara": 6.2,
+        "agargaon": 7.8,
+        "shyamoli": 9.3,
+        "college_gate": 9.8,
+        "shukrabad": 11.9,
+        "new_market": 14.1,
+        "azimpur": 15.3
+      }
+    }
+  ]
+}

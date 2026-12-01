@@ -350,6 +350,265 @@
         .replace(/'/g, '&#39;');
     }
 
+    const INTERCHANGE_HUBS = [
+      'airport', 'mohakhali', 'farmgate', 'kuril', 'badda', 'rampura',
+      'gulistan', 'mirpur_10', 'asad_gate', 'sayedabad', 'kamalapur', 'gabtoli',
+    ];
+    const STUDENT_POLICY_NOTE = 'Valid Sun–Thu, 7:00 AM–8:00 PM (excl. Fri/Sat & govt. holidays)';
+
+    const localEngine = {
+      dhakaData: null,
+      regionalData: null,
+      async ensureDhakaData() {
+        if (!this.dhakaData) {
+          const r = await fetch('/data/dhaka_routes.json');
+          if (!r.ok) throw new Error('Static dhaka_routes.json unavailable');
+          this.dhakaData = await r.json();
+        }
+        return this.dhakaData;
+      },
+      async ensureRegionalData() {
+        if (!this.regionalData) {
+          const r = await fetch('/data/brta_regional_routes.json');
+          if (!r.ok) throw new Error('Static brta_regional_routes.json unavailable');
+          this.regionalData = await r.json();
+        }
+        return this.regionalData;
+      },
+      haversineKm(lat1, lng1, lat2, lng2) {
+        const R = 6371.0;
+        const toRad = (d) => (d * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      },
+      estimateWalk(km) {
+        const walkKm = Number((km * 1.25).toFixed(2));
+        const walkMin = Math.max(1, Math.round((walkKm * 1000) / 75.0));
+        return { walk_km: walkKm, walk_min: walkMin };
+      },
+      calcFare(distanceKm, isStudent, serviceType = 'local') {
+        const official = Math.max(10, Math.round(distanceKm * 2.70));
+        const payable = isStudent ? Math.max(10, Math.round(official * 0.5)) : official;
+        const rem = payable % 5;
+        const floor5 = Math.floor(payable / 5) * 5;
+        const ceil5 = floor5 + 5;
+        const expected = rem < 2.5 ? floor5 : ceil5;
+        const streetRange = rem === 2 || rem === 3 ? [floor5, ceil5] : [expected, expected];
+        const acRange = [Math.max(30, expected * 2), Math.max(40, expected * 3)];
+        return {
+          official_brta_tk: official,
+          payable_fare_tk: payable,
+          expected_cash_tk: expected,
+          street_range_tk: streetRange,
+          ac_estimate_range_tk: serviceType === 'ac' ? acRange : acRange,
+          is_student: isStudent,
+          student_policy_note: STUDENT_POLICY_NOTE,
+          fare_basis: 'BRTA Sept 2026 (Tk 2.70/km, min Tk 10)',
+        };
+      },
+      async getStopsPayload() {
+        const data = await this.ensureDhakaData();
+        const stopsArr = Object.values(data.stops || {});
+        return {
+          total: stopsArr.length,
+          hubs: stopsArr.filter((s) => s.is_hub),
+          destinations: stopsArr.filter((s) => !s.is_hub),
+          stops: data.stops,
+        };
+      },
+      async searchPlaces(q) {
+        const data = await this.ensureDhakaData();
+        const ql = q.toLowerCase();
+        const scored = [];
+        for (const s of Object.values(data.stops || {})) {
+          const fields = [s.stop_id, s.name_en, s.name_bn, ...(s.aliases || [])].map((x) =>
+            String(x || '').toLowerCase()
+          );
+          if (!fields.some((f) => f.includes(ql))) continue;
+          const exact = fields.some((f) => f === ql || f.startsWith(ql));
+          scored.push({
+            score: (exact ? 0 : 10) + (s.is_hub ? 0 : 1),
+            item: {
+              kind: 'brta_stop',
+              badge: '[BRTA Stop]',
+              stop_id: s.stop_id,
+              label: `${s.name_en} (${s.name_bn})`,
+              name_en: s.name_en,
+              name_bn: s.name_bn,
+              lat: s.lat,
+              lng: s.lng,
+              source: s.source,
+              is_hub: s.is_hub,
+              brta_anchor_id: s.brta_anchor_id,
+              anchor_distance_km: s.anchor_distance_km,
+            },
+          });
+        }
+        scored.sort((a, b) => a.score - b.score || a.item.name_en.localeCompare(b.item.name_en));
+        const results = scored.slice(0, 10).map((x) => x.item);
+        return { query: q, total: results.length, results };
+      },
+      nearestStop(lat, lng, stopsMap) {
+        let best = null;
+        let bestKm = Infinity;
+        for (const s of Object.values(stopsMap)) {
+          const d = this.haversineKm(lat, lng, s.lat, s.lng);
+          if (d < bestKm) {
+            bestKm = d;
+            best = s;
+          }
+        }
+        return { stop: best, km: bestKm };
+      },
+      buildLeg(route, i1, i2, stopsMap, isStudent) {
+        const lo = Math.min(i1, i2);
+        const hi = Math.max(i1, i2);
+        const seq = i1 <= i2 ? route.stops.slice(lo, hi + 1) : route.stops.slice(lo, hi + 1).reverse();
+        const dists = route.stop_distances_km || [];
+        let legKm = 0;
+        if (dists.length === route.stops.length && dists[i1] != null && dists[i2] != null) {
+          legKm = Math.max(0.5, Number(Math.abs(dists[i2] - dists[i1]).toFixed(2)));
+        } else {
+          const sA = stopsMap[seq[0]];
+          const sB = stopsMap[seq[seq.length - 1]];
+          legKm = Math.max(0.5, Number((this.haversineKm(sA.lat, sA.lng, sB.lat, sB.lng) * 1.25).toFixed(2)));
+        }
+        const legStops = seq.map((id) => stopsMap[id]).filter(Boolean);
+        return {
+          bus_id: route.bus_id,
+          bus_name_en: route.bus_name_en,
+          bus_name_bn: route.bus_name_bn,
+          operators: route.operators || [route.bus_name_en],
+          brta_route_code: route.brta_route_code,
+          service_type: route.service_type || 'local',
+          boarding_stop: legStops[0],
+          dropoff_stop: legStops[legStops.length - 1],
+          intermediate_stops: legStops.slice(1, -1),
+          stops: legStops,
+          stop_count: legStops.length,
+          distance_km: legKm,
+          estimated_ride_min: Math.max(5, Math.round((legKm / 14.0) * 60)),
+          fare: this.calcFare(legKm, isStudent, route.service_type || 'local'),
+        };
+      },
+      async planRoute(body) {
+        const data = await this.ensureDhakaData();
+        const stopsMap = data.stops || {};
+        const routes = data.routes || [];
+        const isStudent = Boolean(body.is_student);
+
+        let originStop = body.origin_id ? stopsMap[body.origin_id] : null;
+        let firstMile = null;
+        if (!originStop && body.origin_lat != null && body.origin_lng != null) {
+          const nearest = this.nearestStop(body.origin_lat, body.origin_lng, stopsMap);
+          originStop = nearest.stop;
+          firstMile = { label: body.origin_label || 'Starting point', ...this.estimateWalk(nearest.km) };
+        }
+
+        let destStop = body.destination_id ? stopsMap[body.destination_id] : null;
+        let lastMile = null;
+        if (!destStop && body.dest_lat != null && body.dest_lng != null) {
+          const nearest = this.nearestStop(body.dest_lat, body.dest_lng, stopsMap);
+          destStop = nearest.stop;
+          lastMile = { label: body.dest_label || 'Destination', ...this.estimateWalk(nearest.km) };
+        }
+
+        if (!originStop || !destStop) {
+          throw new Error('Could not resolve origin or destination stop.');
+        }
+
+        const direct = [];
+        for (const r of routes) {
+          const i1 = r.stops.indexOf(originStop.stop_id);
+          const i2 = r.stops.indexOf(destStop.stop_id);
+          if (i1 !== -1 && i2 !== -1 && i1 !== i2) {
+            const leg = this.buildLeg(r, i1, i2, stopsMap, isStudent);
+            direct.push({
+              route_type: 'direct',
+              transfers: 0,
+              transfer_hub: null,
+              total_km: leg.distance_km,
+              total_stops: leg.stop_count,
+              estimated_ride_min: leg.estimated_ride_min,
+              ...leg.fare,
+              legs: [leg],
+            });
+          }
+        }
+        direct.sort((a, b) => a.official_brta_tk - b.official_brta_tk || a.total_km - b.total_km);
+
+        const transferOpts = [];
+        if (direct.length < 3 && body.include_transfer_fallback !== false) {
+          for (const hubId of INTERCHANGE_HUBS) {
+            if (hubId === originStop.stop_id || hubId === destStop.stop_id || !stopsMap[hubId]) continue;
+            const leg1Candidates = [];
+            const leg2Candidates = [];
+            for (const r of routes) {
+              const io = r.stops.indexOf(originStop.stop_id);
+              const ih = r.stops.indexOf(hubId);
+              const id = r.stops.indexOf(destStop.stop_id);
+              if (io !== -1 && ih !== -1 && io !== ih) leg1Candidates.push(this.buildLeg(r, io, ih, stopsMap, isStudent));
+              if (ih !== -1 && id !== -1 && ih !== id) leg2Candidates.push(this.buildLeg(r, ih, id, stopsMap, isStudent));
+            }
+            if (leg1Candidates.length && leg2Candidates.length) {
+              leg1Candidates.sort((a, b) => a.distance_km - b.distance_km);
+              leg2Candidates.sort((a, b) => a.distance_km - b.distance_km);
+              const l1 = leg1Candidates[0];
+              const l2 = leg2Candidates[0];
+              if (l1.bus_id !== l2.bus_id) {
+                const totalKm = Number((l1.distance_km + l2.distance_km).toFixed(2));
+                const combinedOfficial = l1.fare.official_brta_tk + l2.fare.official_brta_tk;
+                const combinedPayable = l1.fare.payable_fare_tk + l2.fare.payable_fare_tk;
+                const combinedCash = l1.fare.expected_cash_tk + l2.fare.expected_cash_tk;
+                transferOpts.push({
+                  route_type: '1_transfer',
+                  transfers: 1,
+                  transfer_hub: stopsMap[hubId],
+                  total_km: totalKm,
+                  total_stops: l1.stop_count + l2.stop_count - 1,
+                  estimated_ride_min: l1.estimated_ride_min + l2.estimated_ride_min + 6,
+                  official_brta_tk: combinedOfficial,
+                  payable_fare_tk: combinedPayable,
+                  expected_cash_tk: combinedCash,
+                  street_range_tk: [
+                    l1.fare.street_range_tk[0] + l2.fare.street_range_tk[0],
+                    l1.fare.street_range_tk[1] + l2.fare.street_range_tk[1],
+                  ],
+                  ac_estimate_range_tk: [
+                    l1.fare.ac_estimate_range_tk[0] + l2.fare.ac_estimate_range_tk[0],
+                    l1.fare.ac_estimate_range_tk[1] + l2.fare.ac_estimate_range_tk[1],
+                  ],
+                  is_student: isStudent,
+                  student_policy_note: STUDENT_POLICY_NOTE,
+                  fare_basis: 'BRTA Sept 2026 (Tk 2.70/km, min Tk 10)',
+                  legs: [l1, l2],
+                });
+              }
+            }
+          }
+          transferOpts.sort((a, b) => a.official_brta_tk - b.official_brta_tk || a.total_km - b.total_km);
+        }
+
+        const routesOut = [...direct.slice(0, 4), ...transferOpts.slice(0, Math.max(0, 5 - Math.min(4, direct.length)))].slice(0, 5);
+        return {
+          origin: originStop,
+          destination: destStop,
+          origin_query: body.origin_label || originStop.name_en,
+          destination_query: body.dest_label || destStop.name_en,
+          is_student: isStudent,
+          student_policy_note: STUDENT_POLICY_NOTE,
+          first_mile_walk: firstMile,
+          last_mile_walk: lastMile,
+          routes_found: routesOut.length,
+          routes: routesOut,
+        };
+      },
+    };
+
     function initMap() {
       state.map = L.map('map', { zoomControl: true }).setView([23.7808, 90.402], 12);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -380,8 +639,14 @@
     }
 
     async function loadStops() {
-      const resp = await fetch('/api/stops');
-      const data = await resp.json();
+      let data;
+      try {
+        const resp = await fetch('/api/stops');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        data = await resp.json();
+      } catch (err) {
+        data = await localEngine.getStopsPayload();
+      }
       state.stopsById = data.stops;
       state.hubs = data.hubs;
 
@@ -572,8 +837,14 @@
         dropdownEl.classList.remove('hidden');
 
         try {
-          const resp = await fetch(`/api/search?q=${encodeURIComponent(q)}&use_osm=true`);
-          const data = await resp.json();
+          let data;
+          try {
+            const resp = await fetch(`/api/search?q=${encodeURIComponent(q)}&use_osm=true`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            data = await resp.json();
+          } catch (apiErr) {
+            data = await localEngine.searchPlaces(q);
+          }
           const results = data.results || [];
           state.searchCache[role] = results;
           renderDropdownItems(role, results, dropdownEl);
@@ -670,16 +941,25 @@
       btn.textContent = 'Finding routes...';
 
       try {
-        const resp = await fetch('/api/route', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        });
-        const data = await resp.json();
-        if (!resp.ok) {
-          errBox.textContent = data.detail || 'Could not compute route.';
-          errBox.classList.remove('hidden');
-          return;
+        let data;
+        try {
+          const resp = await fetch('/api/route', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          if (resp.status >= 500 || resp.status === 404) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          const parsed = await resp.json();
+          if (!resp.ok) {
+            errBox.textContent = parsed.detail || 'Could not compute route.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          data = parsed;
+        } catch (apiErr) {
+          data = await localEngine.planRoute(body);
         }
         state.lastRouteResponse = data;
         state.routes = data.routes || [];
@@ -687,7 +967,7 @@
         document.getElementById('initialHint').classList.add('hidden');
         renderRoutes();
       } catch (err) {
-        errBox.textContent = 'Network error contacting route API.';
+        errBox.textContent = err.message || 'Network error contacting route API.';
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
@@ -976,8 +1256,14 @@
     }
 
     async function loadRegionalRoutes() {
-      const resp = await fetch('/api/regional');
-      const data = await resp.json();
+      let data;
+      try {
+        const resp = await fetch('/api/regional');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        data = await resp.json();
+      } catch (err) {
+        data = await localEngine.ensureRegionalData();
+      }
       state.regionalRoutes = data.routes || [];
       renderRegionalHubPills();
       renderRegionalViews();

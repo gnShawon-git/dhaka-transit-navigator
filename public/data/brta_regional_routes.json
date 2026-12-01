@@ -1,0 +1,1131 @@
+{
+  "metadata": {
+    "source_pdf": "docs/Bus-Fare-Route51-40Seat.pdf",
+    "notification": "35.00.0000.020.26.005.26-540",
+    "effective_date": "2026-09-22",
+    "rate_per_km": 2.4,
+    "seat_capacities": [
+      51,
+      40
+    ],
+    "toll_load_factor": 0.7,
+    "pdf_page_count": 3,
+    "embedded_text_pages": 0,
+    "extraction_mode": "scanned_image_pdf_structured_transcription",
+    "total_routes": 38
+  },
+  "routes": [
+    {
+      "route_no": "DDR-1",
+      "old_route_no": "1",
+      "sl_no": 1,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (মহাখালী)- টাঙ্গাইল, ভায়া- আশুলিয়া, চন্দ্রা।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Tangail",
+      "destination_bn": "টাঙ্গাইল",
+      "via_stops": [
+        "Ashulia",
+        "Chandra"
+      ],
+      "via_stops_bn": [
+        "আশুলিয়া",
+        "চন্দ্রা"
+      ],
+      "distance_km": 90.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 216.0,
+      "fare_40_seat_ex_toll": 275,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 216,
+      "fare_40_seat": 275
+    },
+    {
+      "route_no": "DDR-2",
+      "old_route_no": "2",
+      "sl_no": 2,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (মহাখালী)- গোপালপুর, ভায়া- আশুলিয়া, চন্দ্রা, টাঙ্গাইল, ঘাটাইল।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Gopalpur",
+      "destination_bn": "গোপালপুর",
+      "via_stops": [
+        "Ashulia",
+        "Chandra",
+        "Tangail",
+        "Ghatail"
+      ],
+      "via_stops_bn": [
+        "আশুলিয়া",
+        "চন্দ্রা",
+        "টাঙ্গাইল",
+        "ঘাটাইল"
+      ],
+      "distance_km": 129.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 309.6,
+      "fare_40_seat_ex_toll": 395,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 310,
+      "fare_40_seat": 395
+    },
+    {
+      "route_no": "DDR-3",
+      "old_route_no": "3",
+      "sl_no": 3,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (মহাখালী)- ভুয়াপুর, ভায়া- আশুলিয়া, চন্দ্রা, টাঙ্গাইল",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Bhuapur",
+      "destination_bn": "ভুয়াপুর",
+      "via_stops": [
+        "Ashulia",
+        "Chandra",
+        "Tangail"
+      ],
+      "via_stops_bn": [
+        "আশুলিয়া",
+        "চন্দ্রা",
+        "টাঙ্গাইল"
+      ],
+      "distance_km": 114.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 273.6,
+      "fare_40_seat_ex_toll": 349,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 274,
+      "fare_40_seat": 349
+    },
+    {
+      "route_no": "DDR-4",
+      "old_route_no": "4",
+      "sl_no": 4,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (মহাখালী)- দেলদুয়ার, ভায়া- আশুলিয়া, চন্দ্রা।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Delduar",
+      "destination_bn": "দেলদুয়ার",
+      "via_stops": [
+        "Ashulia",
+        "Chandra"
+      ],
+      "via_stops_bn": [
+        "আশুলিয়া",
+        "চন্দ্রা"
+      ],
+      "distance_km": 78.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 187.2,
+      "fare_40_seat_ex_toll": 239,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 187,
+      "fare_40_seat": 239
+    },
+    {
+      "route_no": "DDR-5",
+      "old_route_no": "6",
+      "sl_no": 5,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (মহাখালী)- সখিপুর, ভায়া- সাগরদিঘী।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Sakhipur",
+      "destination_bn": "সখিপুর",
+      "via_stops": [
+        "Sagardighi"
+      ],
+      "via_stops_bn": [
+        "সাগরদিঘী"
+      ],
+      "distance_km": 152.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 364.8,
+      "fare_40_seat_ex_toll": 465,
+      "bridge_toll_total": 60.0,
+      "toll_per_pax_51": 1.68,
+      "toll_per_pax_40": 2.14,
+      "fare_51_seat": 366,
+      "fare_40_seat": 467
+    },
+    {
+      "route_no": "DDR-6",
+      "old_route_no": "22",
+      "sl_no": 6,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (সায়দাবাদ)-কিশোরগঞ্জ, ভায়া- নরসিংদী, ভৈরব।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Kishoreganj",
+      "destination_bn": "কিশোরগঞ্জ",
+      "via_stops": [
+        "Narsingdi",
+        "Bhairab"
+      ],
+      "via_stops_bn": [
+        "নরসিংদী",
+        "ভৈরব"
+      ],
+      "distance_km": 140.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 336.0,
+      "fare_40_seat_ex_toll": 428,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 336,
+      "fare_40_seat": 428
+    },
+    {
+      "route_no": "DDR-7",
+      "old_route_no": "62",
+      "sl_no": 7,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (গাবতলী)- ফরিদপুর, ভায়া- পাটুরিয়া।",
+      "origin_hub": "Gabtoli",
+      "origin_hub_bn": "ঢাকা (গাবতলী)",
+      "destination": "Faridpur",
+      "destination_bn": "ফরিদপুর",
+      "via_stops": [
+        "Paturia"
+      ],
+      "via_stops_bn": [
+        "পাটুরিয়া"
+      ],
+      "distance_km": 109.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 261.6,
+      "fare_40_seat_ex_toll": 334,
+      "bridge_toll_total": 2520.0,
+      "toll_per_pax_51": 70.59,
+      "toll_per_pax_40": 90.0,
+      "fare_51_seat": 332,
+      "fare_40_seat": 424
+    },
+    {
+      "route_no": "DDR-8",
+      "old_route_no": "63",
+      "sl_no": 8,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (গাবতলী)- আলফাডাঙ্গা, ভায়া- পাটুরিয়া, ফরিদপুর",
+      "origin_hub": "Gabtoli",
+      "origin_hub_bn": "ঢাকা (গাবতলী)",
+      "destination": "Alfadanga",
+      "destination_bn": "আলফাডাঙ্গা",
+      "via_stops": [
+        "Paturia",
+        "Faridpur"
+      ],
+      "via_stops_bn": [
+        "পাটুরিয়া",
+        "ফরিদপুর"
+      ],
+      "distance_km": 158.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 379.2,
+      "fare_40_seat_ex_toll": 483,
+      "bridge_toll_total": 2520.0,
+      "toll_per_pax_51": 70.59,
+      "toll_per_pax_40": 90.0,
+      "fare_51_seat": 450,
+      "fare_40_seat": 573
+    },
+    {
+      "route_no": "DDR-9",
+      "old_route_no": "64",
+      "sl_no": 9,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (গাবতলী)- মোকসেদপুর, ভায়া- পাটুরিয়া, ফরিদপুর",
+      "origin_hub": "Gabtoli",
+      "origin_hub_bn": "ঢাকা (গাবতলী)",
+      "destination": "Muksudpur",
+      "destination_bn": "মোকসেদপুর",
+      "via_stops": [
+        "Paturia",
+        "Faridpur"
+      ],
+      "via_stops_bn": [
+        "পাটুরিয়া",
+        "ফরিদপুর"
+      ],
+      "distance_km": 203.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 487.2,
+      "fare_40_seat_ex_toll": 621,
+      "bridge_toll_total": 2520.0,
+      "toll_per_pax_51": 70.59,
+      "toll_per_pax_40": 90.0,
+      "fare_51_seat": 558,
+      "fare_40_seat": 711
+    },
+    {
+      "route_no": "DDR-10",
+      "old_route_no": "67",
+      "sl_no": 10,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (গাবতলী)- মাদারীপুর, ভায়া- পাটুরিয়া, ফরিদপুর।",
+      "origin_hub": "Gabtoli",
+      "origin_hub_bn": "ঢাকা (গাবতলী)",
+      "destination": "Madaripur",
+      "destination_bn": "মাদারীপুর",
+      "via_stops": [
+        "Paturia",
+        "Faridpur"
+      ],
+      "via_stops_bn": [
+        "পাটুরিয়া",
+        "ফরিদপুর"
+      ],
+      "distance_km": 177.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 424.8,
+      "fare_40_seat_ex_toll": 542,
+      "bridge_toll_total": 2520.0,
+      "toll_per_pax_51": 70.59,
+      "toll_per_pax_40": 90.0,
+      "fare_51_seat": 495,
+      "fare_40_seat": 632
+    },
+    {
+      "route_no": "DDR-11",
+      "old_route_no": "68",
+      "sl_no": 11,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (সায়দাবাদ)-গোপালগঞ্জ, ভায়া-পদ্মা বহুমুখী সেতু, ভাঙ্গা, রাজৈর।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Gopalganj",
+      "destination_bn": "গোপালগঞ্জ",
+      "via_stops": [
+        "Padma Multipurpose Bridge",
+        "Bhanga",
+        "Rajoir"
+      ],
+      "via_stops_bn": [
+        "পদ্মা বহুমুখী সেতু",
+        "ভাঙ্গা",
+        "রাজৈর"
+      ],
+      "distance_km": 142.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 340.8,
+      "fare_40_seat_ex_toll": 435,
+      "bridge_toll_total": 2495.0,
+      "toll_per_pax_51": 69.89,
+      "toll_per_pax_40": 89.11,
+      "fare_51_seat": 411,
+      "fare_40_seat": 524
+    },
+    {
+      "route_no": "DDR-12",
+      "old_route_no": "69",
+      "sl_no": 12,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (গাবতলী)- রাজবাড়ী, ভায়া- পাটুরিয়া, গোয়ালন্দ।",
+      "origin_hub": "Gabtoli",
+      "origin_hub_bn": "ঢাকা (গাবতলী)",
+      "destination": "Rajbari",
+      "destination_bn": "রাজবাড়ী",
+      "via_stops": [
+        "Paturia",
+        "Goalanda"
+      ],
+      "via_stops_bn": [
+        "পাটুরিয়া",
+        "গোয়ালন্দ"
+      ],
+      "distance_km": 108.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 259.2,
+      "fare_40_seat_ex_toll": 330,
+      "bridge_toll_total": 2520.0,
+      "toll_per_pax_51": 70.59,
+      "toll_per_pax_40": 90.0,
+      "fare_51_seat": 330,
+      "fare_40_seat": 420
+    },
+    {
+      "route_no": "DDR-13",
+      "old_route_no": "147",
+      "sl_no": 13,
+      "pdf_page": 1,
+      "description_bn": "ঢাকা (সায়দাবাদ)-শরীয়তপুর, ভায়া- পদ্মা বহুমুখী সেতু, জাজিরা।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Shariatpur",
+      "destination_bn": "শরীয়তপুর",
+      "via_stops": [
+        "Padma Multipurpose Bridge",
+        "Jajira"
+      ],
+      "via_stops_bn": [
+        "পদ্মা বহুমুখী সেতু",
+        "জাজিরা"
+      ],
+      "distance_km": 73.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 175.2,
+      "fare_40_seat_ex_toll": 223,
+      "bridge_toll_total": 2495.0,
+      "toll_per_pax_51": 69.89,
+      "toll_per_pax_40": 89.11,
+      "fare_51_seat": 245,
+      "fare_40_seat": 312
+    },
+    {
+      "route_no": "DDR-14",
+      "old_route_no": "155",
+      "sl_no": 14,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- নাগরপুর, ভায়া- আশুলিয়া, চন্দ্রা, দেলদুয়ার।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Nagarpur",
+      "destination_bn": "নাগরপুর",
+      "via_stops": [
+        "Ashulia",
+        "Chandra",
+        "Delduar"
+      ],
+      "via_stops_bn": [
+        "আশুলিয়া",
+        "চন্দ্রা",
+        "দেলদুয়ার"
+      ],
+      "distance_km": 99.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 237.6,
+      "fare_40_seat_ex_toll": 303,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 238,
+      "fare_40_seat": 303
+    },
+    {
+      "route_no": "DDR-15",
+      "old_route_no": "158",
+      "sl_no": 15,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- সাগরদিঘী, ভায়া- আশুলিয়া, চন্দ্রা।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Sagardighi",
+      "destination_bn": "সাগরদিঘী",
+      "via_stops": [
+        "Ashulia",
+        "Chandra"
+      ],
+      "via_stops_bn": [
+        "আশুলিয়া",
+        "চন্দ্রা"
+      ],
+      "distance_km": 123.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 295.2,
+      "fare_40_seat_ex_toll": 376,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 295,
+      "fare_40_seat": 376
+    },
+    {
+      "route_no": "DDR-16",
+      "old_route_no": "184",
+      "sl_no": 16,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (সায়দাবাদ)-ভৈরব, ভায়া- নরসিংদী।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Bhairab",
+      "destination_bn": "ভৈরব",
+      "via_stops": [
+        "Narsingdi"
+      ],
+      "via_stops_bn": [
+        "নরসিংদী"
+      ],
+      "distance_km": 81.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 194.4,
+      "fare_40_seat_ex_toll": 248,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 194,
+      "fare_40_seat": 248
+    },
+    {
+      "route_no": "DDR-17",
+      "old_route_no": "199",
+      "sl_no": 17,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (সায়দাবাদ)-মাদারীপুর, ভায়া- পদ্মা বহুমুখী সেতু, ভাঙ্গা",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Madaripur",
+      "destination_bn": "মাদারীপুর",
+      "via_stops": [
+        "Padma Multipurpose Bridge",
+        "Bhanga"
+      ],
+      "via_stops_bn": [
+        "পদ্মা বহুমুখী সেতু",
+        "ভাঙ্গা"
+      ],
+      "distance_km": 113.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 271.2,
+      "fare_40_seat_ex_toll": 346,
+      "bridge_toll_total": 2495.0,
+      "toll_per_pax_51": 69.89,
+      "toll_per_pax_40": 89.11,
+      "fare_51_seat": 341,
+      "fare_40_seat": 435
+    },
+    {
+      "route_no": "DDR-18",
+      "old_route_no": "216",
+      "sl_no": 18,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (গাবতলী)- গোপালগঞ্জ, ভায়া- পাটুরিয়া, ফরিদপুর, মোকসেদপুর।",
+      "origin_hub": "Gabtoli",
+      "origin_hub_bn": "ঢাকা (গাবতলী)",
+      "destination": "Gopalganj",
+      "destination_bn": "গোপালগঞ্জ",
+      "via_stops": [
+        "Paturia",
+        "Faridpur",
+        "Muksudpur"
+      ],
+      "via_stops_bn": [
+        "পাটুরিয়া",
+        "ফরিদপুর",
+        "মোকসেদপুর"
+      ],
+      "distance_km": 204.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 489.6,
+      "fare_40_seat_ex_toll": 624,
+      "bridge_toll_total": 252.0,
+      "toll_per_pax_51": 7.06,
+      "toll_per_pax_40": 9.0,
+      "fare_51_seat": 497,
+      "fare_40_seat": 633
+    },
+    {
+      "route_no": "DDR-19",
+      "old_route_no": "221",
+      "sl_no": 19,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- কেন্দুয়া বাজার, ভায়া- টাঙ্গাইল, মধুপুর",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Kendua Bazar",
+      "destination_bn": "কেন্দুয়া বাজার",
+      "via_stops": [
+        "Tangail",
+        "Madhupur"
+      ],
+      "via_stops_bn": [
+        "টাঙ্গাইল",
+        "মধুপুর"
+      ],
+      "distance_km": 142.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 340.8,
+      "fare_40_seat_ex_toll": 435,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 341,
+      "fare_40_seat": 435
+    },
+    {
+      "route_no": "DDR-20",
+      "old_route_no": "318",
+      "sl_no": 20,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী) কিশোরগঞ্জ ভায়া- ভালুকা, ময়মনসিংহ, ঈশ্বরগঞ্জ, নান্দাইল।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Kishoreganj",
+      "destination_bn": "কিশোরগঞ্জ",
+      "via_stops": [
+        "Bhaluka",
+        "Mymensingh",
+        "Ishwarganj",
+        "Nandail"
+      ],
+      "via_stops_bn": [
+        "ভালুকা",
+        "ময়মনসিংহ",
+        "ঈশ্বরগঞ্জ",
+        "নান্দাইল"
+      ],
+      "distance_km": 179.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 429.6,
+      "fare_40_seat_ex_toll": 548,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 430,
+      "fare_40_seat": 548
+    },
+    {
+      "route_no": "DDR-21",
+      "old_route_no": "322",
+      "sl_no": 21,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (সাভার ইপিজেড)-ভৈরব ভায়া আবদুল্লাপুর, ঘোড়াশাল, নরসিংদী।",
+      "origin_hub": "Savar EPZ",
+      "origin_hub_bn": "ঢাকা (সাভার ইপিজেড)",
+      "destination": "Bhairab",
+      "destination_bn": "ভৈরব",
+      "via_stops": [
+        "Abdullahpur",
+        "Ghorashal",
+        "Narsingdi"
+      ],
+      "via_stops_bn": [
+        "আবদুল্লাপুর",
+        "ঘোড়াশাল",
+        "নরসিংদী"
+      ],
+      "distance_km": 104.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 249.6,
+      "fare_40_seat_ex_toll": 318,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 252,
+      "fare_40_seat": 321
+    },
+    {
+      "route_no": "DDR-22",
+      "old_route_no": "329",
+      "sl_no": 22,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (সায়দাবাদ)-নরসিংদী ভায়া কাঁচপুর সেতু।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Narsingdi",
+      "destination_bn": "নরসিংদী",
+      "via_stops": [
+        "Kanchpur Bridge"
+      ],
+      "via_stops_bn": [
+        "কাঁচপুর সেতু"
+      ],
+      "distance_km": 60.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 144.0,
+      "fare_40_seat_ex_toll": 184,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 144,
+      "fare_40_seat": 184
+    },
+    {
+      "route_no": "DDR-23",
+      "old_route_no": "330",
+      "sl_no": 23,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- ভৈরব ভায়া- কালিগঞ্জ, ঘোড়াশাল, নরসিংদী",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Bhairab",
+      "destination_bn": "ভৈরব",
+      "via_stops": [
+        "Kaliganj",
+        "Ghorashal",
+        "Narsingdi"
+      ],
+      "via_stops_bn": [
+        "কালিগঞ্জ",
+        "ঘোড়াশাল",
+        "নরসিংদী"
+      ],
+      "distance_km": 91.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 218.4,
+      "fare_40_seat_ex_toll": 278,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 221,
+      "fare_40_seat": 281
+    },
+    {
+      "route_no": "DDR-24",
+      "old_route_no": "333",
+      "sl_no": 24,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (সায়দাবাদ)-ফরিদপুর, ভায়া- পদ্মা বহুমুখী সেতু, ভাঙ্গা।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Faridpur",
+      "destination_bn": "ফরিদপুর",
+      "via_stops": [
+        "Padma Multipurpose Bridge",
+        "Bhanga"
+      ],
+      "via_stops_bn": [
+        "পদ্মা বহুমুখী সেতু",
+        "ভাঙ্গা"
+      ],
+      "distance_km": 103.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 247.2,
+      "fare_40_seat_ex_toll": 315,
+      "bridge_toll_total": 2495.0,
+      "toll_per_pax_51": 69.89,
+      "toll_per_pax_40": 89.11,
+      "fare_51_seat": 317,
+      "fare_40_seat": 404
+    },
+    {
+      "route_no": "DDR-25",
+      "old_route_no": "336",
+      "sl_no": 25,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- পাকুন্দিয়া ভায়া-টঙ্গী, কাপাসিয়া।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Pakundia",
+      "destination_bn": "পাকুন্দিয়া",
+      "via_stops": [
+        "Tongi",
+        "Kapasia"
+      ],
+      "via_stops_bn": [
+        "টঙ্গী",
+        "কাপাসিয়া"
+      ],
+      "distance_km": 106.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 254.4,
+      "fare_40_seat_ex_toll": 324,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 257,
+      "fare_40_seat": 327
+    },
+    {
+      "route_no": "DDR-26",
+      "old_route_no": "337",
+      "sl_no": 26,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- কিশোরগঞ্জ ভায়া-টঙ্গী, কাপাসিয়া।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Kishoreganj",
+      "destination_bn": "কিশোরগঞ্জ",
+      "via_stops": [
+        "Tongi",
+        "Kapasia"
+      ],
+      "via_stops_bn": [
+        "টঙ্গী",
+        "কাপাসিয়া"
+      ],
+      "distance_km": 130.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 312.0,
+      "fare_40_seat_ex_toll": 398,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 314,
+      "fare_40_seat": 400
+    },
+    {
+      "route_no": "DDR-27",
+      "old_route_no": "338",
+      "sl_no": 27,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- হোসেনপুর (কিশোরগঞ্জ) ভায়া- টঙ্গী, কাপাসিয়া।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Hossainpur (Kishoreganj)",
+      "destination_bn": "হোসেনপুর (কিশোরগঞ্জ)",
+      "via_stops": [
+        "Tongi",
+        "Kapasia"
+      ],
+      "via_stops_bn": [
+        "টঙ্গী",
+        "কাপাসিয়া"
+      ],
+      "distance_km": 137.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 328.8,
+      "fare_40_seat_ex_toll": 419,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 331,
+      "fare_40_seat": 422
+    },
+    {
+      "route_no": "DDR-28",
+      "old_route_no": "339",
+      "sl_no": 28,
+      "pdf_page": 2,
+      "description_bn": "ঢাকা (মহাখালী)- কটিয়াদি ভায়া- টঙ্গী, কাপাসিয়া।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Katiadi",
+      "destination_bn": "কটিয়াদি",
+      "via_stops": [
+        "Tongi",
+        "Kapasia"
+      ],
+      "via_stops_bn": [
+        "টঙ্গী",
+        "কাপাসিয়া"
+      ],
+      "distance_km": 106.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 254.4,
+      "fare_40_seat_ex_toll": 324,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 257,
+      "fare_40_seat": 327
+    },
+    {
+      "route_no": "DDR-29",
+      "old_route_no": "340",
+      "sl_no": 29,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (সায়দাবাদ)-চামড়া বন্দর, ভায়া-টঙ্গী নরসিংদী, ভৈরব।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Chamra Bandar",
+      "destination_bn": "চামড়া বন্দর",
+      "via_stops": [
+        "Tongi",
+        "Narsingdi",
+        "Bhairab"
+      ],
+      "via_stops_bn": [
+        "টঙ্গী",
+        "নরসিংদী",
+        "ভৈরব"
+      ],
+      "distance_km": 160.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 384.0,
+      "fare_40_seat_ex_toll": 490,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 384,
+      "fare_40_seat": 490
+    },
+    {
+      "route_no": "DDR-30",
+      "old_route_no": "341",
+      "sl_no": 30,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (সায়দাবাদ)-মুন্সীগঞ্জ, ভায়া- মুক্তারপুর।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Munshiganj",
+      "destination_bn": "মুন্সীগঞ্জ",
+      "via_stops": [
+        "Muktarpur"
+      ],
+      "via_stops_bn": [
+        "মুক্তারপুর"
+      ],
+      "distance_km": 27.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 64.8,
+      "fare_40_seat_ex_toll": 83,
+      "bridge_toll_total": 200.0,
+      "toll_per_pax_51": 5.6,
+      "toll_per_pax_40": 7.14,
+      "fare_51_seat": 70,
+      "fare_40_seat": 90
+    },
+    {
+      "route_no": "DDR-31",
+      "old_route_no": "345",
+      "sl_no": 31,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (সায়দাবাদ)-শরিয়তপুর, ভায়া- বুড়িগঙ্গা ২য় সেতু, পদ্মা বহুমুখী সেতু, জাজিরা।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Shariatpur",
+      "destination_bn": "শরিয়তপুর",
+      "via_stops": [
+        "2nd Buriganga Bridge",
+        "Padma Multipurpose Bridge",
+        "Jajira"
+      ],
+      "via_stops_bn": [
+        "বুড়িগঙ্গা ২য় সেতু",
+        "পদ্মা বহুমুখী সেতু",
+        "জাজিরা"
+      ],
+      "distance_km": 73.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 175.2,
+      "fare_40_seat_ex_toll": 223,
+      "bridge_toll_total": 2495.0,
+      "toll_per_pax_51": 69.89,
+      "toll_per_pax_40": 89.11,
+      "fare_51_seat": 245,
+      "fare_40_seat": 312
+    },
+    {
+      "route_no": "DDR-32",
+      "old_route_no": "346",
+      "sl_no": 32,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (সায়দাবাদ)-মনোহরদী, ভায়া- নরসিংদী।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Monohardi",
+      "destination_bn": "মনোহরদী",
+      "via_stops": [
+        "Narsingdi"
+      ],
+      "via_stops_bn": [
+        "নরসিংদী"
+      ],
+      "distance_km": 84.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 201.6,
+      "fare_40_seat_ex_toll": 257,
+      "bridge_toll_total": 0.0,
+      "toll_per_pax_51": 0.0,
+      "toll_per_pax_40": 0.0,
+      "fare_51_seat": 202,
+      "fare_40_seat": 257
+    },
+    {
+      "route_no": "DDR-33",
+      "old_route_no": "347",
+      "sl_no": 33,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (সায়দাবাদ)-দিঘীরপাড়, ভায়া- মুক্তারপুর, মুন্সীগঞ্জ।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Dighirpar",
+      "destination_bn": "দিঘীরপাড়",
+      "via_stops": [
+        "Muktarpur",
+        "Munshiganj"
+      ],
+      "via_stops_bn": [
+        "মুক্তারপুর",
+        "মুন্সীগঞ্জ"
+      ],
+      "distance_km": 41.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 98.4,
+      "fare_40_seat_ex_toll": 125,
+      "bridge_toll_total": 200.0,
+      "toll_per_pax_51": 5.6,
+      "toll_per_pax_40": 7.14,
+      "fare_51_seat": 104,
+      "fare_40_seat": 133
+    },
+    {
+      "route_no": "DDR-34",
+      "old_route_no": "350",
+      "sl_no": 34,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (সায়দাবাদ)- মুক্তারপুর ভায়া নারায়ণগঞ্জ (পাগলা), টঙ্গীবাড়ী।",
+      "origin_hub": "Sayedabad",
+      "origin_hub_bn": "ঢাকা (সায়দাবাদ)",
+      "destination": "Muktarpur",
+      "destination_bn": "মুক্তারপুর",
+      "via_stops": [
+        "Narayanganj (Pagla)",
+        "Tongibari"
+      ],
+      "via_stops_bn": [
+        "নারায়ণগঞ্জ (পাগলা)",
+        "টঙ্গীবাড়ী"
+      ],
+      "distance_km": 25.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 60.0,
+      "fare_40_seat_ex_toll": 77,
+      "bridge_toll_total": 200.0,
+      "toll_per_pax_51": 5.6,
+      "toll_per_pax_40": 7.14,
+      "fare_51_seat": 66,
+      "fare_40_seat": 84
+    },
+    {
+      "route_no": "DDR-35",
+      "old_route_no": "358",
+      "sl_no": 35,
+      "pdf_page": 3,
+      "description_bn": "গাজীপুর (চৌরাস্তা)- মাওয়া ঘাট, ভায়া- কুড়িল বিশ্বরোড, রামপুরা, পোস্তগোলা সেতু।",
+      "origin_hub": "Gazipur (Chourasta)",
+      "origin_hub_bn": "গাজীপুর (চৌরাস্তা)",
+      "destination": "Mawa Ghat",
+      "destination_bn": "মাওয়া ঘাট",
+      "via_stops": [
+        "Kuril Bishwa Road",
+        "Rampura",
+        "Postogola Bridge"
+      ],
+      "via_stops_bn": [
+        "কুড়িল বিশ্বরোড",
+        "রামপুরা",
+        "পোস্তগোলা সেতু"
+      ],
+      "distance_km": 72.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 172.8,
+      "fare_40_seat_ex_toll": 220,
+      "bridge_toll_total": 295.0,
+      "toll_per_pax_51": 8.26,
+      "toll_per_pax_40": 10.54,
+      "fare_51_seat": 181,
+      "fare_40_seat": 231
+    },
+    {
+      "route_no": "DDR-36",
+      "old_route_no": "365",
+      "sl_no": 36,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (মহাখালী)-নরসিংদী ভায়া টঙ্গী, কালিগঞ্জ, ঘোড়াশাল।",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Narsingdi",
+      "destination_bn": "নরসিংদী",
+      "via_stops": [
+        "Tongi",
+        "Kaliganj",
+        "Ghorashal"
+      ],
+      "via_stops_bn": [
+        "টঙ্গী",
+        "কালিগঞ্জ",
+        "ঘোড়াশাল"
+      ],
+      "distance_km": 55.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 132.0,
+      "fare_40_seat_ex_toll": 168,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 134,
+      "fare_40_seat": 171
+    },
+    {
+      "route_no": "DDR-37",
+      "old_route_no": "370",
+      "sl_no": 37,
+      "pdf_page": 3,
+      "description_bn": "ঢাকা (মহাখালী)-চামড়া বন্দর, ভায়া-টঙ্গী, কালিগঞ্জ, ঘোড়াশাল, নরসিংদী, ভৈরব, কিশোরগঞ্জ",
+      "origin_hub": "Mohakhali",
+      "origin_hub_bn": "ঢাকা (মহাখালী)",
+      "destination": "Chamra Bandar",
+      "destination_bn": "চামড়া বন্দর",
+      "via_stops": [
+        "Tongi",
+        "Kaliganj",
+        "Ghorashal",
+        "Narsingdi",
+        "Bhairab",
+        "Kishoreganj"
+      ],
+      "via_stops_bn": [
+        "টঙ্গী",
+        "কালিগঞ্জ",
+        "ঘোড়াশাল",
+        "নরসিংদী",
+        "ভৈরব",
+        "কিশোরগঞ্জ"
+      ],
+      "distance_km": 140.0,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 336.0,
+      "fare_40_seat_ex_toll": 428,
+      "bridge_toll_total": 75.0,
+      "toll_per_pax_51": 2.1,
+      "toll_per_pax_40": 2.68,
+      "fare_51_seat": 338,
+      "fare_40_seat": 431
+    },
+    {
+      "route_no": "DDR-38",
+      "old_route_no": null,
+      "sl_no": 38,
+      "pdf_page": 3,
+      "description_bn": "গাবতলী-নরসিংদী (ইটাখোলা), ভায়া: গাবতলী, মিরপুর-১, ২, ১০, ১২, কালশী ফ্লাইওভার, কুড়িল বিশ্বরোড, নীলামার্কেট, কাঞ্চন ব্রীজ, ভুলতা গাউছিয়া, বানটি বাজার, মাধবদী, পাঁচদোনা, সাহে প্রতাপ হয়ে নরসিংদী (ইটাখোলা)",
+      "origin_hub": "Gabtoli",
+      "origin_hub_bn": "গাবতলী",
+      "destination": "Narsingdi (Itakhola)",
+      "destination_bn": "নরসিংদী (ইটাখোলা)",
+      "via_stops": [
+        "Gabtoli",
+        "Mirpur-1",
+        "Mirpur-2",
+        "Mirpur-10",
+        "Mirpur-12",
+        "Kalshi Flyover",
+        "Kuril Bishwa Road",
+        "Nila Market",
+        "Kanchan Bridge",
+        "Bhulta Gausia",
+        "Banti Bazar",
+        "Madhabdi",
+        "Panchdona",
+        "Shahe Pratap"
+      ],
+      "via_stops_bn": [
+        "গাবতলী",
+        "মিরপুর-১",
+        "২",
+        "১০",
+        "১২",
+        "কালশী ফ্লাইওভার",
+        "কুড়িল বিশ্বরোড",
+        "নীলামার্কেট",
+        "কাঞ্চন ব্রীজ",
+        "ভুলতা গাউছিয়া",
+        "বানটি বাজার",
+        "মাধবদী",
+        "পাঁচদোনা",
+        "সাহে প্রতাপ"
+      ],
+      "distance_km": 66.7,
+      "rate_per_km": 2.4,
+      "fare_51_seat_ex_toll": 160.08,
+      "fare_40_seat_ex_toll": 204,
+      "bridge_toll_total": 125.0,
+      "toll_per_pax_51": 3.5,
+      "toll_per_pax_40": 4.46,
+      "fare_51_seat": 164,
+      "fare_40_seat": 209
+    }
+  ]
+}
