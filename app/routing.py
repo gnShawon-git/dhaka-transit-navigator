@@ -17,9 +17,9 @@ from app.fare import (
     round_street_cash,
 )
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-DHAKA_ROUTES_PATH = ROOT_DIR / "data" / "dhaka_routes.json"
-BRTA_METRO_PATH = ROOT_DIR / "data" / "brta_metro_routes.json"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DHAKA_ROUTES_PATH = BASE_DIR / "data" / "dhaka_routes.json"
+BRTA_METRO_PATH = BASE_DIR / "data" / "brta_metro_routes.json"
 
 DHAKA_LAT_BOUNDS = (23.68, 23.92)
 DHAKA_LNG_BOUNDS = (90.32, 90.50)

@@ -14,9 +14,9 @@ from pydantic import BaseModel, Field
 from app.fare import STUDENT_POLICY_NOTE
 from app.routing import TransitEngine, estimate_walk
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-STATIC_DIR = ROOT_DIR / "static"
-REGIONAL_PATH = ROOT_DIR / "data" / "brta_regional_routes.json"
+BASE_DIR = Path(__file__).resolve().parent.parent
+STATIC_DIR = BASE_DIR / "static"
+REGIONAL_PATH = BASE_DIR / "data" / "brta_regional_routes.json"
 
 app = FastAPI(
     title="Dhaka Transit & Fare Navigator",
