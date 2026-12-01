@@ -19,7 +19,6 @@ from app.fare import (
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DHAKA_ROUTES_PATH = BASE_DIR / "data" / "dhaka_routes.json"
-BRTA_METRO_PATH = BASE_DIR / "data" / "brta_metro_routes.json"
 
 DHAKA_LAT_BOUNDS = (23.68, 23.92)
 DHAKA_LNG_BOUNDS = (90.32, 90.50)
@@ -154,16 +153,11 @@ class TransitEngine:
     def __init__(
         self,
         dhaka_routes_path: Path = DHAKA_ROUTES_PATH,
-        brta_metro_path: Path = BRTA_METRO_PATH,
     ) -> None:
         self.dhaka_data = json.loads(dhaka_routes_path.read_text(encoding="utf-8"))
         self.stops: dict[str, dict[str, Any]] = self.dhaka_data["stops"]
         self.buses: list[dict[str, Any]] = self.dhaka_data["buses"]
-
         self.brta_routes_by_code: dict[str, dict[str, Any]] = {}
-        if brta_metro_path.exists():
-            brta_data = json.loads(brta_metro_path.read_text(encoding="utf-8"))
-            self.brta_routes_by_code = {r["route_code"]: r for r in brta_data["routes"]}
 
         self.graph: nx.DiGraph = self._build_graph()
 

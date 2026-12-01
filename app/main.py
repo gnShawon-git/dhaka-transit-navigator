@@ -15,6 +15,7 @@ from app.fare import STUDENT_POLICY_NOTE
 from app.routing import TransitEngine, estimate_walk
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+PUBLIC_DIR = BASE_DIR / "public"
 STATIC_DIR = BASE_DIR / "static"
 REGIONAL_PATH = BASE_DIR / "data" / "brta_regional_routes.json"
 
@@ -55,10 +56,11 @@ class RouteRequest(BaseModel):
 
 @app.get("/")
 def serve_index() -> Any:
-    """Serve static frontend if present, otherwise return API summary."""
-    index_file = STATIC_DIR / "index.html"
-    if index_file.exists():
-        return FileResponse(str(index_file), media_type="text/html; charset=utf-8")
+    """Serve static frontend from public/ (or static/), otherwise return API summary."""
+    for folder in (PUBLIC_DIR, STATIC_DIR):
+        index_file = folder / "index.html"
+        if index_file.exists():
+            return FileResponse(str(index_file), media_type="text/html; charset=utf-8")
     return {
         "service": "Dhaka Transit & Fare Navigator API",
         "docs": "/docs",

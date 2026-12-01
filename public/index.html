@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhaka Transit &amp; Fare Navigator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+    }
+    .font-bn {
+      font-family: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
+    }
+    .leaflet-container {
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
+  <!-- Header & Mode Tabs -->
+  <header class="bg-emerald-900 text-white border-b border-emerald-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-sm">
+            DT
+          </span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+            Dhaka Transit &amp; Fare Navigator
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
+          BRTA Sept 2026 Tariff · 111 Metro Routes · ৳2.70/km · Universal Min ৳10 · Tk 5 Street Cash Norm
+        </p>
+      </div>
+
+      <nav class="flex bg-emerald-950/60 p-1 rounded-xl border border-emerald-700/60 self-start sm:self-auto" aria-label="Transit modes">
+        <button
+          id="tabCityBtn"
+          type="button"
+          onclick="switchTab('city')"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-emerald-950 shadow-sm"
+        >
+          City Bus Navigator
+        </button>
+        <button
+          id="tabRegionalBtn"
+          type="button"
+          onclick="switchTab('regional')"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-emerald-100 hover:text-white"
+        >
+          Regional Buses (38 DDR)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- TAB 1: DHAKA CITY BUS NAVIGATOR -->
+    <section id="citySection" class="grid grid-cols-1 lg:grid-cols-12 lg:items-start gap-4 lg:gap-6">
+      <!-- Search Panel (Row 1 Left on Desktop, 1st on Mobile) -->
+      <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+        <!-- Origin Free-Text Search + Arrival Hub Quick Chips -->
+        <div class="relative">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="originInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+              1. Boarding / Starting Place (উঠার স্থান)
+            </label>
+            <button
+              type="button"
+              onclick="swapOriginDestination()"
+              class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200"
+              title="Swap origin and destination"
+            >
+              ⇄ Swap
+            </button>
+          </div>
+          <div id="hubPills" class="flex flex-wrap gap-1.5 mb-2"></div>
+          <div class="relative">
+            <input
+              id="originInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Search stop or Dhaka place (e.g. Airport, Niketon, Dhanmondi 27)..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <button
+              type="button"
+              id="clearOriginBtn"
+              onclick="clearPlace('origin')"
+              aria-label="Clear starting place"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-xs font-bold"
+            >
+              ✕
+            </button>
+          </div>
+          <div
+            id="originDropdown"
+            class="hidden absolute left-0 right-0 mt-1 max-h-64 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-40 divide-y divide-slate-100"
+          ></div>
+          <p id="originSelectionHint" class="text-[11px] text-slate-500 mt-1"></p>
+        </div>
+
+        <!-- Destination Free-Text Search + Quick-Pick Pills -->
+        <div class="relative">
+          <label for="destInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            2. Destination / Landmark (গন্তব্য)
+          </label>
+          <div class="relative">
+            <input
+              id="destInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Type any BRTA stop or Dhaka place (e.g. Bashundhara, Banani, Uttara Sector 7)..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <button
+              type="button"
+              id="clearDestBtn"
+              onclick="clearPlace('dest')"
+              aria-label="Clear destination"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-xs font-bold"
+            >
+              ✕
+            </button>
+          </div>
+          <div
+            id="destDropdown"
+            class="hidden absolute left-0 right-0 mt-1 max-h-64 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-30 divide-y divide-slate-100"
+          ></div>
+          <p id="destSelectionHint" class="text-[11px] text-slate-500 mt-1"></p>
+
+          <div id="quickDestPills" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <!-- Student Half-Pass Toggle -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <label for="studentToggle" class="text-sm font-semibold text-slate-800 cursor-pointer">
+                Student Half-Pass (50% off, min ৳10)
+              </label>
+              <p id="studentPolicyNote" class="text-xs text-slate-600 mt-0.5">
+                Valid Sun–Thu, 7:00 AM–8:00 PM (excl. Fri/Sat &amp; govt. holidays)
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="studentToggle" type="checkbox" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-emerald-500/40 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-700"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Find Route Button -->
+        <button
+          id="findRouteBtn"
+          type="button"
+          onclick="findRoutes()"
+          class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <span>Find Bus Route &amp; Fare</span>
+        </button>
+
+        <div id="routeErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-800 px-3 py-2.5 text-xs font-medium"></div>
+      </div>
+
+      <!-- Interactive Map Card (Right Sticky on Desktop, 2nd on Mobile — zero floating overlaps) -->
+      <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-3.5 py-2.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-slate-700" id="mapHeaderText">
+            Dhaka Transit Map · OpenStreetMap
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 font-medium">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>Board</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 bg-emerald-600 inline-block"></span>Bus</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>Transfer</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>Drop-off</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 border-b-2 border-dashed border-slate-700 inline-block"></span>Walk</span>
+          </div>
+        </div>
+        <div id="map" class="w-full h-[270px] sm:h-[340px] lg:h-[540px] z-10"></div>
+      </div>
+
+      <!-- Results + High-Contrast "Show Conductor" Card (Row 2 Left on Desktop, 3rd on Mobile) -->
+      <div id="resultsColumn" class="lg:col-span-5 lg:col-start-1 lg:row-start-2 space-y-4">
+        <div id="initialHint" class="bg-white rounded-2xl border border-slate-200 p-4 text-sm text-slate-600">
+          Type any starting point or destination in Dhaka (BRTA stoppage or neighborhood/landmark) to view ranked bus operators, BRTA chart vs. street cash fares, and your bilingual <strong>Show Conductor</strong> card.
+        </div>
+
+        <!-- Show Conductor High-Contrast Card -->
+        <div id="conductorCard" class="hidden bg-slate-950 text-white rounded-2xl border-2 border-emerald-500 p-4 shadow-md space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                Show Conductor · হেল্পারকে দেখান
+              </span>
+              <p id="conductorBusLabel" class="text-xs text-slate-300 mt-0.5"></p>
+            </div>
+            <button
+              type="button"
+              onclick="openConductorModal()"
+              class="shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition"
+            >
+              Enlarge
+            </button>
+          </div>
+
+          <div id="conductorLegsBody" class="space-y-2.5"></div>
+
+          <div class="pt-2 border-t border-slate-800 space-y-1 text-xs">
+            <div id="conductorCashSummary" class="font-bold text-emerald-300 text-sm"></div>
+            <div id="conductorWalkSummary" class="text-slate-300"></div>
+          </div>
+        </div>
+
+        <!-- Ranked Route Options List -->
+        <div id="routesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OUT-OF-DHAKA REGIONAL BUSES (38 DDR ROUTES) -->
+    <section id="regionalSection" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">
+              BRTA Dhaka Division Regional Routes (DDR-1 to DDR-38)
+            </h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Official Sept 2026 Tariff · ৳2.40/km (51-Seat Baseline) · Includes Bridge/Ferry Toll per Passenger (70% Load Factor)
+            </p>
+          </div>
+          <div class="w-full md:w-72">
+            <input
+              id="regionalSearchInput"
+              type="text"
+              placeholder="Search DDR route, destination, or via..."
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+          </div>
+        </div>
+
+        <div id="regionalHubPills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="regionalCardsMobile" class="grid grid-cols-1 gap-3 md:hidden"></div>
+
+      <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-xs uppercase text-slate-600">
+                <th class="py-3 px-3 font-semibold">Route</th>
+                <th class="py-3 px-3 font-semibold">Origin Hub</th>
+                <th class="py-3 px-3 font-semibold">Destination &amp; Via Stops</th>
+                <th class="py-3 px-3 font-semibold text-right">Dist (km)</th>
+                <th class="py-3 px-3 font-semibold text-right">51-Seat Fare</th>
+                <th class="py-3 px-3 font-semibold text-right">40-Seat Fare</th>
+                <th class="py-3 px-3 font-semibold text-right">Toll (Total / Pax)</th>
+              </tr>
+            </thead>
+            <tbody id="regionalTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen High-Contrast Conductor Modal -->
+  <div
+    id="conductorModal"
+    class="hidden fixed inset-0 z-50 bg-black text-white p-5 sm:p-8 flex flex-col justify-between overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="conductorModalTitle"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <p id="conductorModalTitle" class="text-xs font-bold uppercase tracking-widest text-emerald-400">
+          Show Bus Conductor · হেল্পার / কন্ডাক্টরকে দেখান
+        </p>
+        <p id="modalBusHeader" class="text-sm sm:text-base text-slate-300 mt-1"></p>
+      </div>
+      <button
+        type="button"
+        onclick="closeConductorModal()"
+        class="px-4 py-2 rounded-xl bg-white text-black font-bold text-sm hover:bg-slate-200"
+      >
+        Close ✕
+      </button>
+    </div>
+
+    <div id="modalLegsBody" class="my-auto py-6 space-y-6"></div>
+
+    <div class="border-t border-slate-800 pt-4 flex flex-wrap items-center justify-between gap-3">
+      <div id="modalFareFooter" class="text-lg sm:text-2xl font-extrabold text-emerald-400"></div>
+      <div id="modalPolicyFooter" class="text-xs text-slate-400"></div>
+    </div>
+  </div>
+
+  <script>
+    const QUICK_DEST_IDS = [
+      'gulshan_1',
+      'banani',
+      'uttara_hb',
+      'jashimuddin',
+      'mirpur_10',
+      'science_lab',
+      'farmgate',
+      'motijheel',
+    ];
+
+    const state = {
+      stopsById: {},
+      hubs: [],
+      origin: { stop_id: 'airport', label: 'Hazrat Shahjalal Airport (বিমানবন্দর)' },
+      dest: { stop_id: 'gulshan_1', label: 'Gulshan 1 (গুলশান-১)' },
+      searchCache: {},
+      routes: [],
+      selectedRouteIdx: 0,
+      lastRouteResponse: null,
+      regionalRoutes: [],
+      regionalHubFilter: 'All',
+      map: null,
+      mapLayerGroup: null,
+    };
+
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function initMap() {
+      state.map = L.map('map', { zoomControl: true }).setView([23.7808, 90.402], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors',
+      }).addTo(state.map);
+      state.mapLayerGroup = L.layerGroup().addTo(state.map);
+    }
+
+    function switchTab(tab) {
+      const cityEl = document.getElementById('citySection');
+      const regEl = document.getElementById('regionalSection');
+      const cityBtn = document.getElementById('tabCityBtn');
+      const regBtn = document.getElementById('tabRegionalBtn');
+
+      if (tab === 'city') {
+        cityEl.classList.remove('hidden');
+        regEl.classList.add('hidden');
+        cityBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-emerald-950 shadow-sm';
+        regBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-emerald-100 hover:text-white';
+        setTimeout(() => state.map && state.map.invalidateSize(), 60);
+      } else {
+        cityEl.classList.add('hidden');
+        regEl.classList.remove('hidden');
+        regBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-emerald-950 shadow-sm';
+        cityBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-emerald-100 hover:text-white';
+      }
+    }
+
+    async function loadStops() {
+      const resp = await fetch('/api/stops');
+      const data = await resp.json();
+      state.stopsById = data.stops;
+      state.hubs = data.hubs;
+
+      const hubShort = {
+        airport: 'Airport',
+        kamalapur: 'Kamalapur',
+        gabtoli: 'Gabtoli',
+        mohakhali: 'Mohakhali',
+        sayedabad: 'Sayedabad',
+      };
+
+      document.getElementById('hubPills').innerHTML = state.hubs
+        .map(
+          (h) => `
+          <button
+            type="button"
+            data-hub-id="${escapeHtml(h.stop_id)}"
+            onclick="selectHubPill('${escapeHtml(h.stop_id)}')"
+            class="hub-pill px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+              h.stop_id === 'airport'
+                ? 'bg-emerald-700 text-white border-emerald-700'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-500'
+            }"
+          >
+            ${escapeHtml(hubShort[h.stop_id] || h.name_en)}
+          </button>`
+        )
+        .join('');
+
+      applyPlaceSelection('origin', {
+        kind: 'brta_stop',
+        stop_id: 'airport',
+        label: `${state.stopsById.airport.name_en} (${state.stopsById.airport.name_bn})`,
+      }, false);
+      applyPlaceSelection('dest', {
+        kind: 'brta_stop',
+        stop_id: 'gulshan_1',
+        label: `${state.stopsById.gulshan_1.name_en} (${state.stopsById.gulshan_1.name_bn})`,
+      }, false);
+      renderQuickDestPills();
+    }
+
+    function syncHubPillStyles(activeId) {
+      document.querySelectorAll('.hub-pill').forEach((btn) => {
+        const isActive = btn.getAttribute('data-hub-id') === activeId;
+        btn.className = isActive
+          ? 'hub-pill px-2.5 py-1 rounded-full text-xs font-semibold border transition bg-emerald-700 text-white border-emerald-700'
+          : 'hub-pill px-2.5 py-1 rounded-full text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:border-emerald-500';
+      });
+    }
+
+    function selectHubPill(hubId) {
+      const s = state.stopsById[hubId];
+      if (!s) return;
+      applyPlaceSelection('origin', {
+        kind: 'brta_stop',
+        stop_id: hubId,
+        label: `${s.name_en} (${s.name_bn})`,
+      }, true);
+    }
+
+    function renderQuickDestPills() {
+      document.getElementById('quickDestPills').innerHTML = QUICK_DEST_IDS.filter((id) => state.stopsById[id])
+        .map((id) => {
+          const s = state.stopsById[id];
+          const isActive = state.dest && state.dest.stop_id === id;
+          return `
+            <button
+              type="button"
+              onclick="selectQuickDest('${escapeHtml(id)}')"
+              class="px-2.5 py-1 rounded-full text-xs font-medium border transition ${
+                isActive
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-slate-100 text-slate-700 border-slate-200 hover:border-slate-400'
+              }"
+            >
+              ${escapeHtml(s.name_en.replace(' (Uttara)', '').replace(' (Shapla Chattar)', '').replace(' House Building', ' HB'))}
+            </button>`;
+        })
+        .join('');
+    }
+
+    function selectQuickDest(stopId) {
+      const s = state.stopsById[stopId];
+      if (!s) return;
+      applyPlaceSelection('dest', {
+        kind: 'brta_stop',
+        stop_id: stopId,
+        label: `${s.name_en} (${s.name_bn})`,
+      }, true);
+    }
+
+    function applyPlaceSelection(role, item, triggerSearch = true) {
+      const isOrigin = role === 'origin';
+      const inputEl = document.getElementById(isOrigin ? 'originInput' : 'destInput');
+      const clearBtn = document.getElementById(isOrigin ? 'clearOriginBtn' : 'clearDestBtn');
+      const dropdownEl = document.getElementById(isOrigin ? 'originDropdown' : 'destDropdown');
+      const hintEl = document.getElementById(isOrigin ? 'originSelectionHint' : 'destSelectionHint');
+
+      if (item.kind === 'osm_place') {
+        state[role] = { lat: item.lat, lng: item.lng, label: item.label };
+        hintEl.textContent = `Dhaka Map Place · nearest bus stop: ${item.nearest_stop_name_en} (~${item.walk_km} km)`;
+      } else {
+        state[role] = { stop_id: item.stop_id, label: item.label };
+        const stopObj = state.stopsById[item.stop_id];
+        hintEl.textContent =
+          stopObj && stopObj.source === 'osm_snapped'
+            ? `BRTA-snapped stop (${stopObj.anchor_distance_km} km from ${state.stopsById[stopObj.brta_anchor_id].name_en})`
+            : 'Verified BRTA checkpoint';
+      }
+
+      inputEl.value = item.label;
+      clearBtn.classList.remove('hidden');
+      dropdownEl.classList.add('hidden');
+
+      if (isOrigin) {
+        syncHubPillStyles(state.origin.stop_id || '');
+      } else {
+        renderQuickDestPills();
+      }
+
+      if (triggerSearch && state.origin && state.dest) {
+        findRoutes();
+      }
+    }
+
+    function clearPlace(role) {
+      const isOrigin = role === 'origin';
+      state[role] = null;
+      document.getElementById(isOrigin ? 'originInput' : 'destInput').value = '';
+      document.getElementById(isOrigin ? 'clearOriginBtn' : 'clearDestBtn').classList.add('hidden');
+      document.getElementById(isOrigin ? 'originSelectionHint' : 'destSelectionHint').textContent = '';
+      if (isOrigin) syncHubPillStyles('');
+      else renderQuickDestPills();
+      document.getElementById(isOrigin ? 'originInput' : 'destInput').focus();
+    }
+
+    function swapOriginDestination() {
+      if (!state.origin || !state.dest) return;
+      const oldOrigin = state.origin;
+      const oldDest = state.dest;
+
+      const toItem = (obj) =>
+        obj.stop_id
+          ? { kind: 'brta_stop', stop_id: obj.stop_id, label: obj.label }
+          : {
+              kind: 'osm_place',
+              lat: obj.lat,
+              lng: obj.lng,
+              label: obj.label,
+              nearest_stop_name_en: 'nearest stop',
+              walk_km: '—',
+            };
+
+      applyPlaceSelection('origin', toItem(oldDest), false);
+      applyPlaceSelection('dest', toItem(oldOrigin), true);
+    }
+
+    function setupAutocomplete(role) {
+      const isOrigin = role === 'origin';
+      const inputEl = document.getElementById(isOrigin ? 'originInput' : 'destInput');
+      const dropdownEl = document.getElementById(isOrigin ? 'originDropdown' : 'destDropdown');
+      const clearBtn = document.getElementById(isOrigin ? 'clearOriginBtn' : 'clearDestBtn');
+      let debounceTimer = null;
+
+      async function runSearch(showDefaultWhenEmpty) {
+        const q = inputEl.value.trim();
+        clearBtn.classList.toggle('hidden', q.length === 0);
+
+        if (!q) {
+          if (!showDefaultWhenEmpty) {
+            dropdownEl.classList.add('hidden');
+            return;
+          }
+          const defaults = state.hubs.map((h) => ({
+            kind: 'brta_stop',
+            badge: '[BRTA Stop]',
+            stop_id: h.stop_id,
+            label: `${h.name_en} (${h.name_bn})`,
+            name_en: h.name_en,
+            name_bn: h.name_bn,
+          }));
+          renderDropdownItems(role, defaults, dropdownEl);
+          return;
+        }
+
+        dropdownEl.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-500">Searching BRTA stops &amp; Dhaka map...</div>`;
+        dropdownEl.classList.remove('hidden');
+
+        try {
+          const resp = await fetch(`/api/search?q=${encodeURIComponent(q)}&use_osm=true`);
+          const data = await resp.json();
+          const results = data.results || [];
+          state.searchCache[role] = results;
+          renderDropdownItems(role, results, dropdownEl);
+        } catch (err) {
+          dropdownEl.innerHTML = `<div class="px-3 py-2.5 text-xs text-rose-700">Search error. Try again.</div>`;
+        }
+      }
+
+      inputEl.addEventListener('focus', () => runSearch(true));
+      inputEl.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runSearch(true), 220);
+      });
+    }
+
+    function renderDropdownItems(role, items, dropdownEl) {
+      if (!items.length) {
+        dropdownEl.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-500">No matching Dhaka stop or map place found.</div>`;
+        dropdownEl.classList.remove('hidden');
+        return;
+      }
+
+      dropdownEl.innerHTML = items
+        .map((item, idx) => {
+          const isOsm = item.kind === 'osm_place';
+          const badgeClass = isOsm
+            ? 'bg-sky-100 text-sky-900 border border-sky-200'
+            : 'bg-emerald-100 text-emerald-900 border border-emerald-200';
+          const sub = isOsm
+            ? `<div class="text-[11px] text-slate-500">Nearest stop: ${escapeHtml(item.nearest_stop_name_en)} (~${item.walk_km} km walk)</div>`
+            : '';
+          return `
+            <button
+              type="button"
+              data-role="${role}"
+              data-idx="${idx}"
+              class="ac-item w-full text-left px-3 py-2 hover:bg-slate-50 flex items-center justify-between gap-2 text-xs sm:text-sm"
+            >
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-900 truncate">${escapeHtml(item.label)}</div>
+                ${sub}
+              </div>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">
+                ${escapeHtml(item.badge)}
+              </span>
+            </button>`;
+        })
+        .join('');
+
+      dropdownEl.querySelectorAll('.ac-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          const chosen = items[idx];
+          if (chosen) applyPlaceSelection(role, chosen, true);
+        });
+      });
+
+      dropdownEl.classList.remove('hidden');
+    }
+
+    async function findRoutes() {
+      const errBox = document.getElementById('routeErrorBox');
+      errBox.classList.add('hidden');
+
+      if (!state.origin || !state.dest) {
+        errBox.textContent = 'Please select both a starting place and a destination from search.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const isStudent = document.getElementById('studentToggle').checked;
+      const body = {
+        is_student: isStudent,
+        use_osrm: true,
+        include_transfer_fallback: true,
+      };
+      if (state.origin.stop_id) {
+        body.origin_id = state.origin.stop_id;
+      } else {
+        body.origin_lat = state.origin.lat;
+        body.origin_lng = state.origin.lng;
+        body.origin_label = state.origin.label;
+      }
+      if (state.dest.stop_id) {
+        body.destination_id = state.dest.stop_id;
+      } else {
+        body.dest_lat = state.dest.lat;
+        body.dest_lng = state.dest.lng;
+        body.dest_label = state.dest.label;
+      }
+
+      const btn = document.getElementById('findRouteBtn');
+      btn.disabled = true;
+      btn.textContent = 'Finding routes...';
+
+      try {
+        const resp = await fetch('/api/route', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          errBox.textContent = data.detail || 'Could not compute route.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        state.lastRouteResponse = data;
+        state.routes = data.routes || [];
+        state.selectedRouteIdx = 0;
+        document.getElementById('initialHint').classList.add('hidden');
+        renderRoutes();
+      } catch (err) {
+        errBox.textContent = 'Network error contacting route API.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Find Bus Route &amp; Fare</span>';
+      }
+    }
+
+    function renderRoutes() {
+      const listEl = document.getElementById('routesList');
+      const conductorEl = document.getElementById('conductorCard');
+
+      if (!state.routes.length) {
+        conductorEl.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-900">
+            No direct or 1-transfer bus route found for this pair. Try another nearby stop.
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.routes
+        .map((route, idx) => {
+          const isSelected = idx === state.selectedRouteIdx;
+          const isTransfer = route.route_type === '1_transfer';
+          const opNames = route.legs
+            .map((l) => `${escapeHtml(l.bus_name_en)} (${escapeHtml(l.brta_route_code)})`)
+            .join(' → ');
+          const badge = isTransfer
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">1-Transfer via ${escapeHtml(route.transfer_hub.name_en)}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">Direct Bus</span>`;
+
+          const studentNotice = route.is_student
+            ? `<div class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-[11px] text-emerald-900">
+                 <strong>Student Half-Pass Active:</strong> ৳${route.payable_fare_tk} (50% off ৳${route.official_brta_tk}, min ৳10 floor) · ${escapeHtml(route.student_policy_note)}
+               </div>`
+            : '';
+
+          return `
+            <article
+              onclick="selectRoute(${idx})"
+              class="cursor-pointer rounded-2xl border p-4 bg-white transition ${
+                isSelected
+                  ? 'border-emerald-600 ring-2 ring-emerald-600/20 shadow-md'
+                  : 'border-slate-200 hover:border-slate-300 shadow-sm'
+              }"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${badge}
+                  <span class="text-xs font-semibold text-slate-600">${route.total_km} km · ~${route.estimated_ride_min} min</span>
+                </div>
+                <span class="text-xs font-medium text-slate-500">${route.total_stops} stops</span>
+              </div>
+
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-2">${opNames}</h3>
+
+              <div class="grid grid-cols-3 gap-2 mt-3">
+                <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+                  <div class="text-[10px] font-semibold uppercase text-emerald-800">Expected Cash</div>
+                  <div class="text-xl font-extrabold text-emerald-900">৳${route.expected_cash_tk}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <div class="text-[10px] font-semibold uppercase text-slate-600">BRTA Chart</div>
+                  <div class="text-base font-bold text-slate-900">৳${route.official_brta_tk}</div>
+                  <div class="text-[10px] text-slate-500">Range ৳${route.street_range_tk[0]}–৳${route.street_range_tk[1]}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <div class="text-[10px] font-semibold uppercase text-slate-600">AC Est.</div>
+                  <div class="text-sm font-bold text-slate-800 mt-0.5">৳${route.ac_estimate_range_tk[0]}–৳${route.ac_estimate_range_tk[1]}</div>
+                  <div class="text-[10px] text-slate-500">Non-subsidized</div>
+                </div>
+              </div>
+
+              <div class="mt-2.5 space-y-1.5">
+                ${studentNotice}
+                <p class="text-[11px] text-slate-500 leading-snug">
+                  <span class="font-semibold text-slate-600">Fare basis:</span> ${escapeHtml(route.fare_basis)}
+                </p>
+              </div>
+            </article>`;
+        })
+        .join('');
+
+      renderSelectedRouteDetails();
+    }
+
+    function selectRoute(idx) {
+      state.selectedRouteIdx = idx;
+      renderRoutes();
+    }
+
+    function renderSelectedRouteDetails() {
+      const route = state.routes[state.selectedRouteIdx];
+      const data = state.lastRouteResponse;
+      if (!route || !data) return;
+
+      const card = document.getElementById('conductorCard');
+      card.classList.remove('hidden');
+
+      document.getElementById('conductorBusLabel').textContent = route.legs
+        .map((l) => `${l.bus_name_en} (${l.brta_route_code})`)
+        .join('  →  ');
+
+      const legsHtml = route.legs
+        .map((leg, i) => {
+          const stepTitle =
+            route.legs.length > 1 ? `Leg ${i + 1}: ${leg.bus_name_bn} (${leg.brta_route_code})` : `${leg.bus_name_bn} (${leg.brta_route_code})`;
+          const midNames = leg.intermediate_stops.map((s) => escapeHtml(s.name_en)).join(' · ');
+          return `
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-2">
+              <div class="text-[11px] font-semibold text-emerald-300">${escapeHtml(stepTitle)} · Cash ~৳${leg.fare.expected_cash_tk}</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] uppercase text-slate-400">Board (উঠবেন)</div>
+                  <div class="font-bn text-lg font-bold text-white leading-tight">${escapeHtml(leg.boarding_stop.name_bn)}</div>
+                  <div class="text-xs text-slate-300">${escapeHtml(leg.boarding_stop.name_en)}</div>
+                </div>
+                <span class="text-emerald-400 font-bold text-xl px-1">→</span>
+                <div class="min-w-0">
+                  <div class="text-[10px] uppercase text-emerald-400">Drop-off (নামবেন)</div>
+                  <div class="font-bn text-xl font-extrabold text-emerald-300 leading-tight">${escapeHtml(leg.dropoff_stop.name_bn)}</div>
+                  <div class="text-xs text-emerald-100">${escapeHtml(leg.dropoff_stop.name_en)}</div>
+                </div>
+              </div>
+              ${
+                midNames
+                  ? `<div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">Via: ${midNames}</div>`
+                  : ''
+              }
+            </div>`;
+        })
+        .join('');
+
+      document.getElementById('conductorLegsBody').innerHTML = legsHtml;
+      document.getElementById('conductorCashSummary').textContent =
+        `Expected Cash: ৳${route.expected_cash_tk} (BRTA: ৳${route.official_brta_tk}${route.is_student ? ` · Student: ৳${route.payable_fare_tk}` : ''})`;
+
+      const walkParts = [];
+      const firstWalk = data.first_mile_walk;
+      const lastWalk = data.last_mile_walk;
+      if (firstWalk && firstWalk.distance_m > 0) {
+        walkParts.push(`Walk to board (${data.origin.name_en}): ${firstWalk.distance_m} m (~${firstWalk.duration_min} min)`);
+      }
+      if (lastWalk && lastWalk.distance_m > 0) {
+        walkParts.push(`Walk after drop-off: ${lastWalk.distance_m} m (~${lastWalk.duration_min} min)`);
+      }
+      document.getElementById('conductorWalkSummary').textContent =
+        walkParts.length ? walkParts.join(' · ') : 'Boarding & drop-off are directly at the bus stops (0 m walk)';
+
+      renderMapRoute(route, data);
+    }
+
+    function openConductorModal() {
+      const route = state.routes[state.selectedRouteIdx];
+      if (!route) return;
+      document.getElementById('modalBusHeader').textContent = route.legs
+        .map((l) => `${l.bus_name_en} (${l.bus_name_bn}) · ${l.brta_route_code}`)
+        .join('  →  ');
+
+      document.getElementById('modalLegsBody').innerHTML = route.legs
+        .map(
+          (leg, i) => `
+          <div class="rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-3">
+            ${route.legs.length > 1 ? `<div class="text-xs font-bold uppercase text-amber-400">Bus ${i + 1}: ${escapeHtml(leg.bus_name_bn)} (${escapeHtml(leg.brta_route_code)})</div>` : ''}
+            <div class="text-sm text-slate-400">বোর্ডিং / Boarding: <strong class="text-white font-bn">${escapeHtml(leg.boarding_stop.name_bn)}</strong> (${escapeHtml(leg.boarding_stop.name_en)})</div>
+            <div>
+              <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Drop-Off Stoppage · এখানে নামবেন</div>
+              <div class="font-bn text-4xl sm:text-5xl font-extrabold text-emerald-300 mt-1">${escapeHtml(leg.dropoff_stop.name_bn)}</div>
+              <div class="text-lg sm:text-xl text-slate-200 mt-1">${escapeHtml(leg.dropoff_stop.name_en)}</div>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('modalFareFooter').textContent =
+        `Expected Cash: ৳${route.expected_cash_tk} · BRTA Official: ৳${route.official_brta_tk}${route.is_student ? ` · Student: ৳${route.payable_fare_tk}` : ''}`;
+      document.getElementById('modalPolicyFooter').textContent = route.is_student ? route.student_policy_note : '';
+
+      document.getElementById('conductorModal').classList.remove('hidden');
+    }
+
+    function closeConductorModal() {
+      document.getElementById('conductorModal').classList.add('hidden');
+    }
+
+    function renderMapRoute(route, data) {
+      if (!state.map || !state.mapLayerGroup) return;
+      state.mapLayerGroup.clearLayers();
+
+      const boundsPoints = [];
+      const legColors = ['#059669', '#2563EB'];
+
+      // First-mile walking leg (if starting from a Dhaka Map Place)
+      const firstWalk = data.first_mile_walk;
+      if (firstWalk && firstWalk.path && firstWalk.path.length > 1) {
+        boundsPoints.push(...firstWalk.path);
+        L.polyline(firstWalk.path, {
+          color: '#334155',
+          weight: 3.5,
+          dashArray: '6, 8',
+        }).addTo(state.mapLayerGroup);
+
+        const startPt = firstWalk.path[0];
+        const origLabel = data.origin_query ? data.origin_query.label : 'Start';
+        L.circleMarker(startPt, {
+          radius: 6,
+          color: '#0F172A',
+          weight: 2,
+          fillColor: '#38BDF8',
+          fillOpacity: 1,
+        })
+          .bindPopup(`Start: ${escapeHtml(origLabel)} (~${firstWalk.distance_m} m walk to ${escapeHtml(data.origin.name_en)})`)
+          .addTo(state.mapLayerGroup);
+      }
+
+      route.legs.forEach((leg, idx) => {
+        const latLngs = leg.stops.map((s) => [s.lat, s.lng]);
+        boundsPoints.push(...latLngs);
+        L.polyline(latLngs, {
+          color: legColors[idx % legColors.length],
+          weight: 5,
+          opacity: 0.9,
+        }).addTo(state.mapLayerGroup);
+
+        leg.stops.forEach((s, sIdx) => {
+          const isStart = idx === 0 && sIdx === 0;
+          const isTransfer = route.legs.length > 1 && idx === 0 && sIdx === leg.stops.length - 1;
+          const isEnd = idx === route.legs.length - 1 && sIdx === leg.stops.length - 1;
+
+          if (isStart || isTransfer || isEnd) {
+            const color = isStart ? '#059669' : isTransfer ? '#D97706' : '#E11D48';
+            const radius = isTransfer ? 9 : 8;
+            L.circleMarker([s.lat, s.lng], {
+              radius,
+              color: '#ffffff',
+              weight: 2,
+              fillColor: color,
+              fillOpacity: 1,
+            })
+              .bindPopup(
+                `<div class="text-xs"><strong>${escapeHtml(s.name_en)}</strong><br/><span class="font-bn">${escapeHtml(s.name_bn)}</span><br/><em>${isStart ? 'Board bus here' : isTransfer ? 'Transfer bus here' : 'Drop off here'}</em></div>`
+              )
+              .addTo(state.mapLayerGroup);
+          } else {
+            L.circleMarker([s.lat, s.lng], {
+              radius: 4,
+              color: legColors[idx % legColors.length],
+              weight: 1.5,
+              fillColor: '#ffffff',
+              fillOpacity: 1,
+            })
+              .bindTooltip(`${s.name_en} (${s.name_bn})`)
+              .addTo(state.mapLayerGroup);
+          }
+        });
+      });
+
+      const lastWalk = data.last_mile_walk;
+      if (lastWalk && lastWalk.path && lastWalk.path.length > 1) {
+        boundsPoints.push(...lastWalk.path);
+        L.polyline(lastWalk.path, {
+          color: '#334155',
+          weight: 3.5,
+          dashArray: '6, 8',
+        }).addTo(state.mapLayerGroup);
+
+        const lastPt = lastWalk.path[lastWalk.path.length - 1];
+        const destLabel = data.destination_query ? data.destination_query.label : 'Final destination';
+        L.circleMarker(lastPt, {
+          radius: 6,
+          color: '#0F172A',
+          weight: 2,
+          fillColor: '#F8FAFC',
+          fillOpacity: 1,
+        })
+          .bindPopup(`${escapeHtml(destLabel)} (~${lastWalk.distance_m} m walk)`)
+          .addTo(state.mapLayerGroup);
+      }
+
+      document.getElementById('mapHeaderText').textContent =
+        `${data.origin.name_en} → ${data.destination.name_en} · ${route.total_km} km`;
+
+      if (boundsPoints.length) {
+        state.map.fitBounds(L.latLngBounds(boundsPoints), { padding: [28, 28] });
+      }
+    }
+
+    async function loadRegionalRoutes() {
+      const resp = await fetch('/api/regional');
+      const data = await resp.json();
+      state.regionalRoutes = data.routes || [];
+      renderRegionalHubPills();
+      renderRegionalViews();
+    }
+
+    function renderRegionalHubPills() {
+      const hubs = ['All', ...new Set(state.regionalRoutes.map((r) => r.origin_hub))];
+      document.getElementById('regionalHubPills').innerHTML = hubs
+        .map(
+          (hub) => `
+          <button
+            type="button"
+            onclick="setRegionalHub('${escapeHtml(hub)}')"
+            class="px-3 py-1 rounded-full text-xs font-semibold border transition ${
+              state.regionalHubFilter === hub
+                ? 'bg-emerald-700 text-white border-emerald-700'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-500'
+            }"
+          >
+            ${escapeHtml(hub)}
+          </button>`
+        )
+        .join('');
+    }
+
+    function setRegionalHub(hub) {
+      state.regionalHubFilter = hub;
+      renderRegionalHubPills();
+      renderRegionalViews();
+    }
+
+    function renderRegionalViews() {
+      const q = document.getElementById('regionalSearchInput').value.trim().toLowerCase();
+      const filtered = state.regionalRoutes.filter((r) => {
+        if (state.regionalHubFilter !== 'All' && r.origin_hub !== state.regionalHubFilter) return false;
+        if (!q) return true;
+        return (
+          r.route_no.toLowerCase().includes(q) ||
+          r.destination.toLowerCase().includes(q) ||
+          r.description_bn.toLowerCase().includes(q) ||
+          r.via_stops.some((v) => v.toLowerCase().includes(q))
+        );
+      });
+
+      document.getElementById('regionalCardsMobile').innerHTML = filtered
+        .map(
+          (r) => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-bold text-xs">${escapeHtml(r.route_no)}</span>
+              <span class="text-xs text-slate-500">${r.distance_km} km · Old #${escapeHtml(r.old_route_no || '—')}</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">${escapeHtml(r.origin_hub)} → ${escapeHtml(r.destination)}</div>
+            <div class="font-bn text-xs text-slate-600">${escapeHtml(r.description_bn)}</div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2">
+                <div class="text-[10px] uppercase text-slate-500">51-Seat Fare</div>
+                <div class="text-base font-extrabold text-slate-900">৳${r.fare_51_seat}</div>
+                <div class="text-[10px] text-slate-500">Toll +৳${r.toll_per_pax_51.toFixed(2)}/pax</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2">
+                <div class="text-[10px] uppercase text-slate-500">40-Seat Fare</div>
+                <div class="text-base font-extrabold text-slate-900">৳${r.fare_40_seat}</div>
+                <div class="text-[10px] text-slate-500">Toll +৳${r.toll_per_pax_40.toFixed(2)}/pax</div>
+              </div>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('regionalTableBody').innerHTML = filtered
+        .map(
+          (r) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-bold text-emerald-900 whitespace-nowrap">
+              ${escapeHtml(r.route_no)}
+              <div class="text-[11px] font-normal text-slate-500">Old #${escapeHtml(r.old_route_no || '—')}</div>
+            </td>
+            <td class="py-2.5 px-3 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(r.origin_hub)}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-slate-900">${escapeHtml(r.destination)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(r.via_stops.join(' · '))}</div>
+              <div class="font-bn text-xs text-slate-500 mt-0.5">${escapeHtml(r.description_bn)}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right font-medium whitespace-nowrap">${r.distance_km}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap">৳${r.fare_51_seat}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap">৳${r.fare_40_seat}</td>
+            <td class="py-2.5 px-3 text-right text-xs text-slate-600 whitespace-nowrap">
+              <div>৳${r.bridge_toll_total.toFixed(0)} bus</div>
+              <div>51s: +৳${r.toll_per_pax_51.toFixed(2)} · 40s: +৳${r.toll_per_pax_40.toFixed(2)}</div>
+            </td>
+          </tr>`
+        )
+        .join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      initMap();
+      await Promise.all([loadStops(), loadRegionalRoutes()]);
+      setupAutocomplete('origin');
+      setupAutocomplete('dest');
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#originInput') && !e.target.closest('#originDropdown')) {
+          document.getElementById('originDropdown').classList.add('hidden');
+        }
+        if (!e.target.closest('#destInput') && !e.target.closest('#destDropdown')) {
+          document.getElementById('destDropdown').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('studentToggle').addEventListener('change', () => {
+        if (state.origin && state.dest) findRoutes();
+      });
+      document.getElementById('regionalSearchInput').addEventListener('input', renderRegionalViews);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeConductorModal();
+      });
+
+      findRoutes();
+    });
+  </script>
+</body>
+</html>
