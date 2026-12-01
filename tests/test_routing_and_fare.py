@@ -282,3 +282,38 @@ def test_unified_search_and_arbitrary_coordinate_routing() -> None:
     assert body["last_mile_walk"]["source"] == "haversine_fallback"
     assert body["last_mile_walk"]["distance_m"] > 0
     assert body["routes_found"] >= 1
+
+
+def test_formatted_bengali_labels_and_raw_query_resolution() -> None:
+    """Verify formatted labels like 'Jashimuddin (Uttara) (জসীমউদ্দিন)' and 'Banani (বনানী)' resolve cleanly."""
+    resp = client.post(
+        "/api/route",
+        json={
+            "origin_id": "Jashimuddin (Uttara) (জসীমউদ্দিন)",
+            "destination_id": "Banani (বনানী)",
+            "use_osrm": False,
+        },
+    )
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["origin"]["stop_id"] == "jashimuddin"
+    assert payload["destination"]["stop_id"] == "banani"
+    assert len(payload["routes"]) >= 1
+    top = payload["routes"][0]
+    assert top["official_brta_tk"] >= 10
+    assert top["expected_cash_tk"] >= 10
+    assert "Anchor-snapped:" in top["fare_basis"]
+
+    # Also verify landmark/label-only resolution when user submits raw text without dropdown click
+    label_resp = client.post(
+        "/api/route",
+        json={
+            "origin_label": "Niketon",
+            "dest_label": "Banani (বনানী)",
+            "use_osrm": False,
+        },
+    )
+    assert label_resp.status_code == 200
+    label_data = label_resp.json()
+    assert label_data["destination"]["stop_id"] == "banani"
+    assert len(label_data["routes"]) >= 1

@@ -5,6 +5,7 @@ from __future__ import annotations
 import difflib
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -59,6 +60,14 @@ DHAKA_LANDMARK_FALLBACKS: list[dict[str, Any]] = [
 ]
 
 OSRM_FOOT_URL = "https://router.project-osrm.org/route/v1/foot/{lng1},{lat1};{lng2},{lat2}"
+
+
+_TRAILING_BN_PAREN_RE = re.compile(r"\s*\([^()]*[\u0980-\u09FF][^()]*\)\s*$")
+
+
+def strip_bengali_parens(text: str) -> str:
+    """Strip trailing Bengali parentheticals such as ' (জসীমউদ্দিন)' from formatted labels."""
+    return _TRAILING_BN_PAREN_RE.sub("", (text or "").strip()).strip()
 
 
 def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
@@ -198,26 +207,29 @@ class TransitEngine:
 
     def _search_brta_stops(self, query: str, limit: int = 8) -> list[dict[str, Any]]:
         """Rank matching BRTA & anchor-snapped stops by exact/prefix/substring/fuzzy score."""
-        q = query.strip().lower()
+        raw_q = query.strip().lower()
+        stripped_q = strip_bengali_parens(query).lower() or raw_q
+        query_variants = list(dict.fromkeys(v for v in (stripped_q, raw_q) if v))
         scored: list[tuple[float, dict[str, Any]]] = []
 
         for sid, s in self.stops.items():
             aliases = [a.lower() for a in s.get("brta_aliases", [])]
             en = s["name_en"].lower()
             bn = s["name_bn"].lower()
-            candidates = [en, bn, sid.replace("_", " "), *aliases]
+            candidates = [en, bn, sid.lower(), sid.replace("_", " ").lower(), *aliases]
 
             score = 0.0
-            if any(c == q for c in candidates):
-                score = 100.0
-            elif any(c.startswith(q) for c in candidates):
-                score = 85.0
-            elif any(q in c for c in candidates):
-                score = 70.0
-            else:
-                best_ratio = max(difflib.SequenceMatcher(None, q, c).ratio() for c in candidates)
-                if best_ratio >= 0.74:
-                    score = best_ratio * 55.0
+            for q in query_variants:
+                if any(c == q for c in candidates):
+                    score = max(score, 100.0)
+                elif any(c.startswith(q) for c in candidates):
+                    score = max(score, 85.0)
+                elif any(q in c for c in candidates):
+                    score = max(score, 70.0)
+                else:
+                    best_ratio = max(difflib.SequenceMatcher(None, q, c).ratio() for c in candidates)
+                    if best_ratio >= 0.74:
+                        score = max(score, best_ratio * 55.0)
 
             if score > 0:
                 if s.get("is_hub"):
@@ -359,6 +371,56 @@ class TransitEngine:
                     results.append(hit)
 
         return results[:limit]
+
+    def resolve_stop_reference(
+        self,
+        ref: str,
+        use_osm: bool = True,
+    ) -> dict[str, Any] | None:
+        """Resolve a stop_id, formatted display label, stop name, or Dhaka landmark."""
+        raw = (ref or "").strip()
+        if not raw:
+            return None
+        stripped = strip_bengali_parens(raw) or raw
+        variants = list(dict.fromkeys(v.lower() for v in (raw, stripped, stripped.replace(" ", "_")) if v))
+
+        # 1. Exact stop_id match (case-insensitive)
+        for v in variants:
+            if v in self.stops:
+                s = self.stops[v]
+                return {"stop_id": v, "lat": None, "lng": None, "label": f"{s['name_en']} ({s['name_bn']})"}
+
+        # 2. Exact match against name_en, name_bn, or brta_aliases
+        for sid, s in self.stops.items():
+            candidates = {
+                s["name_en"].strip().lower(),
+                s["name_bn"].strip().lower(),
+                *(a.strip().lower() for a in s.get("brta_aliases", [])),
+            }
+            if any(v in candidates for v in variants):
+                return {"stop_id": sid, "lat": None, "lng": None, "label": f"{s['name_en']} ({s['name_bn']})"}
+
+        # 3. Substring / prefix match across all 200 BRTA stops
+        brta_hits = self._search_brta_stops(stripped, limit=1)
+        if brta_hits:
+            hit = brta_hits[0]
+            return {"stop_id": hit["stop_id"], "lat": None, "lng": None, "label": hit["label"]}
+
+        # 4. Fallback to full search_places (landmarks + OSM Photon/Nominatim)
+        place_hits = self.search_places(stripped, use_osm=use_osm, limit=1)
+        if place_hits:
+            hit = place_hits[0]
+            if hit.get("stop_id"):
+                return {"stop_id": hit["stop_id"], "lat": None, "lng": None, "label": hit["label"]}
+            if hit.get("nearest_stop_id"):
+                return {
+                    "stop_id": hit["nearest_stop_id"],
+                    "lat": hit["lat"],
+                    "lng": hit["lng"],
+                    "label": hit["label"],
+                }
+
+        return None
 
     def _serialize_stop_list(self, stop_ids: list[str]) -> list[dict[str, Any]]:
         return [

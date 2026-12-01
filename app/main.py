@@ -113,32 +113,64 @@ def search_places(
     }
 
 
+def _resolve_route_endpoint(
+    stop_ref: str | None,
+    lat: float | None,
+    lng: float | None,
+    label: str | None,
+    use_osm: bool,
+    role: str,
+) -> tuple[str, float | None, float | None, str | None]:
+    """Resolve an origin/destination payload into (stop_id, lat, lng, label)."""
+    if stop_ref:
+        clean_ref = stop_ref.strip()
+        if clean_ref in engine.stops:
+            return clean_ref, lat, lng, label
+        resolved = engine.resolve_stop_reference(clean_ref, use_osm=use_osm)
+        if resolved:
+            return (
+                resolved["stop_id"],
+                lat if lat is not None else resolved["lat"],
+                lng if lng is not None else resolved["lng"],
+                label or resolved["label"],
+            )
+        raise HTTPException(status_code=404, detail=f"Could not resolve {role} stop: {stop_ref}")
+
+    if lat is not None and lng is not None:
+        nearest_id, _ = engine.find_nearest_stop(lat, lng)
+        return nearest_id, lat, lng, label
+
+    if label:
+        resolved = engine.resolve_stop_reference(label, use_osm=use_osm)
+        if resolved:
+            return resolved["stop_id"], resolved["lat"], resolved["lng"], label
+        raise HTTPException(status_code=404, detail=f"Could not resolve {role} stop: {label}")
+
+    raise HTTPException(
+        status_code=400,
+        detail=f"Provide {role}_id, {role}_label, or coordinates.",
+    )
+
+
 @app.post("/api/route")
 def plan_route(req: RouteRequest) -> dict[str, Any]:
     """Find ranked direct or 1-transfer bus routes for stop IDs or arbitrary coordinates."""
-    resolved_origin_id = req.origin_id
-    if resolved_origin_id is None:
-        if req.origin_lat is None or req.origin_lng is None:
-            raise HTTPException(
-                status_code=400,
-                detail="Provide origin_id or both origin_lat and origin_lng.",
-            )
-        resolved_origin_id, _ = engine.find_nearest_stop(req.origin_lat, req.origin_lng)
-
-    if resolved_origin_id not in engine.stops:
-        raise HTTPException(status_code=404, detail=f"Unknown origin_id: {resolved_origin_id}")
-
-    resolved_dest_id = req.destination_id
-    if resolved_dest_id is None:
-        if req.dest_lat is None or req.dest_lng is None:
-            raise HTTPException(
-                status_code=400,
-                detail="Provide destination_id or both dest_lat and dest_lng.",
-            )
-        resolved_dest_id, _ = engine.find_nearest_stop(req.dest_lat, req.dest_lng)
-
-    if resolved_dest_id not in engine.stops:
-        raise HTTPException(status_code=404, detail=f"Unknown destination_id: {resolved_dest_id}")
+    resolved_origin_id, eff_orig_lat, eff_orig_lng, eff_orig_label = _resolve_route_endpoint(
+        req.origin_id,
+        req.origin_lat,
+        req.origin_lng,
+        req.origin_label,
+        req.use_osrm,
+        "origin",
+    )
+    resolved_dest_id, eff_dest_lat, eff_dest_lng, eff_dest_label = _resolve_route_endpoint(
+        req.destination_id,
+        req.dest_lat,
+        req.dest_lng,
+        req.dest_label,
+        req.use_osrm,
+        "destination",
+    )
 
     if resolved_origin_id == resolved_dest_id:
         raise HTTPException(
@@ -157,10 +189,10 @@ def plan_route(req: RouteRequest) -> dict[str, Any]:
     )
 
     orig_stop = engine.stops[resolved_origin_id]
-    if req.origin_lat is not None and req.origin_lng is not None:
+    if eff_orig_lat is not None and eff_orig_lng is not None:
         first_mile = estimate_walk(
-            req.origin_lat,
-            req.origin_lng,
+            eff_orig_lat,
+            eff_orig_lng,
             orig_stop["lat"],
             orig_stop["lng"],
             use_osrm=req.use_osrm,
@@ -174,12 +206,12 @@ def plan_route(req: RouteRequest) -> dict[str, Any]:
         }
 
     dest_stop = engine.stops[resolved_dest_id]
-    if req.dest_lat is not None and req.dest_lng is not None:
+    if eff_dest_lat is not None and eff_dest_lng is not None:
         last_mile = estimate_walk(
             dest_stop["lat"],
             dest_stop["lng"],
-            req.dest_lat,
-            req.dest_lng,
+            eff_dest_lat,
+            eff_dest_lng,
             use_osrm=req.use_osrm,
         )
     else:
@@ -194,13 +226,13 @@ def plan_route(req: RouteRequest) -> dict[str, Any]:
         "origin": {"stop_id": resolved_origin_id, **orig_stop},
         "destination": {"stop_id": resolved_dest_id, **dest_stop},
         "origin_query": (
-            {"label": req.origin_label or "Selected Location", "lat": req.origin_lat, "lng": req.origin_lng}
-            if req.origin_lat is not None and req.origin_lng is not None
+            {"label": eff_orig_label or "Selected Location", "lat": eff_orig_lat, "lng": eff_orig_lng}
+            if eff_orig_lat is not None and eff_orig_lng is not None
             else None
         ),
         "destination_query": (
-            {"label": req.dest_label or "Selected Destination", "lat": req.dest_lat, "lng": req.dest_lng}
-            if req.dest_lat is not None and req.dest_lng is not None
+            {"label": eff_dest_label or "Selected Destination", "lat": eff_dest_lat, "lng": eff_dest_lng}
+            if eff_dest_lat is not None and eff_dest_lng is not None
             else None
         ),
         "is_student": req.is_student,

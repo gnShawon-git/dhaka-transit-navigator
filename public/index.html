@@ -329,8 +329,8 @@
     const state = {
       stopsById: {},
       hubs: [],
-      origin: { stop_id: 'airport', label: 'Hazrat Shahjalal Airport (বিমানবন্দর)' },
-      dest: { stop_id: 'gulshan_1', label: 'Gulshan 1 (গুলশান-১)' },
+      selectedOrigin: { stop_id: 'airport', lat: null, lng: null, label: 'Hazrat Shahjalal Airport (বিমানবন্দর)', kind: 'brta_stop' },
+      selectedDestination: { stop_id: 'gulshan_1', lat: null, lng: null, label: 'Gulshan 1 (গুলশান-১)', kind: 'brta_stop' },
       searchCache: {},
       routes: [],
       selectedRouteIdx: 0,
@@ -355,6 +355,30 @@
       'gulistan', 'mirpur_10', 'asad_gate', 'sayedabad', 'kamalapur', 'gabtoli',
     ];
     const STUDENT_POLICY_NOTE = 'Valid Sun–Thu, 7:00 AM–8:00 PM (excl. Fri/Sat & govt. holidays)';
+    const ANCHOR_SNAP_MAX_KM = 1.5;
+    const DHAKA_LANDMARK_FALLBACKS = [
+      { name_en: 'Niketon', lat: 23.7745, lng: 90.4136, area: 'Gulshan-1 / Hatirjheel' },
+      { name_en: 'Dhanmondi 27', lat: 23.7538, lng: 90.3761, area: 'Dhanmondi' },
+      { name_en: 'Bashundhara R/A', lat: 23.8165, lng: 90.4316, area: 'Vatara' },
+      { name_en: 'Uttara Sector 7', lat: 23.8707, lng: 90.3982, area: 'Uttara' },
+      { name_en: 'Uttara Sector 10', lat: 23.8842, lng: 90.3894, area: 'Uttara' },
+      { name_en: 'Banani Road 11', lat: 23.7916, lng: 90.4067, area: 'Banani' },
+      { name_en: 'Gulshan Avenue', lat: 23.7875, lng: 90.4163, area: 'Gulshan' },
+      { name_en: 'Baridhara Diplomatic Zone', lat: 23.8022, lng: 90.4215, area: 'Baridhara' },
+      { name_en: 'Dhaka University (TSC)', lat: 23.7327, lng: 90.3953, area: 'Shahbagh' },
+      { name_en: 'BSMMU (PG Hospital)', lat: 23.7393, lng: 90.3951, area: 'Shahbagh' },
+      { name_en: 'Lalmatia', lat: 23.7563, lng: 90.3694, area: 'Mohammadpur' },
+      { name_en: 'Shantinagar', lat: 23.7385, lng: 90.4126, area: 'Paltan' },
+      { name_en: 'Eskaton', lat: 23.7469, lng: 90.3999, area: 'Banglamotor' },
+      { name_en: 'Mohakhali DOHS', lat: 23.7819, lng: 90.3953, area: 'Mohakhali' },
+    ];
+
+    function stripBengaliParens(text) {
+      return String(text || '')
+        .trim()
+        .replace(/\s*\([^()]*[\u0980-\u09FF][^()]*\)\s*$/, '')
+        .trim();
+    }
 
     const localEngine = {
       dhakaData: null,
@@ -363,7 +387,16 @@
         if (!this.dhakaData) {
           const r = await fetch('/data/dhaka_routes.json');
           if (!r.ok) throw new Error('Static dhaka_routes.json unavailable');
-          this.dhakaData = await r.json();
+          const raw = await r.json();
+          const normalizedStops = {};
+          for (const [sid, meta] of Object.entries(raw.stops || {})) {
+            normalizedStops[sid] = { stop_id: sid, ...meta };
+          }
+          this.dhakaData = {
+            ...raw,
+            stops: normalizedStops,
+            buses: raw.buses || raw.routes || [],
+          };
         }
         return this.dhakaData;
       },
@@ -376,7 +409,7 @@
         return this.regionalData;
       },
       haversineKm(lat1, lng1, lat2, lng2) {
-        const R = 6371.0;
+        const R = 6371.0088;
         const toRad = (d) => (d * Math.PI) / 180;
         const dLat = toRad(lat2 - lat1);
         const dLng = toRad(lng2 - lng1);
@@ -385,72 +418,86 @@
           Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       },
-      estimateWalk(km) {
-        const walkKm = Number((km * 1.25).toFixed(2));
-        const walkMin = Math.max(1, Math.round((walkKm * 1000) / 75.0));
-        return { walk_km: walkKm, walk_min: walkMin };
-      },
-      calcFare(distanceKm, isStudent, serviceType = 'local') {
-        const official = Math.max(10, Math.round(distanceKm * 2.70));
-        const payable = isStudent ? Math.max(10, Math.round(official * 0.5)) : official;
-        const rem = payable % 5;
-        const floor5 = Math.floor(payable / 5) * 5;
-        const ceil5 = floor5 + 5;
-        const expected = rem < 2.5 ? floor5 : ceil5;
-        const streetRange = rem === 2 || rem === 3 ? [floor5, ceil5] : [expected, expected];
-        const acRange = [Math.max(30, expected * 2), Math.max(40, expected * 3)];
+      estimateWalkObj(fromLat, fromLng, toLat, toLng) {
+        const directM = Math.round(this.haversineKm(fromLat, fromLng, toLat, toLng) * 1000.0);
+        if (directM <= 15) {
+          return { distance_m: 0, duration_min: 0, source: 'same_stop', path: [[fromLat, fromLng]] };
+        }
+        const walkM = Math.max(1, Math.round(directM * 1.25));
+        const walkMin = Math.max(1, Math.round(walkM / 75.0));
         return {
+          distance_m: walkM,
+          duration_min: walkMin,
+          source: 'haversine_fallback',
+          path: [[fromLat, fromLng], [toLat, toLng]],
+        };
+      },
+      roundHalfUp(val) {
+        return Math.floor(Number(val) + 0.5 + 1e-9);
+      },
+      roundStreetCash(rawFare) {
+        const floored = Math.max(10.0, Number(rawFare));
+        const lower5 = Math.max(10, Math.floor(floored / 5.0) * 5);
+        const upper5 = Math.max(10, Math.ceil(floored / 5.0) * 5);
+        const nearest5 = Math.max(10, this.roundHalfUp(floored / 5.0) * 5);
+        return { nearest5, range: [lower5, upper5] };
+      },
+      resolveBrtaAnchor(stopId, stopsMap, busStopKm) {
+        const stop = stopsMap[stopId];
+        if (!stop) return { effId: stopId, note: null };
+        const anchorId = stop.brta_anchor_id;
+        const anchorDist = stop.anchor_distance_km;
+        if (
+          stop.source === 'osm_snapped' &&
+          anchorId &&
+          anchorDist != null &&
+          Number(anchorDist) <= ANCHOR_SNAP_MAX_KM &&
+          busStopKm[anchorId] != null
+        ) {
+          return {
+            effId: anchorId,
+            note: `${stopId}->${anchorId} (${Number(anchorDist).toFixed(1)} km <= 1.5 km)`,
+          };
+        }
+        return { effId: stopId, note: null };
+      },
+      calcFare(distanceKm, isStudent, snapNotes = []) {
+        const cleanKm = Number(Math.max(0, distanceKm).toFixed(2));
+        const official = Math.max(10, this.roundHalfUp(cleanKm * 2.70));
+        const studentFare = Math.max(10, this.roundHalfUp(official * 0.5));
+        const payable = isStudent ? studentFare : official;
+        const cash = this.roundStreetCash(payable);
+        const acLow = Math.max(20, this.roundStreetCash(cleanKm * 4.5 + 10.0).nearest5);
+        const acHigh = Math.max(acLow + 5, this.roundStreetCash(cleanKm * 6.0 + 15.0).nearest5);
+        let basis = 'BRTA Sept 2026 Formula (2.70 Tk/km, min Tk 10)';
+        if (snapNotes.length) {
+          basis += ` [Anchor-snapped: ${snapNotes.join(', ')}]`;
+        }
+        return {
+          segment_km: cleanKm,
           official_brta_tk: official,
+          student_fare_tk: studentFare,
           payable_fare_tk: payable,
-          expected_cash_tk: expected,
-          street_range_tk: streetRange,
-          ac_estimate_range_tk: serviceType === 'ac' ? acRange : acRange,
+          expected_cash_tk: cash.nearest5,
+          street_range_tk: cash.range,
+          ac_estimate_range_tk: [acLow, acHigh],
           is_student: isStudent,
           student_policy_note: STUDENT_POLICY_NOTE,
-          fare_basis: 'BRTA Sept 2026 (Tk 2.70/km, min Tk 10)',
+          fare_basis: basis,
         };
       },
       async getStopsPayload() {
         const data = await this.ensureDhakaData();
-        const stopsArr = Object.values(data.stops || {});
+        const stopsArr = Object.values(data.stops || {}).sort((a, b) => {
+          if (Boolean(a.is_hub) !== Boolean(b.is_hub)) return a.is_hub ? -1 : 1;
+          return a.name_en.localeCompare(b.name_en);
+        });
         return {
           total: stopsArr.length,
           hubs: stopsArr.filter((s) => s.is_hub),
           destinations: stopsArr.filter((s) => !s.is_hub),
           stops: data.stops,
         };
-      },
-      async searchPlaces(q) {
-        const data = await this.ensureDhakaData();
-        const ql = q.toLowerCase();
-        const scored = [];
-        for (const s of Object.values(data.stops || {})) {
-          const fields = [s.stop_id, s.name_en, s.name_bn, ...(s.aliases || [])].map((x) =>
-            String(x || '').toLowerCase()
-          );
-          if (!fields.some((f) => f.includes(ql))) continue;
-          const exact = fields.some((f) => f === ql || f.startsWith(ql));
-          scored.push({
-            score: (exact ? 0 : 10) + (s.is_hub ? 0 : 1),
-            item: {
-              kind: 'brta_stop',
-              badge: '[BRTA Stop]',
-              stop_id: s.stop_id,
-              label: `${s.name_en} (${s.name_bn})`,
-              name_en: s.name_en,
-              name_bn: s.name_bn,
-              lat: s.lat,
-              lng: s.lng,
-              source: s.source,
-              is_hub: s.is_hub,
-              brta_anchor_id: s.brta_anchor_id,
-              anchor_distance_km: s.anchor_distance_km,
-            },
-          });
-        }
-        scored.sort((a, b) => a.score - b.score || a.item.name_en.localeCompare(b.item.name_en));
-        const results = scored.slice(0, 10).map((x) => x.item);
-        return { query: q, total: results.length, results };
       },
       nearestStop(lat, lng, stopsMap) {
         let best = null;
@@ -462,143 +509,311 @@
             best = s;
           }
         }
-        return { stop: best, km: bestKm };
+        return { stop: best, km: Number(bestKm.toFixed(3)) };
       },
-      buildLeg(route, i1, i2, stopsMap, isStudent) {
-        const lo = Math.min(i1, i2);
-        const hi = Math.max(i1, i2);
-        const seq = i1 <= i2 ? route.stops.slice(lo, hi + 1) : route.stops.slice(lo, hi + 1).reverse();
-        const dists = route.stop_distances_km || [];
-        let legKm = 0;
-        if (dists.length === route.stops.length && dists[i1] != null && dists[i2] != null) {
-          legKm = Math.max(0.5, Number(Math.abs(dists[i2] - dists[i1]).toFixed(2)));
-        } else {
-          const sA = stopsMap[seq[0]];
-          const sB = stopsMap[seq[seq.length - 1]];
-          legKm = Math.max(0.5, Number((this.haversineKm(sA.lat, sA.lng, sB.lat, sB.lng) * 1.25).toFixed(2)));
+      searchStopsSync(q, data, limit = 8) {
+        const rawQ = String(q || '').trim().toLowerCase();
+        const strippedQ = stripBengaliParens(q).toLowerCase() || rawQ;
+        const variants = [...new Set([strippedQ, rawQ].filter(Boolean))];
+        if (!variants.length) return [];
+
+        const scored = [];
+        for (const [sid, s] of Object.entries(data.stops || {})) {
+          const candidates = [
+            sid.toLowerCase(),
+            sid.replace(/_/g, ' ').toLowerCase(),
+            s.name_en.toLowerCase(),
+            s.name_bn.toLowerCase(),
+            ...(s.brta_aliases || []).map((a) => String(a || '').toLowerCase()),
+          ];
+          let score = 0;
+          for (const v of variants) {
+            if (candidates.some((c) => c === v)) score = Math.max(score, 100);
+            else if (candidates.some((c) => c.startsWith(v))) score = Math.max(score, 85);
+            else if (candidates.some((c) => c.includes(v))) score = Math.max(score, 70);
+          }
+          if (score > 0) {
+            if (s.is_hub) score += 3;
+            scored.push({
+              score,
+              item: {
+                kind: 'brta_stop',
+                badge: '[BRTA Stop]',
+                stop_id: sid,
+                label: `${s.name_en} (${s.name_bn})`,
+                name_en: s.name_en,
+                name_bn: s.name_bn,
+                lat: s.lat,
+                lng: s.lng,
+                source: s.source,
+                is_hub: s.is_hub,
+                brta_anchor_id: s.brta_anchor_id || null,
+                anchor_distance_km: s.anchor_distance_km ?? null,
+              },
+            });
+          }
         }
-        const legStops = seq.map((id) => stopsMap[id]).filter(Boolean);
+        scored.sort((a, b) => b.score - a.score || a.item.name_en.localeCompare(b.item.name_en));
+        return scored.slice(0, limit).map((x) => x.item);
+      },
+      async searchPlaces(q) {
+        const data = await this.ensureDhakaData();
+        const results = this.searchStopsSync(q, data, 8);
+        const ql = stripBengaliParens(q).toLowerCase() || String(q || '').trim().toLowerCase();
+        if (ql.length >= 2 && results.length < 12) {
+          for (const lm of DHAKA_LANDMARK_FALLBACKS) {
+            if (results.length >= 12) break;
+            if (lm.name_en.toLowerCase().includes(ql) || lm.area.toLowerCase().includes(ql)) {
+              const nearest = this.nearestStop(lm.lat, lm.lng, data.stops);
+              results.push({
+                kind: 'osm_place',
+                badge: '[Dhaka Map Place]',
+                stop_id: null,
+                label: `${lm.name_en} (${lm.area})`,
+                name_en: `${lm.name_en} (${lm.area})`,
+                name_bn: '',
+                lat: lm.lat,
+                lng: lm.lng,
+                source: 'dhaka_landmark_fallback',
+                nearest_stop_id: nearest.stop.stop_id,
+                nearest_stop_name_en: nearest.stop.name_en,
+                walk_km: nearest.km,
+              });
+            }
+          }
+        }
+        return { query: q, total: results.length, results };
+      },
+      resolveStopRef(ref, data) {
+        const raw = String(ref || '').trim();
+        if (!raw) return null;
+        const stripped = stripBengaliParens(raw) || raw;
+        const stopsMap = data.stops || {};
+        const variants = [...new Set([raw.toLowerCase(), stripped.toLowerCase(), stripped.toLowerCase().replace(/\s+/g, '_')])];
+
+        // 1. Exact stop_id
+        for (const v of variants) {
+          if (stopsMap[v]) {
+            const s = stopsMap[v];
+            return { stop: s, lat: null, lng: null, label: `${s.name_en} (${s.name_bn})` };
+          }
+        }
+        // 2. Exact name_en / name_bn / brta_aliases
+        for (const s of Object.values(stopsMap)) {
+          const cands = new Set([
+            s.name_en.trim().toLowerCase(),
+            s.name_bn.trim().toLowerCase(),
+            ...(s.brta_aliases || []).map((a) => String(a || '').trim().toLowerCase()),
+          ]);
+          if (variants.some((v) => cands.has(v))) {
+            return { stop: s, lat: null, lng: null, label: `${s.name_en} (${s.name_bn})` };
+          }
+        }
+        // 3. Prefix/substring match across all 200 stops
+        const stopHits = this.searchStopsSync(stripped, data, 1);
+        if (stopHits.length) {
+          const hit = stopHits[0];
+          return { stop: stopsMap[hit.stop_id], lat: null, lng: null, label: hit.label };
+        }
+        // 4. Landmark fallback
+        const ql = stripped.toLowerCase();
+        const lm = DHAKA_LANDMARK_FALLBACKS.find(
+          (item) => item.name_en.toLowerCase().includes(ql) || item.area.toLowerCase().includes(ql)
+        );
+        if (lm) {
+          const nearest = this.nearestStop(lm.lat, lm.lng, stopsMap);
+          return { stop: nearest.stop, lat: lm.lat, lng: lm.lng, label: `${lm.name_en} (${lm.area})` };
+        }
+        return null;
+      },
+      sliceCorridorStops(bus, origId, destId) {
+        const stops = bus.stops || [];
+        if (origId === destId) return null;
+        const i = stops.indexOf(origId);
+        const j = stops.indexOf(destId);
+        if (i === -1 || j === -1) return null;
+        if (i < j) return stops.slice(i, j + 1);
+        if (bus.bidirectional !== false) return stops.slice(j, i + 1).reverse();
+        return null;
+      },
+      buildLeg(bus, seqIds, stopsMap, isStudent) {
+        const origId = seqIds[0];
+        const destId = seqIds[seqIds.length - 1];
+        const busStopKm = bus.stop_km || {};
+        const aOrig = this.resolveBrtaAnchor(origId, stopsMap, busStopKm);
+        const aDest = this.resolveBrtaAnchor(destId, stopsMap, busStopKm);
+        const snapNotes = [aOrig.note, aDest.note].filter(Boolean);
+        let segmentKm = 0;
+        if (busStopKm[aOrig.effId] != null && busStopKm[aDest.effId] != null) {
+          segmentKm = Number(Math.abs(busStopKm[aDest.effId] - busStopKm[aOrig.effId]).toFixed(2));
+        } else {
+          const sA = stopsMap[origId];
+          const sB = stopsMap[destId];
+          segmentKm = Number((this.haversineKm(sA.lat, sA.lng, sB.lat, sB.lng) * 1.25).toFixed(2));
+        }
+        const fare = this.calcFare(segmentKm, isStudent, snapNotes);
+        const legStops = seqIds.map((id) => stopsMap[id]).filter(Boolean);
+        const estMinutes = Math.max(5, Math.round((segmentKm / 16.0) * 60.0) + Math.max(0, legStops.length - 2));
         return {
-          bus_id: route.bus_id,
-          bus_name_en: route.bus_name_en,
-          bus_name_bn: route.bus_name_bn,
-          operators: route.operators || [route.bus_name_en],
-          brta_route_code: route.brta_route_code,
-          service_type: route.service_type || 'local',
+          bus_id: bus.id,
+          bus_name_en: bus.name_en,
+          bus_name_bn: bus.name_bn,
+          operators: bus.operators || [{ name_en: bus.name_en, name_bn: bus.name_bn }],
+          brta_route_code: bus.brta_route_code,
+          service_type: bus.service_type || 'Non-AC Diesel',
           boarding_stop: legStops[0],
           dropoff_stop: legStops[legStops.length - 1],
           intermediate_stops: legStops.slice(1, -1),
           stops: legStops,
           stop_count: legStops.length,
-          distance_km: legKm,
-          estimated_ride_min: Math.max(5, Math.round((legKm / 14.0) * 60)),
-          fare: this.calcFare(legKm, isStudent, route.service_type || 'local'),
+          estimated_ride_min: estMinutes,
+          fare,
         };
       },
       async planRoute(body) {
         const data = await this.ensureDhakaData();
         const stopsMap = data.stops || {};
-        const routes = data.routes || [];
+        const buses = data.buses || [];
         const isStudent = Boolean(body.is_student);
 
-        let originStop = body.origin_id ? stopsMap[body.origin_id] : null;
-        let firstMile = null;
-        if (!originStop && body.origin_lat != null && body.origin_lng != null) {
-          const nearest = this.nearestStop(body.origin_lat, body.origin_lng, stopsMap);
-          originStop = nearest.stop;
-          firstMile = { label: body.origin_label || 'Starting point', ...this.estimateWalk(nearest.km) };
-        }
+        const resolveEndpoint = (idVal, latVal, lngVal, labelVal) => {
+          if (idVal) {
+            if (stopsMap[idVal]) return { stop: stopsMap[idVal], lat: latVal ?? null, lng: lngVal ?? null, label: labelVal || null };
+            const r = this.resolveStopRef(idVal, data);
+            if (r) return { stop: r.stop, lat: latVal ?? r.lat, lng: lngVal ?? r.lng, label: labelVal || r.label };
+          }
+          if (latVal != null && lngVal != null) {
+            const nearest = this.nearestStop(latVal, lngVal, stopsMap);
+            return { stop: nearest.stop, lat: latVal, lng: lngVal, label: labelVal || 'Selected Location' };
+          }
+          if (labelVal) {
+            const r = this.resolveStopRef(labelVal, data);
+            if (r) return { stop: r.stop, lat: r.lat, lng: r.lng, label: labelVal };
+          }
+          return null;
+        };
 
-        let destStop = body.destination_id ? stopsMap[body.destination_id] : null;
-        let lastMile = null;
-        if (!destStop && body.dest_lat != null && body.dest_lng != null) {
-          const nearest = this.nearestStop(body.dest_lat, body.dest_lng, stopsMap);
-          destStop = nearest.stop;
-          lastMile = { label: body.dest_label || 'Destination', ...this.estimateWalk(nearest.km) };
-        }
-
-        if (!originStop || !destStop) {
+        const origRes = resolveEndpoint(body.origin_id, body.origin_lat, body.origin_lng, body.origin_label);
+        const destRes = resolveEndpoint(body.destination_id, body.dest_lat, body.dest_lng, body.dest_label);
+        if (!origRes || !origRes.stop || !destRes || !destRes.stop) {
           throw new Error('Could not resolve origin or destination stop.');
         }
+        const originStop = origRes.stop;
+        const destStop = destRes.stop;
+        if (originStop.stop_id === destStop.stop_id) {
+          throw new Error(`Origin and destination both map to ${originStop.name_en} — within short walking distance.`);
+        }
+
+        const firstMile =
+          origRes.lat != null && origRes.lng != null
+            ? this.estimateWalkObj(origRes.lat, origRes.lng, originStop.lat, originStop.lng)
+            : { distance_m: 0, duration_min: 0, source: 'same_stop', path: [[originStop.lat, originStop.lng]] };
+        const lastMile =
+          destRes.lat != null && destRes.lng != null
+            ? this.estimateWalkObj(destStop.lat, destStop.lng, destRes.lat, destRes.lng)
+            : { distance_m: 0, duration_min: 0, source: 'same_stop', path: [[destStop.lat, destStop.lng]] };
 
         const direct = [];
-        for (const r of routes) {
-          const i1 = r.stops.indexOf(originStop.stop_id);
-          const i2 = r.stops.indexOf(destStop.stop_id);
-          if (i1 !== -1 && i2 !== -1 && i1 !== i2) {
-            const leg = this.buildLeg(r, i1, i2, stopsMap, isStudent);
-            direct.push({
-              route_type: 'direct',
-              transfers: 0,
-              transfer_hub: null,
-              total_km: leg.distance_km,
-              total_stops: leg.stop_count,
-              estimated_ride_min: leg.estimated_ride_min,
-              ...leg.fare,
-              legs: [leg],
-            });
-          }
+        for (const bus of buses) {
+          const seq = this.sliceCorridorStops(bus, originStop.stop_id, destStop.stop_id);
+          if (!seq) continue;
+          const leg = this.buildLeg(bus, seq, stopsMap, isStudent);
+          const f = leg.fare;
+          direct.push({
+            route_type: 'direct',
+            transfers: 0,
+            transfer_hub: null,
+            total_km: f.segment_km,
+            total_stops: leg.stop_count,
+            estimated_ride_min: leg.estimated_ride_min,
+            official_brta_tk: f.official_brta_tk,
+            payable_fare_tk: f.payable_fare_tk,
+            expected_cash_tk: f.expected_cash_tk,
+            street_range_tk: f.street_range_tk,
+            ac_estimate_range_tk: f.ac_estimate_range_tk,
+            is_student: isStudent,
+            student_policy_note: STUDENT_POLICY_NOTE,
+            fare_basis: f.fare_basis,
+            legs: [leg],
+          });
         }
-        direct.sort((a, b) => a.official_brta_tk - b.official_brta_tk || a.total_km - b.total_km);
+        direct.sort(
+          (a, b) =>
+            Number(a.legs[0].bus_name_en.startsWith('BRTA Route ')) - Number(b.legs[0].bus_name_en.startsWith('BRTA Route ')) ||
+            a.total_km - b.total_km ||
+            a.total_stops - b.total_stops ||
+            a.official_brta_tk - b.official_brta_tk
+        );
 
-        const transferOpts = [];
-        if (direct.length < 3 && body.include_transfer_fallback !== false) {
-          for (const hubId of INTERCHANGE_HUBS) {
+        let routesOut = direct.slice(0, 8);
+        if (!routesOut.length && body.include_transfer_fallback !== false) {
+          const transferOpts = [];
+          const seenPairs = new Set();
+          for (const hubId of [...INTERCHANGE_HUBS].sort()) {
             if (hubId === originStop.stop_id || hubId === destStop.stop_id || !stopsMap[hubId]) continue;
             const leg1Candidates = [];
             const leg2Candidates = [];
-            for (const r of routes) {
-              const io = r.stops.indexOf(originStop.stop_id);
-              const ih = r.stops.indexOf(hubId);
-              const id = r.stops.indexOf(destStop.stop_id);
-              if (io !== -1 && ih !== -1 && io !== ih) leg1Candidates.push(this.buildLeg(r, io, ih, stopsMap, isStudent));
-              if (ih !== -1 && id !== -1 && ih !== id) leg2Candidates.push(this.buildLeg(r, ih, id, stopsMap, isStudent));
+            for (const bus of buses) {
+              const s1 = this.sliceCorridorStops(bus, originStop.stop_id, hubId);
+              if (s1) leg1Candidates.push({ bus, seq: s1 });
+              const s2 = this.sliceCorridorStops(bus, hubId, destStop.stop_id);
+              if (s2) leg2Candidates.push({ bus, seq: s2 });
             }
-            if (leg1Candidates.length && leg2Candidates.length) {
-              leg1Candidates.sort((a, b) => a.distance_km - b.distance_km);
-              leg2Candidates.sort((a, b) => a.distance_km - b.distance_km);
-              const l1 = leg1Candidates[0];
-              const l2 = leg2Candidates[0];
-              if (l1.bus_id !== l2.bus_id) {
-                const totalKm = Number((l1.distance_km + l2.distance_km).toFixed(2));
-                const combinedOfficial = l1.fare.official_brta_tk + l2.fare.official_brta_tk;
-                const combinedPayable = l1.fare.payable_fare_tk + l2.fare.payable_fare_tk;
-                const combinedCash = l1.fare.expected_cash_tk + l2.fare.expected_cash_tk;
+            if (!leg1Candidates.length || !leg2Candidates.length) continue;
+
+            const rankCand = (arr, aId, bId) =>
+              arr.sort(
+                (x, y) =>
+                  Number(x.bus.name_en.startsWith('BRTA Route ')) - Number(y.bus.name_en.startsWith('BRTA Route ')) ||
+                  Math.abs(x.bus.stop_km[bId] - x.bus.stop_km[aId]) - Math.abs(y.bus.stop_km[bId] - y.bus.stop_km[aId]) ||
+                  x.seq.length - y.seq.length
+              );
+            rankCand(leg1Candidates, originStop.stop_id, hubId);
+            rankCand(leg2Candidates, hubId, destStop.stop_id);
+
+            for (const c1 of leg1Candidates.slice(0, 2)) {
+              for (const c2 of leg2Candidates.slice(0, 2)) {
+                if (c1.bus.id === c2.bus.id) continue;
+                const pairKey = `${c1.bus.id}|${hubId}|${c2.bus.id}`;
+                if (seenPairs.has(pairKey)) continue;
+                seenPairs.add(pairKey);
+
+                const l1 = this.buildLeg(c1.bus, c1.seq, stopsMap, isStudent);
+                const l2 = this.buildLeg(c2.bus, c2.seq, stopsMap, isStudent);
+                const f1 = l1.fare;
+                const f2 = l2.fare;
                 transferOpts.push({
                   route_type: '1_transfer',
                   transfers: 1,
                   transfer_hub: stopsMap[hubId],
-                  total_km: totalKm,
+                  total_km: Number((f1.segment_km + f2.segment_km).toFixed(2)),
                   total_stops: l1.stop_count + l2.stop_count - 1,
-                  estimated_ride_min: l1.estimated_ride_min + l2.estimated_ride_min + 6,
-                  official_brta_tk: combinedOfficial,
-                  payable_fare_tk: combinedPayable,
-                  expected_cash_tk: combinedCash,
-                  street_range_tk: [
-                    l1.fare.street_range_tk[0] + l2.fare.street_range_tk[0],
-                    l1.fare.street_range_tk[1] + l2.fare.street_range_tk[1],
-                  ],
+                  estimated_ride_min: l1.estimated_ride_min + l2.estimated_ride_min + 8,
+                  official_brta_tk: f1.official_brta_tk + f2.official_brta_tk,
+                  payable_fare_tk: f1.payable_fare_tk + f2.payable_fare_tk,
+                  expected_cash_tk: f1.expected_cash_tk + f2.expected_cash_tk,
+                  street_range_tk: [f1.street_range_tk[0] + f2.street_range_tk[0], f1.street_range_tk[1] + f2.street_range_tk[1]],
                   ac_estimate_range_tk: [
-                    l1.fare.ac_estimate_range_tk[0] + l2.fare.ac_estimate_range_tk[0],
-                    l1.fare.ac_estimate_range_tk[1] + l2.fare.ac_estimate_range_tk[1],
+                    f1.ac_estimate_range_tk[0] + f2.ac_estimate_range_tk[0],
+                    f1.ac_estimate_range_tk[1] + f2.ac_estimate_range_tk[1],
                   ],
                   is_student: isStudent,
                   student_policy_note: STUDENT_POLICY_NOTE,
-                  fare_basis: 'BRTA Sept 2026 (Tk 2.70/km, min Tk 10)',
+                  fare_basis: `1-Transfer via ${stopsMap[hubId].name_en}: ${f1.fare_basis} + ${f2.fare_basis}`,
                   legs: [l1, l2],
                 });
               }
             }
           }
-          transferOpts.sort((a, b) => a.official_brta_tk - b.official_brta_tk || a.total_km - b.total_km);
+          transferOpts.sort((a, b) => a.total_km - b.total_km || a.total_stops - b.total_stops || a.official_brta_tk - b.official_brta_tk);
+          routesOut = transferOpts.slice(0, 8);
         }
 
-        const routesOut = [...direct.slice(0, 4), ...transferOpts.slice(0, Math.max(0, 5 - Math.min(4, direct.length)))].slice(0, 5);
         return {
           origin: originStop,
           destination: destStop,
-          origin_query: body.origin_label || originStop.name_en,
-          destination_query: body.dest_label || destStop.name_en,
+          origin_query: origRes.lat != null && origRes.lng != null ? { label: origRes.label || 'Selected Location', lat: origRes.lat, lng: origRes.lng } : null,
+          destination_query: destRes.lat != null && destRes.lng != null ? { label: destRes.label || 'Selected Destination', lat: destRes.lat, lng: destRes.lng } : null,
           is_student: isStudent,
           student_policy_note: STUDENT_POLICY_NOTE,
           first_mile_walk: firstMile,
@@ -712,7 +927,7 @@
       document.getElementById('quickDestPills').innerHTML = QUICK_DEST_IDS.filter((id) => state.stopsById[id])
         .map((id) => {
           const s = state.stopsById[id];
-          const isActive = state.dest && state.dest.stop_id === id;
+          const isActive = state.selectedDestination && state.selectedDestination.stop_id === id;
           return `
             <button
               type="button"
@@ -735,23 +950,44 @@
       applyPlaceSelection('dest', {
         kind: 'brta_stop',
         stop_id: stopId,
+        lat: s.lat,
+        lng: s.lng,
         label: `${s.name_en} (${s.name_bn})`,
       }, true);
     }
 
+    function getSelectedRoleKey(role) {
+      return role === 'origin' ? 'selectedOrigin' : 'selectedDestination';
+    }
+
     function applyPlaceSelection(role, item, triggerSearch = true) {
       const isOrigin = role === 'origin';
+      const selKey = getSelectedRoleKey(role);
       const inputEl = document.getElementById(isOrigin ? 'originInput' : 'destInput');
       const clearBtn = document.getElementById(isOrigin ? 'clearOriginBtn' : 'clearDestBtn');
       const dropdownEl = document.getElementById(isOrigin ? 'originDropdown' : 'destDropdown');
       const hintEl = document.getElementById(isOrigin ? 'originSelectionHint' : 'destSelectionHint');
 
       if (item.kind === 'osm_place') {
-        state[role] = { lat: item.lat, lng: item.lng, label: item.label };
+        state[selKey] = {
+          kind: 'osm_place',
+          stop_id: item.nearest_stop_id || null,
+          lat: item.lat,
+          lng: item.lng,
+          label: item.label,
+          nearest_stop_name_en: item.nearest_stop_name_en,
+          walk_km: item.walk_km,
+        };
         hintEl.textContent = `Dhaka Map Place · nearest bus stop: ${item.nearest_stop_name_en} (~${item.walk_km} km)`;
       } else {
-        state[role] = { stop_id: item.stop_id, label: item.label };
         const stopObj = state.stopsById[item.stop_id];
+        state[selKey] = {
+          kind: 'brta_stop',
+          stop_id: item.stop_id,
+          lat: item.lat ?? (stopObj ? stopObj.lat : null),
+          lng: item.lng ?? (stopObj ? stopObj.lng : null),
+          label: item.label,
+        };
         hintEl.textContent =
           stopObj && stopObj.source === 'osm_snapped'
             ? `BRTA-snapped stop (${stopObj.anchor_distance_km} km from ${state.stopsById[stopObj.brta_anchor_id].name_en})`
@@ -763,19 +999,20 @@
       dropdownEl.classList.add('hidden');
 
       if (isOrigin) {
-        syncHubPillStyles(state.origin.stop_id || '');
+        syncHubPillStyles(state.selectedOrigin.stop_id || '');
       } else {
         renderQuickDestPills();
       }
 
-      if (triggerSearch && state.origin && state.dest) {
+      if (triggerSearch && state.selectedOrigin && state.selectedDestination) {
         findRoutes();
       }
     }
 
     function clearPlace(role) {
       const isOrigin = role === 'origin';
-      state[role] = null;
+      const selKey = getSelectedRoleKey(role);
+      state[selKey] = null;
       document.getElementById(isOrigin ? 'originInput' : 'destInput').value = '';
       document.getElementById(isOrigin ? 'clearOriginBtn' : 'clearDestBtn').classList.add('hidden');
       document.getElementById(isOrigin ? 'originSelectionHint' : 'destSelectionHint').textContent = '';
@@ -785,31 +1022,34 @@
     }
 
     function swapOriginDestination() {
-      if (!state.origin || !state.dest) return;
-      const oldOrigin = state.origin;
-      const oldDest = state.dest;
+      const curOrig = state.selectedOrigin;
+      const curDest = state.selectedDestination;
+      if (!curOrig || !curDest) return;
 
       const toItem = (obj) =>
-        obj.stop_id
-          ? { kind: 'brta_stop', stop_id: obj.stop_id, label: obj.label }
-          : {
+        obj.kind === 'osm_place' || (!obj.stop_id && obj.lat != null && obj.lng != null)
+          ? {
               kind: 'osm_place',
               lat: obj.lat,
               lng: obj.lng,
               label: obj.label,
-              nearest_stop_name_en: 'nearest stop',
-              walk_km: '—',
-            };
+              nearest_stop_id: obj.stop_id || null,
+              nearest_stop_name_en: obj.nearest_stop_name_en || 'nearest stop',
+              walk_km: obj.walk_km ?? '—',
+            }
+          : { kind: 'brta_stop', stop_id: obj.stop_id, lat: obj.lat, lng: obj.lng, label: obj.label };
 
-      applyPlaceSelection('origin', toItem(oldDest), false);
-      applyPlaceSelection('dest', toItem(oldOrigin), true);
+      applyPlaceSelection('origin', toItem(curDest), false);
+      applyPlaceSelection('dest', toItem(curOrig), true);
     }
 
     function setupAutocomplete(role) {
       const isOrigin = role === 'origin';
+      const selKey = getSelectedRoleKey(role);
       const inputEl = document.getElementById(isOrigin ? 'originInput' : 'destInput');
       const dropdownEl = document.getElementById(isOrigin ? 'originDropdown' : 'destDropdown');
       const clearBtn = document.getElementById(isOrigin ? 'clearOriginBtn' : 'clearDestBtn');
+      const hintEl = document.getElementById(isOrigin ? 'originSelectionHint' : 'destSelectionHint');
       let debounceTimer = null;
 
       async function runSearch(showDefaultWhenEmpty) {
@@ -825,6 +1065,8 @@
             kind: 'brta_stop',
             badge: '[BRTA Stop]',
             stop_id: h.stop_id,
+            lat: h.lat,
+            lng: h.lng,
             label: `${h.name_en} (${h.name_bn})`,
             name_en: h.name_en,
             name_bn: h.name_bn,
@@ -855,8 +1097,25 @@
 
       inputEl.addEventListener('focus', () => runSearch(true));
       inputEl.addEventListener('input', () => {
+        const q = inputEl.value.trim();
+        if (!q) {
+          state[selKey] = null;
+          hintEl.textContent = '';
+        } else if (!state[selKey] || state[selKey].label !== q) {
+          state[selKey] = { kind: 'raw_query', stop_id: null, lat: null, lng: null, label: q };
+          hintEl.textContent = '';
+          if (isOrigin) syncHubPillStyles('');
+          else renderQuickDestPills();
+        }
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => runSearch(true), 220);
+      });
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          dropdownEl.classList.add('hidden');
+          findRoutes();
+        }
       });
     }
 
@@ -905,42 +1164,100 @@
       dropdownEl.classList.remove('hidden');
     }
 
+    async function resolveRoleInput(role) {
+      const isOrigin = role === 'origin';
+      const selKey = getSelectedRoleKey(role);
+      const current = state[selKey];
+      if (current && ((current.kind !== 'osm_place' && current.stop_id) || (current.lat != null && current.lng != null))) {
+        return current;
+      }
+      const rawText = document.getElementById(isOrigin ? 'originInput' : 'destInput').value.trim();
+      if (!rawText) return null;
+
+      const cleanQ = stripBengaliParens(rawText) || rawText;
+      let searchResults = [];
+      try {
+        const resp = await fetch(`/api/search?q=${encodeURIComponent(cleanQ)}&use_osm=true`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        searchResults = data.results || [];
+      } catch (apiErr) {
+        const localData = await localEngine.searchPlaces(cleanQ);
+        searchResults = localData.results || [];
+      }
+
+      if (searchResults.length) {
+        applyPlaceSelection(role, searchResults[0], false);
+        return state[selKey];
+      }
+
+      await localEngine.ensureDhakaData();
+      const resolved = localEngine.resolveStopRef(rawText, localEngine.dhakaData);
+      if (resolved && resolved.stop) {
+        const item =
+          resolved.lat != null && resolved.lng != null
+            ? {
+                kind: 'osm_place',
+                lat: resolved.lat,
+                lng: resolved.lng,
+                label: resolved.label,
+                nearest_stop_id: resolved.stop.stop_id,
+                nearest_stop_name_en: resolved.stop.name_en,
+                walk_km: '—',
+              }
+            : {
+                kind: 'brta_stop',
+                stop_id: resolved.stop.stop_id,
+                lat: resolved.stop.lat,
+                lng: resolved.stop.lng,
+                label: resolved.label,
+              };
+        applyPlaceSelection(role, item, false);
+        return state[selKey];
+      }
+      return null;
+    }
+
     async function findRoutes() {
       const errBox = document.getElementById('routeErrorBox');
       errBox.classList.add('hidden');
-
-      if (!state.origin || !state.dest) {
-        errBox.textContent = 'Please select both a starting place and a destination from search.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      const isStudent = document.getElementById('studentToggle').checked;
-      const body = {
-        is_student: isStudent,
-        use_osrm: true,
-        include_transfer_fallback: true,
-      };
-      if (state.origin.stop_id) {
-        body.origin_id = state.origin.stop_id;
-      } else {
-        body.origin_lat = state.origin.lat;
-        body.origin_lng = state.origin.lng;
-        body.origin_label = state.origin.label;
-      }
-      if (state.dest.stop_id) {
-        body.destination_id = state.dest.stop_id;
-      } else {
-        body.dest_lat = state.dest.lat;
-        body.dest_lng = state.dest.lng;
-        body.dest_label = state.dest.label;
-      }
 
       const btn = document.getElementById('findRouteBtn');
       btn.disabled = true;
       btn.textContent = 'Finding routes...';
 
       try {
+        const origSel = await resolveRoleInput('origin');
+        const destSel = await resolveRoleInput('dest');
+        if (!origSel || !destSel) {
+          errBox.textContent = 'Please select both a starting place and a destination from search.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const isStudent = document.getElementById('studentToggle').checked;
+        const body = {
+          is_student: isStudent,
+          use_osrm: true,
+          include_transfer_fallback: true,
+        };
+        if (origSel.kind !== 'osm_place' && origSel.stop_id) {
+          body.origin_id = origSel.stop_id;
+          body.origin_label = origSel.label;
+        } else {
+          body.origin_lat = origSel.lat;
+          body.origin_lng = origSel.lng;
+          body.origin_label = origSel.label;
+        }
+        if (destSel.kind !== 'osm_place' && destSel.stop_id) {
+          body.destination_id = destSel.stop_id;
+          body.dest_label = destSel.label;
+        } else {
+          body.dest_lat = destSel.lat;
+          body.dest_lng = destSel.lng;
+          body.dest_label = destSel.label;
+        }
+
         let data;
         try {
           const resp = await fetch('/api/route', {
@@ -1376,7 +1693,7 @@
       });
 
       document.getElementById('studentToggle').addEventListener('change', () => {
-        if (state.origin && state.dest) findRoutes();
+        if (state.selectedOrigin && state.selectedDestination) findRoutes();
       });
       document.getElementById('regionalSearchInput').addEventListener('input', renderRegionalViews);
       document.addEventListener('keydown', (e) => {
