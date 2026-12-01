@@ -22,16 +22,17 @@ Every contributor and coding agent working in this repository **must** follow th
 All fare calculations must happen dynamically in backend logic—never statically stored inside route JSON—and adhere strictly to BRTA and Dhaka street cash conventions:
 * **Official BRTA Non-AC Baseline (Sept 2026):**
   * `official_brta_tk = max(10, round(distance_km * 2.70))` (minimum `Tk 10`, rate `Tk 2.70/km`).
-  * Where DTCA minibus applies, use `Tk 2.60/km` with `Tk 8` minimum as an explicit secondary option/parameter when supported.
+  * Where DTCA minibus applies, use `Tk 2.60/km` while preserving the universal `Tk 10` minimum payable fare floor.
 * **Dhaka Street Cash Rounding (`Tk 5` Increment):**
   * Conductors rarely carry Tk 1–2 change. Every fare payload must compute and return:
     * `official_brta_tk` (nearest `Tk 1`, floor `Tk 10`)
     * `expected_cash_tk` (nearest `Tk 5` increment)
     * `street_range_tk` (`[lower_5, upper_5]` bracket around the unrounded/chart fare, e.g., `Tk 32.5` -> `BRTA: ৳33 | Expected Cash: ৳30–৳35`)
   * Use deterministic rounding rules and cover midpoint edge cases (e.g., `32.5`) in `pytest`.
-* **Student Half-Pass:**
-  * Support `is_student: bool` (applicable working days 7:00 AM – 8:00 PM).
-  * Computes 50% of the fare with a strict **minimum floor of `Tk 5`**, plus corresponding street cash rounding.
+* **Universal Minimum Fare Rule (`Tk 10` Floor for Everyone) & Student Half-Pass Schedule:**
+  * Support `is_student: bool`.
+  * The minimum payable bus fare is **`Tk 10` for all passengers**—including students using the 50% Student Half-Pass: compute `max(10, round(fare * 0.5))` (never `Tk 5`), plus corresponding `Tk 5` street cash rounding (also floored at `Tk 10`).
+  * **Schedule Policy Notice:** Valid **Sunday–Thursday, 7:00 AM–8:00 PM** (excluding Fridays, Saturdays, and government holidays). Always surface `student_policy_note` clearly in the API response and UI rather than blocking off-hours or weekend demo testing.
 
 ---
 
@@ -63,6 +64,7 @@ All fare calculations must happen dynamically in backend logic—never staticall
 
 ---
 
-## 6. Testing & Verification Standard
-* **Automated Tests (`pytest`):** Maintain deterministic unit tests covering BRTA `Tk 2.70/km` (`min Tk 10`) math, `Tk 5` street rounding edge cases, `is_student` half-pass (`min Tk 5`), OSRM timeout -> Haversine fallback, and Direct vs. 1-Transfer NetworkX pathfinding.
+## 6. Environment & Verification Standard
+* **Environment Rule (`dhaka-route` Conda + Vercel `requirements.txt`):** Use the `dhaka-route` Anaconda environment (`conda run -n dhaka-route ...` or activated `dhaka-route`) for all local Python, data extraction, and `pytest` commands, while keeping `requirements.txt` updated for Vercel deployment.
+* **Automated Tests (`pytest`):** Maintain deterministic unit tests covering BRTA `Tk 2.70/km` (`min Tk 10`) math, `Tk 5` street rounding edge cases, `is_student` half-pass (`max(10, round(fare * 0.5))`, universal `min Tk 10`, never `Tk 5`), OSRM timeout -> Haversine fallback, and Direct vs. 1-Transfer NetworkX pathfinding.
 * **No Secrets in Git:** Never commit `.env` files, personal tokens, or local IDE state.
